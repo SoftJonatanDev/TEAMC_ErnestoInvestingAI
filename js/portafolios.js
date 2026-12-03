@@ -215,7 +215,7 @@
   }
 
   /* ---------- Llevar a Operación simulada ---------- */
-  function llevarAOperación simulada() {
+  function llevarATrading() {
     const n = modelos[seleccion].n;
     const registro = {
       nivel: n.nivel,
@@ -236,7 +236,7 @@
     const toast = $('#pf-toast');
     toast.classList.toggle('pf-toast-err', !ok);
     toast.innerHTML = ok
-      ? `<strong>Portafolio ${esc(n.nivel)} listo para Operación simulada.</strong> Se guardaron ${Object.keys(n.pesos).length} activos con sus pesos (datos al ${esc(fechaLarga(datos.fecha))}). <a href="trading.html">Abrir Operación simulada simulado</a>`
+      ? `<strong>Portafolio ${esc(n.nivel)} listo para Operación simulada.</strong> Se guardaron ${Object.keys(n.pesos).length} activos con sus pesos (datos al ${esc(fechaLarga(datos.fecha))}). <a href="trading.html">Abrir Operación simulada</a>`
       : '<strong>No se pudo guardar el portafolio.</strong> El navegador bloqueó el almacenamiento local; revise sus permisos e inténtelo de nuevo.';
   }
 
@@ -254,7 +254,7 @@
     pintarAlternativa();
     crearGraficos();
 
-    $('#btn-trading').addEventListener('click', llevarAOperación simulada);
+    $('#btn-trading').addEventListener('click', llevarATrading);
 
     // Moderado queda seleccionado por defecto; si no existe, el nivel central
     const idx = modelos.findIndex(m => m.n.nivel === NIVEL_POR_DEFECTO);

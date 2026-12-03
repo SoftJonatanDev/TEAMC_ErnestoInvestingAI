@@ -1,4 +1,4 @@
-const CACHE = 'ernesto-investing-ai-v1';
+const CACHE = 'ernesto-investing-ai-v2';
 const BASE = new URL('./', self.location);
 
 const PAGES = [
