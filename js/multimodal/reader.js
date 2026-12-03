@@ -62,7 +62,7 @@
  function summary(doc){
   if(!doc)return 'La página está cargando.';
   const page=doc.body.dataset.page,title=doc.querySelector('h1')?.textContent||doc.title;
-  const selectors={dashboard:'#dashboard-metrics,#market-insight,#chart-summary',trading:'#trading-metrics,#order-estimate,#available-label',watchlist:'.metrics-grid,#watch-summary',leaderboard:'.metrics-grid',clasificacion:'.kpis,.resumen,#resumen',regresion:'#kpis,#resumen',optimizador:'#detalle,.opt-detalle',portafolios:'.pf-det-cab,.kpis',backtesting:'.bt-summary,.kpis',perfil:'.account-grid'};
+  const selectors={dashboard:'#dashboard-metrics,#market-insight,#chart-summary',trading:'#trading-metrics,#order-estimate,#available-label',watchlist:'.metrics-grid,#watch-summary',leaderboard:'.metrics-grid',clasificacion:'.kpis,.resumen,#resumen',regresion:'#kpis,#resumen',recomendaciones:'#recommendation-summary,#recommendation-content',optimizador:'#detalle,.opt-detalle',portafolios:'.pf-det-cab,.kpis',backtesting:'.bt-summary,.kpis',perfil:'.account-grid'};
   const chunks=[tidy(title)+'. Entorno educativo de datos sintéticos.'];
   if(selectors[page])for(const el of doc.querySelectorAll(selectors[page]))if(visible(el))chunks.push(tidy(el.innerText));
   if(chunks.length===1){const p=doc.querySelector('.page-heading p:last-child');if(p)chunks.push(tidy(p.textContent));const chart=doc.querySelector('.js-plotly-plot');if(chart)chunks.push(chartText(chart));else for(const el of [...doc.querySelectorAll('main h2,main p')].slice(0,8))if(visible(el))chunks.push(tidy(el.innerText));}

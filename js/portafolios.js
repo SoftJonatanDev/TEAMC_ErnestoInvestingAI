@@ -10,7 +10,7 @@
 
   /* ---------- Constantes ---------- */
   const ARCHIVO = '08_portafolios_3_niveles_riesgo.json';
-  const CLAVE_STORE = 'eia_pf';   // clave de localStorage para Trading
+  const CLAVE_STORE = 'eia_pf';   // clave de localStorage para Operación simulada
   const OTROS = 'Otros';                           // activos sin fila en detalle_activos (peso muy bajo)
   const NIVEL_POR_DEFECTO = 'Moderado';
 
@@ -170,7 +170,7 @@
     $('#det-nombre').textContent = 'Portafolio ' + n.nivel;
     $('#det-desc').textContent = `${n.descripcion} Origen: ${n.origen}. Restricciones: ${n.restricciones}.`;
     $('#det-caption').textContent = `Detalle del portafolio ${n.nivel}: peso, grupo, razón de inclusión y señales relacionadas de cada activo`;
-    $('#btn-trading').setAttribute('aria-label', `Llevar a Trading el portafolio ${n.nivel}`);
+    $('#btn-trading').setAttribute('aria-label', `Llevar a Operación simulada el portafolio ${n.nivel}`);
 
     $('#det-cuerpo').innerHTML = m.det.map(d => {
       const tk = esc(d.ticker), q = encodeURIComponent(d.ticker);
@@ -214,8 +214,8 @@
     if (cambio) $('#pf-toast').innerHTML = '';   // la confirmación anterior ya no aplica
   }
 
-  /* ---------- Llevar a Trading ---------- */
-  function llevarATrading() {
+  /* ---------- Llevar a Operación simulada ---------- */
+  function llevarAOperación simulada() {
     const n = modelos[seleccion].n;
     const registro = {
       nivel: n.nivel,
@@ -236,7 +236,7 @@
     const toast = $('#pf-toast');
     toast.classList.toggle('pf-toast-err', !ok);
     toast.innerHTML = ok
-      ? `<strong>Portafolio ${esc(n.nivel)} listo para Trading.</strong> Se guardaron ${Object.keys(n.pesos).length} activos con sus pesos (datos al ${esc(fechaLarga(datos.fecha))}). <a href="trading.html">Abrir Trading simulado</a>`
+      ? `<strong>Portafolio ${esc(n.nivel)} listo para Operación simulada.</strong> Se guardaron ${Object.keys(n.pesos).length} activos con sus pesos (datos al ${esc(fechaLarga(datos.fecha))}). <a href="trading.html">Abrir Operación simulada simulado</a>`
       : '<strong>No se pudo guardar el portafolio.</strong> El navegador bloqueó el almacenamiento local; revise sus permisos e inténtelo de nuevo.';
   }
 
@@ -254,7 +254,7 @@
     pintarAlternativa();
     crearGraficos();
 
-    $('#btn-trading').addEventListener('click', llevarATrading);
+    $('#btn-trading').addEventListener('click', llevarAOperación simulada);
 
     // Moderado queda seleccionado por defecto; si no existe, el nivel central
     const idx = modelos.findIndex(m => m.n.nivel === NIVEL_POR_DEFECTO);

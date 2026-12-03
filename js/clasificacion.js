@@ -161,7 +161,7 @@
     EIA.setTicker(t);
     $('#selTicker').value = t;
     try {   // mantiene la URL sincronizada para compartir/volver
-      const u = new URL(location.href); u.searchParams.set('ticker', t); history.replaceState(null, '', u);
+      const u = new URL(location.href); u.searchParams.set('ticker', t); history.pushState({ticker:t}, '', u);
     } catch (e) { /* entornos sin history: se ignora */ }
     renderKPIs(); marcarColumna(); renderCTA();
   }
@@ -201,5 +201,10 @@
     renderPills(); renderTickerSelect(); renderKPIs(); renderHeatmap();
     renderModeloSelect(); renderMetricas(); renderCTA();
     enlazarEventos();
+    try { const u=new URL(location.href);u.searchParams.set('ticker',ST.ticker);history.replaceState({ticker:ST.ticker},'',u); } catch (_) {}
+    window.addEventListener('popstate',()=>{
+      const t=(new URLSearchParams(location.search).get('ticker')||'').toUpperCase();
+      if(ST.idx[t]) elegirTicker(t);
+    });
   };
 })();

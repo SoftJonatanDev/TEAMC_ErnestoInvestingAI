@@ -3,7 +3,7 @@ const PAGES = [
   ["index.html", "nav_dash", "dashboard"], ["watchlist.html", "nav_watch", "watchlist"],
   ["trading.html", "nav_trade", "trading"], ["leaderboard.html", "nav_lead", "leaderboard"],
   ["clasificacion.html", "nav_clasif", "clasificacion", 1], ["regresion.html", "nav_reg", "regresion", 1],
-  ["optimizador.html", "nav_opt", "optimizador", 1], ["portafolios.html", "nav_port", "portafolios", 1],
+  ["recomendaciones.html", "nav_recommendations", "recomendaciones", 1], ["optimizador.html", "nav_opt", "optimizador", 1], ["portafolios.html", "nav_port", "portafolios", 1],
   ["backtesting.html", "nav_back", "backtesting", 1], ["perfil.html", "nav_perfil", "perfil"],
   ["configuracion.html", "nav_config", "configuracion"], ["ayuda.html", "nav_ayuda", "ayuda"],
   ["acerca.html", "nav_acerca", "acerca"]

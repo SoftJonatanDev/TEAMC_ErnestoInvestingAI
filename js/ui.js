@@ -108,7 +108,7 @@
       const pages=(window.PREMIUM_PAGES||[]).filter(p=>(p[1]+' '+p[2]).toLowerCase().includes(q)).slice(0,q?4:3);
       const assets=(window.Market?.assets||[]).filter(a=>(a.ticker+' '+a.nombre).toLowerCase().includes(q)).slice(0,6);
       results.innerHTML=(pages.length?`<div class="list-label">ESPACIOS DE TRABAJO</div>`+pages.map(p=>`<a class="search-result" href="${p[0]}">${icon(p[3])}<span>${esc(p[1])}</span>${icon('arrow',16)}</a>`).join(''):'')+(assets.length?'<div class="list-label">ACTIVOS \u00b7 DATOS SINT\u00c9TICOS</div>'+assets.map(a=>`<a class="search-result" href="index.html?ticker=${a.ticker}">${asset(a.ticker,a.nombre,true)}<span class="result-price">${money(Market.quote(a.ticker).last)}</span></a>`).join(''):'');
-      if(!pages.length&&!assets.length)results.innerHTML=empty('Sin resultados','Prueba con un s\u00edmbolo como NVDA o un m\u00f3dulo como Trading.');
+      if(!pages.length&&!assets.length)results.innerHTML=empty('Sin resultados','Prueba con un s\u00edmbolo como NVDA o un m\u00f3dulo como Operación simulada.');
     }
     input.oninput=render;
     d.addEventListener('keydown',e=>{const links=[...results.querySelectorAll('a')];if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();active=(active+(e.key==='ArrowDown'?1:-1)+links.length)%links.length;links.forEach((a,i)=>a.classList.toggle('highlighted',i===active));links[active]?.focus();}else if(e.key==='Enter'&&document.activeElement===input){e.preventDefault();links[0]?.click();}});
@@ -119,5 +119,16 @@
     const d=modal('Centro de notificaciones',`<p class="mut">Actividad de tu simulaci\u00f3n, guardada en este navegador.</p><div class="notification-list">${items.length?items.map(n=>`<article class="notification"><span class="notification-icon">${icon(n.type==='order'?'trade':n.type==='alert'?'bell':'info')}</span><div><strong>${esc(n.title)}</strong><p>${esc(n.message)}</p><small>${new Date(n.time).toLocaleString(language(),{dateStyle:'short',timeStyle:'short'})}</small></div></article>`).join(''):empty('Todo al d\u00eda','Las confirmaciones de \u00f3rdenes y las alertas aparecer\u00e1n aqu\u00ed.')}</div>`,{className:'notifications-dialog'});
     Market.markNotificationsRead();return d;
   }
-  window.UI={esc,icon,num,money,pct,sign,spark,asset,toast,modal,confirm,csv,empty,css,plotLayout,plotConfig,search,notifications};
+  function accelerators() {
+    if(document.querySelector('dialog.shortcuts-dialog'))return;
+    return modal('Aceleradores de teclado',`
+      <div class="shortcut-list">
+        <div><span>Buscar activos o m\u00f3dulos</span><span><kbd>Ctrl</kbd> + <kbd>K</kbd> / <kbd>Cmd</kbd> + <kbd>K</kbd></span></div>
+        <div><span>Abrir esta ayuda</span><kbd>?</kbd></div>
+        <div><span>Cerrar ventana o men\u00fa</span><kbd>Escape</kbd></div>
+        <div><span>Recorrer tablas y gr\u00e1ficos</span><kbd>Tab</kbd></div>
+      </div>
+    `,{className:'shortcuts-dialog'});
+  }
+  window.UI={esc,icon,num,money,pct,sign,spark,asset,toast,modal,confirm,csv,empty,css,plotLayout,plotConfig,search,notifications,accelerators};
 })();

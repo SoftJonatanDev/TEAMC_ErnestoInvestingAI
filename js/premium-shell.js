@@ -2,14 +2,15 @@
 (() => {
   'use strict';
   const pages=[
-    ['index.html','Panorama de mercado','dashboard','grid','Mercados','Tus activos, tus se\u00f1ales y tu siguiente movimiento.'],
-    ['watchlist.html','Tu lista de seguimiento','watchlist','star','Mercados','Los activos que importan. Las alertas que necesitas.'],
-    ['trading.html','Centro de operaciones','trading','trade','Mercados','Practica decisiones de inversi\u00f3n en un entorno seguro.'],
-    ['leaderboard.html','Liga de inversores','leaderboard','trophy','Mercados','Explora la clasificaci\u00f3n y sigue tu progreso.'],
-    ['clasificacion.html','Clasificaci\u00f3n de tendencias','clasificacion','brain','Laboratorio IA','Explora las se\u00f1ales de 18 modelos sobre 26 activos.'],
-    ['regresion.html','Proyecciones a 30 sesiones','regresion','chart','Laboratorio IA','Del historial sint\u00e9tico a los posibles escenarios de precio.'],
-    ['optimizador.html','Dise\u00f1a tu estrategia','optimizador','sliders','Laboratorio IA','Encuentra el equilibrio entre retorno, diversificaci\u00f3n y riesgo.'],
-    ['portafolios.html','Portafolios por perfil','portafolios','pie','Laboratorio IA','Tres formas de distribuir el riesgo. Una visi\u00f3n de conjunto.'],
+    ['index.html','Panel','dashboard','grid','Mercados','Tus activos, tus se\u00f1ales y tu siguiente movimiento.'],
+    ['watchlist.html','Vigilancia','watchlist','star','Mercados','Los activos que importan. Las alertas que necesitas.'],
+    ['trading.html','Operaci\u00f3n simulada','trading','trade','Mercados','Practica decisiones de inversi\u00f3n en un entorno seguro.'],
+    ['leaderboard.html','Ranking simulado','leaderboard','trophy','Mercados','Explora la clasificaci\u00f3n y sigue tu progreso.'],
+    ['clasificacion.html','Clasificaci\u00f3n SUBE/BAJA','clasificacion','brain','Laboratorio IA','Explora las se\u00f1ales de 18 modelos sobre 26 activos.'],
+    ['regresion.html','Regresi\u00f3n a 30 sesiones','regresion','chart','Laboratorio IA','Del historial sint\u00e9tico a los posibles escenarios de precio.'],
+    ['recomendaciones.html','Recomendaciones','recomendaciones','spark','Laboratorio IA','Compara clasificaci\u00f3n, proyecci\u00f3n y conflictos estad\u00edsticos.'],
+    ['optimizador.html','Optimizador de cartera','optimizador','sliders','Laboratorio IA','Encuentra el equilibrio entre retorno, diversificaci\u00f3n y riesgo.'],
+    ['portafolios.html','Portafolios en 3 niveles','portafolios','pie','Laboratorio IA','Tres formas de distribuir el riesgo. Una visi\u00f3n de conjunto.'],
     ['backtesting.html','Eval\u00faa tu estrategia','backtesting','history','Laboratorio IA','Analiza el comportamiento de portafolios sobre historia sint\u00e9tica.'],
     ['perfil.html','Tu perfil de inversor','perfil','user','Tu espacio','Un resumen de tu cuenta educativa y tus preferencias.'],
     ['configuracion.html','Tu espacio, a tu medida','configuracion','settings','Tu espacio','Personaliza el idioma, la regi\u00f3n y la apariencia.'],
@@ -18,8 +19,8 @@
   ];
   window.PREMIUM_PAGES=pages;
   let current;
-  const shortLabels=['Dashboard','Watchlist','Trading','Leaderboard','Clasificaci\u00f3n','Regresi\u00f3n','Optimizador','Portafolios','Backtesting','Mi perfil','Configuraci\u00f3n','Centro de ayuda','Acerca del proyecto'];
-  const keys=['nav_dash','nav_watch','nav_trade','nav_lead','nav_clasif','nav_reg','nav_opt','nav_port','nav_back','nav_perfil','nav_config','nav_ayuda','nav_acerca'];
+  const shortLabels=['Panel','Vigilancia','Operaci\u00f3n simulada','Ranking simulado','Clasificaci\u00f3n SUBE/BAJA','Regresi\u00f3n a 30 sesiones','Recomendaciones','Optimizador de cartera','Portafolios en 3 niveles','Backtesting','Mi perfil','Configuraci\u00f3n','Centro de ayuda','Acerca del proyecto'];
+  const keys=['nav_dash','nav_watch','nav_trade','nav_lead','nav_clasif','nav_reg','nav_recommendations','nav_opt','nav_port','nav_back','nav_perfil','nav_config','nav_ayuda','nav_acerca'];
   function build(){
     current=pages.find(p=>p[2]===document.body.dataset.page)||pages[0];
     document.documentElement.setAttribute('data-theme',store('eia_theme')||'dark');
@@ -49,7 +50,11 @@
     document.querySelector('#tema').onclick=()=>{EIA.setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');updateThemeIcon();};
     document.querySelector('.command-trigger').onclick=UI.search;document.querySelector('#notifications-trigger').onclick=UI.notifications;
     document.querySelector('.mobile-menu').onclick=()=>toggleNav(true);document.querySelector('.sidebar-close').onclick=()=>toggleNav(false);document.querySelector('.nav-backdrop').onclick=()=>toggleNav(false);
-    document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();UI.search();}if(e.key==='Escape')toggleNav(false);
+    document.addEventListener('keydown',e=>{
+      const editable=e.target.closest('input,textarea,select,[contenteditable="true"]');
+      if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();UI.search();}
+      if(!editable&&e.key==='?'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();UI.accelerators();}
+      if(e.key==='Escape')toggleNav(false);
       if(e.key==='Tab'&&document.body.classList.contains('nav-open')){const list=[...document.querySelector('.sidebar').querySelectorAll('a,button')].filter(e=>e.offsetParent!==null);if(e.shiftKey&&document.activeElement===list[0]){e.preventDefault();list.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===list.at(-1)){e.preventDefault();list[0].focus();}}
     });
     window.addEventListener('themechange',updateThemeIcon);

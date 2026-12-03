@@ -3,7 +3,7 @@
 'use strict';
 window.EIAMultimodalHost=true;
 const $=s=>document.querySelector(s),frame=$('#mm-app'),cursor=$('#mm-cursor'),highlight=$('#mm-highlight');
-const pages=['index','watchlist','trading','leaderboard','clasificacion','regresion','optimizador','portafolios','backtesting','perfil','configuracion','ayuda','acerca'].map(x=>x+'.html');
+const pages=['index','watchlist','trading','leaderboard','clasificacion','regresion','recomendaciones','optimizador','portafolios','backtesting','perfil','configuracion','ayuda','acerca'].map(x=>x+'.html');
 const defaults={rate:1,pitch:1,volume:.85,voiceURI:'',allowRemote:false,hoverRead:false,autoRead:false,notifyRead:false,sensitivity:1,smoothing:.3,mirror:true,bounds:{left:.14,right:.86,top:.12,bottom:.88}};
 let stored={};try{stored=JSON.parse(localStorage.getItem('eia_multimodal_v1'))||{};}catch{}
 const prefs={...defaults,...stored};

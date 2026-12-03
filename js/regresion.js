@@ -1,5 +1,5 @@
 /* ==========================================================================
-   regresion.js — Módulo de Regresión de precios a 30 sesiones (ECharts)
+   regresion.js — Módulo de Regresión a 30 sesiones (ECharts)
    Datos sintéticos · pronóstico simulado, no es asesoría de inversión.
 
    Entradas:
@@ -104,6 +104,7 @@
     var solicitado = (new URLSearchParams(location.search).get('ticker') || EIA.ticker() || '').toUpperCase();
     estado.ticker = tickers.find(function (t) { return t.toUpperCase() === solicitado; }) || tickers[0];
     EIA.setTicker(estado.ticker);
+    try { var initialUrl=new URL(location.href);initialUrl.searchParams.set('ticker',estado.ticker);initialUrl.searchParams.set('horizonte','30');history.replaceState({ticker:estado.ticker,horizonte:30},'',initialUrl); } catch (_) {}
 
     asignarColores();
     seleccionarPorFamilia('todos');
@@ -139,6 +140,16 @@
       estado.visibles.clear();
       construirListaModelos(); dibujarGrafico(); pintarKPIs();
     });
+    window.addEventListener('popstate', function () {
+      var params = new URLSearchParams(location.search);
+      var t = (params.get('ticker') || '').toUpperCase();
+      if (tickers.includes(t) && t !== estado.ticker) {
+        estado.ticker = t;
+        EIA.setTicker(t);
+        sel.value = t;
+        actualizarTodo();
+      }
+    });
 
     $('app').hidden = false;
     $('mensaje').textContent = '';
@@ -157,7 +168,7 @@
     try {
       var url = new URL(location.href);
       url.searchParams.set('ticker', estado.ticker);
-      history.replaceState(null, '', url);
+      history.pushState({ticker:estado.ticker}, '', url);
     } catch (e) {
       // Si el entorno no permite modificar el historial, el selector sigue funcionando.
     }
