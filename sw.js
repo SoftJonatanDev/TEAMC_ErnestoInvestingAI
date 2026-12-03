@@ -1,5 +1,13 @@
-const CACHE = 'ernesto-investing-ai-v2';
+const CACHE = 'ernesto-investing-ai-v3';
 const BASE = new URL('./', self.location);
+
+function offlineResponse() {
+  return new Response('Sin conexión', {
+    status: 503,
+    statusText: 'Offline',
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+  });
+}
 
 const PAGES = [
   'index.html','watchlist.html','trading.html','leaderboard.html',
@@ -64,7 +72,7 @@ self.addEventListener('fetch', event => {
           caches.open(CACHE).then(cache => cache.put(event.request, copy));
         }
         return response;
-      }).catch(() => caches.match(url('index.html'))))
+      }).catch(() => caches.match(url('index.html')).then(fallback => fallback || offlineResponse())))
     );
     return;
   }
@@ -77,7 +85,7 @@ self.addEventListener('fetch', event => {
           caches.open(CACHE).then(cache => cache.put(event.request, copy));
         }
         return response;
-      }).catch(() => cached);
+      }).catch(() => cached || offlineResponse());
       return cached || network;
     })
   );
