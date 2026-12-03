@@ -3,7 +3,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e141b;--panel:#17202b;--fg:#e9eff5;--mut:#aab7c4;--bd:#2c3a49;--ac:#7db7ff;--ac2:#52d1a2;--up:#52d18a;--dn:#ff8a80;--warn:#ffcc66;--hl:#1e2c3d}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,Segoe UI,Roboto,Arial,sans-serif}
-.skip{position:absolute;left:-999px;top:0;background:var(--ac);color:#fff;padding:.6rem 1rem;z-index:99}.skip:focus{left:8px;top:8px}
+.skip{position:absolute;inset-inline-start:-999px;top:0;background:var(--ac);color:#fff;padding:.6rem 1rem;z-index:99}.skip:focus{inset-inline-start:8px;top:8px}
 header.top{background:var(--panel);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:20}
 .bar{max-width:78rem;margin:0 auto;padding:.5rem 1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
 .brand{font-weight:700;font-size:1.1rem;color:var(--fg);text-decoration:none}.brand span{color:var(--ac)}
@@ -18,12 +18,12 @@ button:hover{background:var(--hl)}button.primary{background:var(--ac);color:#fff
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 main{max-width:78rem;margin:0 auto;padding:1rem 1rem 3rem}
 h1{font-size:1.55rem;margin:.5rem 0}h2{font-size:1.15rem;margin:1.2rem 0 .5rem}
-.aviso{background:var(--hl);border:1px solid var(--bd);border-left:4px solid var(--warn);padding:.6rem .9rem;border-radius:8px;color:var(--mut);font-size:.92rem}
+.aviso{background:var(--hl);border:1px solid var(--bd);border-inline-start:4px solid var(--warn);padding:.6rem .9rem;border-radius:8px;color:var(--mut);font-size:.92rem}
 .grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
 .card{background:var(--panel);border:1px solid var(--bd);border-radius:12px;padding:1rem}
 .kpi .v{font-size:1.6rem;font-weight:700}.up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--mut)}
 table{width:100%;border-collapse:collapse;background:var(--panel);font-size:.93rem}
-th,td{padding:.45rem .6rem;border-bottom:1px solid var(--bd);text-align:right}th:first-child,td:first-child,td.l,th.l{text-align:left}
+th,td{padding:.45rem .6rem;border-bottom:1px solid var(--bd);text-align:end}th:first-child,td:first-child,td.l,th.l{text-align:start}
 th{background:var(--hl);position:sticky;top:0}
 .tw{overflow:auto;max-height:28rem;border:1px solid var(--bd);border-radius:10px}
 label{display:block;font-weight:600;margin:.5rem 0 .2rem}
@@ -62,13 +62,13 @@ pre{background:var(--hl);padding:.8rem;border-radius:8px;overflow:auto;font-size
 :where(body[data-page="backtesting"]) th button .si::after{content:"↕";color:var(--mut);font-weight:400}
 :where(body[data-page="backtesting"]) th[aria-sort="ascending"] button .si::after{content:"▲";color:var(--ac)}
 :where(body[data-page="backtesting"]) th[aria-sort="descending"] button .si::after{content:"▼";color:var(--ac)}
-:where(body[data-page="backtesting"]) td.l .sw{margin-right:.45rem;vertical-align:middle}
+:where(body[data-page="backtesting"]) td.l .sw{margin-inline-end:.45rem;vertical-align:middle}
 :where(body[data-page="backtesting"]) .lider td{background:var(--hl)}
 @supports (background:color-mix(in srgb,red,blue)){
 :where(body[data-page="backtesting"]) .lider td{background:color-mix(in srgb,var(--up) 12%,var(--panel))}
 }
 :where(body[data-page="backtesting"]) .lider td:first-child{box-shadow:inset 4px 0 0 var(--up)}
-:where(body[data-page="backtesting"]) .sup{display:inline-block;margin-left:.5rem;padding:.05rem .5rem;border-radius:999px;background:var(--up);color:var(--bg);font-size:.72rem;font-weight:700;letter-spacing:.04em}
+:where(body[data-page="backtesting"]) .sup{display:inline-block;margin-inline-start:.5rem;padding:.05rem .5rem;border-radius:999px;background:var(--up);color:var(--bg);font-size:.72rem;font-weight:700;letter-spacing:.04em}
 :where(body[data-page="backtesting"]) .dos{display:grid;gap:1rem;grid-template-columns:minmax(0,3fr) minmax(0,2fr);margin-top:1rem}
 @media (max-width:800px){
 :where(body[data-page="backtesting"]) .dos{grid-template-columns:minmax(0,1fr)}
@@ -81,7 +81,7 @@ pre{background:var(--hl);padding:.8rem;border-radius:8px;overflow:auto;font-size
 :where(body[data-page="backtesting"]) .cart-w strong{display:block;font-size:.9rem}
 :where(body[data-page="backtesting"]) .cart-w ul{list-style:none;margin:.2rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.3rem}
 :where(body[data-page="backtesting"]) .cart-w li{border:1px solid var(--bd);border-radius:6px;padding:.05rem .45rem;font-size:.85rem}
-:where(body[data-page="backtesting"]) .interp{border-left:4px solid var(--ac)}
+:where(body[data-page="backtesting"]) .interp{border-inline-start:4px solid var(--ac)}
 :where(body[data-page="backtesting"]) .interp .eyebrow{margin:0}
 :where(body[data-page="backtesting"]) .interp h2{margin:.2rem 0 .6rem}
 :where(body[data-page="backtesting"]) .interp p{margin:.5rem 0}
@@ -123,15 +123,15 @@ pre{background:var(--hl);padding:.8rem;border-radius:8px;overflow:auto;font-size
 :where(body[data-page="clasificacion"]) .hm-head h2{margin:0}
 :where(body[data-page="clasificacion"]) .hm-head p{margin:0}
 :where(body[data-page="clasificacion"]) .leg{display:flex;gap:.9rem;font-size:.82rem;font-weight:600}
-:where(body[data-page="clasificacion"]) .leg i{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;vertical-align:-1px;margin-right:.3rem}
+:where(body[data-page="clasificacion"]) .leg i{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;vertical-align:-1px;margin-inline-end:.3rem}
 :where(body[data-page="clasificacion"]) .leg .lb i{background:var(--dnbg);border:1px solid var(--dnt)}
 :where(body[data-page="clasificacion"]) .leg .ls i{background:var(--upbg);border:1px solid var(--upt)}
 :where(body[data-page="clasificacion"]) .hm{margin-top:.75rem;max-height:30rem;overflow:auto;scroll-behavior:smooth;border:1px solid var(--bd);border-radius:10px;max-width:100%}
 :where(body[data-page="clasificacion"]) .hm table{width:max-content;min-width:100%;border-collapse:separate;border-spacing:0}
 :where(body[data-page="clasificacion"]) .hm th, :where(body[data-page="clasificacion"]) .hm td{padding:.3rem .35rem;border-bottom:1px solid var(--bd);text-align:center;background:var(--panel)}
 :where(body[data-page="clasificacion"]) .hm thead th{position:sticky;top:0;z-index:2;background:var(--hl);border-bottom:2px solid var(--bd)}
-:where(body[data-page="clasificacion"]) .hm tbody th{position:sticky;top:auto;left:0;z-index:1;text-align:left;min-width:10.5rem;font-weight:600;background:var(--panel);border-right:1px solid var(--bd)}
-:where(body[data-page="clasificacion"]) .hm thead th:first-child{left:0;z-index:3;text-align:left}
+:where(body[data-page="clasificacion"]) .hm tbody th{position:sticky;top:auto;inset-inline-start:0;z-index:1;text-align:start;min-width:10.5rem;font-weight:600;background:var(--panel);border-inline-end:1px solid var(--bd)}
+:where(body[data-page="clasificacion"]) .hm thead th:first-child{inset-inline-start:0;z-index:3;text-align:start}
 :where(body[data-page="clasificacion"]) .hm th .fam{display:inline-block;margin-top:.15rem;font-size:.72rem;font-weight:700;padding:0 .4rem;border:1px solid var(--bd);border-radius:999px;color:var(--mut)}
 :where(body[data-page="clasificacion"]) .hm .th-b{display:block;width:100%;background:transparent;border:0;font-weight:700;font-size:.82rem;padding:.25rem .3rem;border-radius:6px;min-width:4.2rem}
 :where(body[data-page="clasificacion"]) .hm th.sel .th-b{background:var(--ac);color:var(--onac)}
@@ -150,11 +150,11 @@ pre{background:var(--hl);padding:.8rem;border-radius:8px;overflow:auto;font-size
 :where(body[data-page="clasificacion"]) .mrow{display:grid;grid-template-columns:5.5rem 1fr 4rem;gap:.6rem;align-items:center;margin:.45rem 0;font-size:.88rem}
 :where(body[data-page="clasificacion"]) .mrow .tr{height:.5rem;border-radius:999px;background:var(--hl);border:1px solid var(--bd);overflow:hidden}
 :where(body[data-page="clasificacion"]) .mrow .fl{height:100%;background:var(--ac)}
-:where(body[data-page="clasificacion"]) .mrow .pv{text-align:right;font-weight:700}
+:where(body[data-page="clasificacion"]) .mrow .pv{text-align:end;font-weight:700}
 :where(body[data-page="clasificacion"]) .nota{margin-top:1rem;padding:.6rem .8rem;background:var(--hl);border-radius:8px;color:var(--mut);font-size:.85rem}
 :where(body[data-page="clasificacion"]) .cm{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:.4rem;background:transparent;font-size:.85rem}
 :where(body[data-page="clasificacion"]) .cm th, :where(body[data-page="clasificacion"]) .cm td{border:0;background:transparent;text-align:center;padding:.2rem;position:static}
-:where(body[data-page="clasificacion"]) .cm th[scope="row"]{text-align:left;width:5.5rem}
+:where(body[data-page="clasificacion"]) .cm th[scope="row"]{text-align:start;width:5.5rem}
 :where(body[data-page="clasificacion"]) .cm td{border-radius:8px;padding:.7rem .3rem}
 :where(body[data-page="clasificacion"]) .cm td b{display:block;font-size:1.25rem}
 :where(body[data-page="clasificacion"]) .cm td span{font-size:.78rem}
@@ -221,18 +221,18 @@ pre{background:var(--hl);padding:.8rem;border-radius:8px;overflow:auto;font-size
 :where(body[data-page="optimizador"]) .pista{height:.65rem;background:var(--hl);border:1px solid var(--bd);border-radius:999px;overflow:hidden}
 :where(body[data-page="optimizador"]) .barra{height:100%;background:var(--ac)}
 :where(body[data-page="optimizador"]) .barra.tope{background:repeating-linear-gradient(45deg,var(--ac),var(--ac) 4px,var(--ac2) 4px,var(--ac2) 8px)}
-:where(body[data-page="optimizador"]) .val{text-align:right}
+:where(body[data-page="optimizador"]) .val{text-align:end}
 :where(body[data-page="optimizador"]) .nota-barras, :where(body[data-page="optimizador"]) .chequeo{margin:.55rem 0 0;font-size:.82rem;color:var(--mut)}
 :where(body[data-page="optimizador"]) .chequeo{padding:.55rem .65rem;border:1px solid var(--bd);border-radius:8px;background:var(--hl);color:var(--fg)}
-:where(body[data-page="optimizador"]) .chequeo.ok{border-left:4px solid var(--up)}
-:where(body[data-page="optimizador"]) .chequeo.mal{border-left:4px solid var(--dn)}
+:where(body[data-page="optimizador"]) .chequeo.ok{border-inline-start:4px solid var(--up)}
+:where(body[data-page="optimizador"]) .chequeo.mal{border-inline-start:4px solid var(--dn)}
 :where(body[data-page="optimizador"]) .chequeo p{margin:.1rem 0}
 :where(body[data-page="optimizador"]) .bloque{margin-top:1rem}
 :where(body[data-page="optimizador"]) .bloque h2{margin:0 0 .6rem}
 :where(body[data-page="optimizador"]) .explica{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
 :where(body[data-page="optimizador"]) .explica h3{margin:0 0 .2rem;font-size:1rem}
 :where(body[data-page="optimizador"]) .explica p{margin:0;font-size:.9rem}
-:where(body[data-page="optimizador"]) .porque{margin-top:1rem;padding:.8rem 1rem;border-left:4px solid var(--ac);border-radius:0 8px 8px 0;background:var(--hl)}
+:where(body[data-page="optimizador"]) .porque{margin-top:1rem;padding:.8rem 1rem;border-inline-start:4px solid var(--ac);border-radius:8px;background:var(--hl)}
 :where(body[data-page="optimizador"]) .porque p{margin:.2rem 0}
 :where(body[data-page="optimizador"]) .chips{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:.5rem 0;padding:0}
 :where(body[data-page="optimizador"]) .chips li{padding:.15rem .6rem;border:1px solid var(--bd);border-radius:999px;background:var(--hl);font-weight:700}
@@ -286,9 +286,9 @@ pre{background:var(--hl);padding:.8rem;border-radius:8px;overflow:auto;font-size
 :where(body[data-page="portafolios"]) .pf-card:hover{border-color:var(--mut)}
 :where(body[data-page="portafolios"]) .pf-card[aria-pressed="true"]{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
 :where(body[data-page="portafolios"]) .pf-card:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
-:where(body[data-page="portafolios"]) .pf-check{display:none;position:absolute;top:.8rem;right:.8rem;color:var(--ac)}
+:where(body[data-page="portafolios"]) .pf-check{display:none;position:absolute;top:.8rem;inset-inline-end:.8rem;color:var(--ac)}
 :where(body[data-page="portafolios"]) .pf-card[aria-pressed="true"] .pf-check{display:block}
-:where(body[data-page="portafolios"]) .pf-head{display:flex;gap:.6rem;align-items:center;padding-right:2rem}
+:where(body[data-page="portafolios"]) .pf-head{display:flex;gap:.6rem;align-items:center;padding-inline-end:2rem}
 :where(body[data-page="portafolios"]) .pf-bar{flex:none;width:.3rem;align-self:stretch;min-height:2rem;border-radius:4px;background:var(--lv)}
 :where(body[data-page="portafolios"]) .pf-eyebrow{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 :where(body[data-page="portafolios"]) .pf-name{font-size:1.15rem;font-weight:700;line-height:1.2}
@@ -302,7 +302,7 @@ pre{background:var(--hl);padding:.8rem;border-radius:8px;overflow:auto;font-size
 :where(body[data-page="portafolios"]) .pf-met dt{margin:0;font-size:.75rem;color:var(--mut)}
 :where(body[data-page="portafolios"]) .pf-met dd{margin:0;font-size:1.05rem;font-weight:700}
 :where(body[data-page="portafolios"]) .pf-leg{list-style:none;margin:.75rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.3rem .85rem;font-size:.8rem}
-:where(body[data-page="portafolios"]) .pf-dot{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.3rem;vertical-align:baseline}
+:where(body[data-page="portafolios"]) .pf-dot{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-inline-end:.3rem;vertical-align:baseline}
 :where(body[data-page="portafolios"]) .pf-detalle{margin-top:1rem;padding:1.1rem}
 :where(body[data-page="portafolios"]) .pf-det-cab{display:flex;gap:1rem;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:.8rem}
 :where(body[data-page="portafolios"]) .pf-det-cab>div{min-width:0;flex:1 1 16rem}
@@ -311,12 +311,12 @@ pre{background:var(--hl);padding:.8rem;border-radius:8px;overflow:auto;font-size
 :where(body[data-page="portafolios"]) .pf-det-desc{margin:.25rem 0 0;font-size:.88rem}
 :where(body[data-page="portafolios"]) .pf-ir{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.5rem 1rem;font-weight:700;background:var(--ac);color:var(--on-ac);border-color:var(--ac)}
 :where(body[data-page="portafolios"]) .pf-ir:hover{background:var(--ac);color:var(--on-ac);filter:brightness(.9)}
-:where(body[data-page="portafolios"]) .pf-toast{margin:.2rem 0 .8rem;padding:.6rem .9rem;border:1px solid var(--bd);border-left:4px solid var(--ac2);border-radius:8px;background:var(--hl);color:var(--fg);font-size:.92rem}
-:where(body[data-page="portafolios"]) .pf-toast.pf-toast-err{border-left-color:var(--dn)}
+:where(body[data-page="portafolios"]) .pf-toast{margin:.2rem 0 .8rem;padding:.6rem .9rem;border:1px solid var(--bd);border-inline-start:4px solid var(--ac2);border-radius:8px;background:var(--hl);color:var(--fg);font-size:.92rem}
+:where(body[data-page="portafolios"]) .pf-toast.pf-toast-err{border-inline-start-color:var(--dn)}
 :where(body[data-page="portafolios"]) .pf-toast:empty{padding:0;margin:0;border:0;height:0;overflow:hidden}
 :where(body[data-page="portafolios"]) .pf-toast a{color:var(--ac);font-weight:600}
 :where(body[data-page="portafolios"]) .pf-tw{max-height:none;overflow-x:auto;overflow-y:visible}
-:where(body[data-page="portafolios"]) .pf-tabla th, :where(body[data-page="portafolios"]) .pf-tabla td{text-align:left;vertical-align:top}
+:where(body[data-page="portafolios"]) .pf-tabla th, :where(body[data-page="portafolios"]) .pf-tabla td{text-align:start;vertical-align:top}
 :where(body[data-page="portafolios"]) .pf-tabla thead th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 :where(body[data-page="portafolios"]) .pf-tabla tbody th{position:static;background:transparent;color:var(--fg);font-size:1rem}
 :where(body[data-page="portafolios"]) .pf-peso{display:flex;align-items:center;gap:.5rem;min-width:7rem}
@@ -328,7 +328,7 @@ pre{background:var(--hl);padding:.8rem;border-radius:8px;overflow:auto;font-size
 :where(body[data-page="portafolios"]) .pf-alt{margin-top:1rem}
 :where(body[data-page="portafolios"]) .pf-alt summary{cursor:pointer;font-weight:700;min-height:1.75rem}
 :where(body[data-page="portafolios"]) .pf-alt p{margin:.6rem 0}
-:where(body[data-page="portafolios"]) .pf-alt table caption{caption-side:top;text-align:left;padding:.4rem .2rem;font-weight:600;color:var(--fg)}
+:where(body[data-page="portafolios"]) .pf-alt table caption{caption-side:top;text-align:start;padding:.4rem .2rem;font-weight:600;color:var(--fg)}
 :where(body[data-page="portafolios"]) .pf-alt th, :where(body[data-page="portafolios"]) .pf-alt td{padding:.35rem .5rem;font-size:.85rem;overflow-wrap:normal;position:static}
 :where(body[data-page="portafolios"]) .pf-alt tfoot th, :where(body[data-page="portafolios"]) .pf-alt tfoot td{font-weight:700;border-top:2px solid var(--bd)}
 @media (max-width:640px){

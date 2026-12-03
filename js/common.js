@@ -185,9 +185,28 @@ async function initializeI18n() {
   store("eia_pseudo", pseudo ? "1" : "0");
 }
 
+function registerPWA() {
+  if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+  const indicator = document.createElement('div');
+  indicator.className = 'offline-indicator';
+  indicator.setAttribute('role', 'status');
+  indicator.setAttribute('aria-live', 'polite');
+  indicator.hidden = true;
+  indicator.textContent = 'Sin conexión · datos locales disponibles';
+  document.body.append(indicator);
+  const update = () => {
+    indicator.hidden = navigator.onLine;
+  };
+  window.addEventListener('online', update);
+  window.addEventListener('offline', update);
+  update();
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
   try {
     await initializeI18n();
+    registerPWA();
     buildShell();
     await Market.init();
     PremiumShell.connect();
