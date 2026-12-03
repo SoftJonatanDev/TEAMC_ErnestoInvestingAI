@@ -102,3 +102,30 @@ button,.btn,input,select,textarea,table th,table td{max-inline-size:100%}
   .segmented{max-inline-size:100%;flex-wrap:wrap}
   .table-scroll,.tw,.envoltura,.pf-tw,.pf-alt{inline-size:100%;max-inline-size:100vw}
 }
+
+/* Preserve the primary data regions before their asynchronous content renders. */
+:where(body[data-page="watchlist"]) .watch-summary,
+:where(body[data-page="watchlist"]) .table-panel,
+:where(body[data-page="watchlist"]) .alert-grid{min-block-size:520px;contain:layout}
+:where(body[data-page="dashboard"]) .market-status{min-block-size:72px;contain:layout}
+:where(body[data-page="dashboard"]) .market-status .state-card{min-block-size:72px;margin:0}
+:where(body[data-page="dashboard"]) .metrics-grid .metric-card{min-block-size:120px;block-size:120px}
+:where(body[data-page="dashboard"]) .market-chart{min-block-size:420px;block-size:420px}
+:where(body[data-page="dashboard"]) #market-pulse{min-block-size:420px;contain:layout}
+:where(body[data-page="ayuda"]) main{min-block-size:1000px}
+:where(body[data-page="ayuda"]) .help-flow>.card{min-block-size:140px}
+:where(body[data-page="ayuda"]) main>section.card{min-block-size:300px}
+:where(body[data-page="ayuda"]) main>section[aria-labelledby="faq-titulo"]{min-block-size:260px}
+:where(body[data-page="configuracion"]) main{min-block-size:720px}
+:where(body[data-page="configuracion"]) .settings-grid>.card{min-block-size:180px}
+:where(body[data-page="acerca"]) main{min-block-size:620px}
+:where(body[data-page="acerca"]) .about-grid>.card{min-block-size:280px}
+:where(body[data-page="perfil"]) main{min-block-size:700px}
+:where(body[data-page="perfil"]) .account-grid>.card{min-block-size:120px}
+:where(body[data-page="perfil"]) main>section.card{min-block-size:320px}
+
+@media(max-width:680px){
+  :where(body[data-page="watchlist"]) .watch-summary,
+  :where(body[data-page="watchlist"]) .table-panel,
+  :where(body[data-page="watchlist"]) .alert-grid{min-block-size:680px}
+}
