@@ -1,0 +1,98 @@
+{
+  "method": "Real sidebar/iframe and handlers; synthetic 21-landmark hands; offline transport harness.",
+  "results": [
+    {
+      "test": "Actual sidebar links are available",
+      "passed": true,
+      "detail": [
+        "index.html",
+        "watchlist.html",
+        "trading.html",
+        "leaderboard.html",
+        "clasificacion.html",
+        "regresion.html",
+        "recomendaciones.html",
+        "optimizador.html",
+        "portafolios.html",
+        "backtesting.html",
+        "perfil.html",
+        "configuracion.html",
+        "ayuda.html",
+        "acerca.html"
+      ]
+    },
+    {
+      "test": "watchlist.html: fold keeps link, cursor and 149 ms wait (text)",
+      "passed": false,
+      "detail": {
+        "before": 0,
+        "after": 0,
+        "clicks": 0,
+        "trace": [
+          {
+            "t": 233,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 266,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 299,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 332,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 365,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 398,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 431,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 464,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          },
+          {
+            "t": 497,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          },
+          {
+            "t": 530,
+            "locked": false,
+            "scroll": 0,
+            "thumb": "closed"
+          }
+        ],
+        "locked": false,
+        "kind": null
+      }
+    }
+  ]
+}

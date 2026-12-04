@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-03",
+  "version": "2026-12-04-pointing2x-thumbonly",
   "sourceLocale": "es-PE",
   "locales": [
     "es-PE",
@@ -5080,16 +5080,6 @@
       }
     },
     {
-      "source": "Palma abierta, medio segundo",
-      "translations": {
-        "es-PE": "Palma abierta, medio segundo",
-        "en-US": "Open palm for half a second",
-        "ar-EG": "راحة مفتوحة لنصف ثانية",
-        "ja-JP": "手のひらを0.5秒開く",
-        "qu-PE": "Maki pampa kichasqa, kuskan segundo"
-      }
-    },
-    {
       "source": "Pausa los gestos sin apagar la vista previa. Índice durante 1 segundo para reanudar.",
       "translations": {
         "es-PE": "Pausa los gestos sin apagar la vista previa. Índice durante 1 segundo para reanudar.",
@@ -5097,16 +5087,6 @@
         "ar-EG": "أوقف الإيماءات مؤقتاً دون إغلاق المعاينة. ارفع السبابة ثانية للاستئناف.",
         "ja-JP": "プレビューを止めずにジェスチャーを一時停止。人差し指を1秒間伸ばすと再開します。",
         "qu-PE": "Ñawpaq qawayta mana wañuchispa gestokunata samachiy. Índiceta 1 segundota hapiy kutin qallarinapaq."
-      }
-    },
-    {
-      "source": "Puño cerrado",
-      "translations": {
-        "es-PE": "Puño cerrado",
-        "en-US": "Closed fist",
-        "ar-EG": "قبضة مغلقة",
-        "ja-JP": "握りこぶし",
-        "qu-PE": "Maki wichqasqa"
       }
     },
     {
@@ -9227,6 +9207,406 @@
         "ar-EG": "العودة إلى الصفحة العادية",
         "ja-JP": "通常のページに戻る",
         "qu-PE": "Sapa kuti p'anqaman kutiy"
+      }
+    },
+    {
+      "source": "Junta las puntas: el cursor se fija. Tras el tiempo configurado, hace un clic en un control o permite arrastrar el fondo y las gráficas. Separa los dedos para terminar.",
+      "translations": {
+        "es-PE": "Junta las puntas: el cursor se fija. Tras el tiempo configurado, hace un clic en un control o permite arrastrar el fondo y las gráficas. Separa los dedos para terminar.",
+        "en-US": "Bring the fingertips together: the cursor locks. After the configured delay, it clicks a control or lets you drag the background and charts. Separate your fingers to finish.",
+        "ar-EG": "ضمّ طرفي الإصبعين لتثبيت المؤشر. بعد المدة المحددة، ينقر على عنصر تحكم أو يتيح سحب الخلفية والرسوم البيانية. أبعد الإصبعين لإنهاء الحركة.",
+        "ja-JP": "指先を合わせるとカーソルが固定されます。設定時間後、操作部品なら1回クリックし、背景やグラフならドラッグできます。指を離すと終了します。",
+        "qu-PE": "Dedokunapa puntanta tinkuchiy: cursorqa takyan. Akllasqa pachamanta ñit'ina kaqtin huk kutita ñit'in, mana kaqtinqa qhipa pampata grafikunatapas aysayta atinki. Tukunanpaq dedokunata rakiy."
+      }
+    },
+    {
+      "source": "150 ms iniciales",
+      "translations": {
+        "es-PE": "150 ms iniciales",
+        "en-US": "150 ms by default",
+        "ar-EG": "150 مللي ثانية افتراضيًا",
+        "ja-JP": "初期値は150ミリ秒",
+        "qu-PE": "Qallariypi 150 ms"
+      }
+    },
+    {
+      "source": "Pulgar hacia la palma",
+      "translations": {
+        "es-PE": "Pulgar hacia la palma",
+        "en-US": "Thumb toward the palm",
+        "ar-EG": "الإبهام نحو راحة اليد",
+        "ja-JP": "親指を手のひらへ",
+        "qu-PE": "Ruk'ana maki pampaman"
+      }
+    },
+    {
+      "source": "Un clic al reabrir el pulgar. Este gesto sigue disponible.",
+      "translations": {
+        "es-PE": "Un clic al reabrir el pulgar. Este gesto sigue disponible.",
+        "en-US": "One click when you reopen the thumb. This gesture is still available.",
+        "ar-EG": "نقرة واحدة عند فتح الإبهام مجددًا. تبقى هذه الإيماءة متاحة.",
+        "ja-JP": "親指を開き直すと1回クリックします。このジェスチャーも引き続き使えます。",
+        "qu-PE": "Ruk'anata yapamanta kichaspa huk ñit'iy. Kay kuyuyqa hinallam kachkan."
+      }
+    },
+    {
+      "source": "Radio de tolerancia",
+      "translations": {
+        "es-PE": "Radio de tolerancia",
+        "en-US": "Dead-zone radius",
+        "ar-EG": "نصف قطر منطقة الثبات",
+        "ja-JP": "デッドゾーンの半径",
+        "qu-PE": "Takyay muyupa radio"
+      }
+    },
+    {
+      "source": "Dentro del radio, el cursor no se mueve. Fuera, sigue al dedo suavemente. Cero desactiva el radio.",
+      "translations": {
+        "es-PE": "Dentro del radio, el cursor no se mueve. Fuera, sigue al dedo suavemente. Cero desactiva el radio.",
+        "en-US": "Inside the radius, the cursor stays still. Outside it, it follows the finger smoothly. Zero disables the radius.",
+        "ar-EG": "داخل الدائرة يبقى المؤشر ثابتًا، وخارجها يتبع الإصبع بسلاسة. القيمة صفر تلغي منطقة الثبات.",
+        "ja-JP": "半径内ではカーソルは動かず、外に出ると指を滑らかに追います。0にすると無効になります。",
+        "qu-PE": "Muyupa ukhunpi cursorqa manam kuyunchu. Hawaman lluqsispaqa dedota allillam qatipan. Ceroqa muyuta wañuchin."
+      }
+    },
+    {
+      "source": "Suavizado adaptativo",
+      "translations": {
+        "es-PE": "Suavizado adaptativo",
+        "en-US": "Adaptive smoothing",
+        "ar-EG": "تنعيم تكيفي للحركة",
+        "ja-JP": "適応型スムージング",
+        "qu-PE": "Kuyuywan tupaq llamp'uyachiy"
+      }
+    },
+    {
+      "source": "Mostrar radio de tolerancia",
+      "translations": {
+        "es-PE": "Mostrar radio de tolerancia",
+        "en-US": "Show dead-zone radius",
+        "ar-EG": "إظهار دائرة الثبات",
+        "ja-JP": "デッドゾーンを表示",
+        "qu-PE": "Takyay muyuta rikuchiy"
+      }
+    },
+    {
+      "source": "De 150 a 800 ms. Si abres antes, no hace clic ni desplaza. Un clic por cierre.",
+      "translations": {
+        "es-PE": "De 150 a 800 ms. Si abres antes, no hace clic ni desplaza. Un clic por cierre.",
+        "en-US": "150 to 800 ms. Releasing early does not click or scroll. One click per closure.",
+        "ar-EG": "من 150 إلى 800 مللي ثانية. فتح الإصبعين مبكرًا لا ينقر ولا يمرّر الصفحة. نقرة واحدة لكل ضمّة.",
+        "ja-JP": "150～800ミリ秒。途中で指を離すとクリックもスクロールもしません。閉じるたびに1回だけクリックします。",
+        "qu-PE": "150 ms-manta 800 ms-kama. Ñawpaqta kichaspaqa manam ñit'inchu nitaq kuyuchinchu. Sapa wisq'aypi huk ñit'iy."
+      }
+    },
+    {
+      "source": "Restablecer estabilidad",
+      "translations": {
+        "es-PE": "Restablecer estabilidad",
+        "en-US": "Reset stability",
+        "ar-EG": "إعادة ضبط الثبات",
+        "ja-JP": "安定化設定をリセット",
+        "qu-PE": "Takyachiyta qallariyman kutichiy"
+      }
+    },
+    {
+      "source": "Para una confirmación protegida, suelta y repite el clic con cualquiera de los dos gestos. La lectura y el clic son independientes.",
+      "translations": {
+        "es-PE": "Para una confirmación protegida, suelta y repite el clic con cualquiera de los dos gestos. La lectura y el clic son independientes.",
+        "en-US": "For a protected confirmation, release and repeat the click with either gesture. Reading and clicking are independent.",
+        "ar-EG": "للتأكيد المحمي، حرّر الإيماءة ثم كرّر النقر بأيٍّ من الإيماءتين. القراءة والنقر مستقلان.",
+        "ja-JP": "保護された確認操作では、一度指を離し、どちらかのジェスチャーでもう一度クリックします。読み上げとクリックは独立しています。",
+        "qu-PE": "Amachasqa chiqaqchaypaq kachariy hinaspa iskaynin kuyuykunamanta mayqinninwanpas yapamanta ñit'iy. Ñawinchaywan ñit'iyqa sapankamam."
+      }
+    },
+    {
+      "source": "Confirmación protegida: suelta el gesto y realiza otro clic gestual sobre este botón en los próximos 6 segundos.",
+      "translations": {
+        "es-PE": "Confirmación protegida: suelta el gesto y realiza otro clic gestual sobre este botón en los próximos 6 segundos.",
+        "en-US": "Protected confirmation: release the gesture and click this button again with a new gesture within 6 seconds.",
+        "ar-EG": "تأكيد محمي: حرّر الإيماءة ثم انقر هذا الزر مجددًا بإيماءة جديدة خلال 6 ثوانٍ.",
+        "ja-JP": "保護された確認：いったん指を離し、6秒以内に新しいジェスチャーでこのボタンをもう一度クリックしてください。",
+        "qu-PE": "Amachasqa chiqaqchay: kuyuyta kachariy hinaspa musuq kuyuywan kay ñit'inata yapamanta ñit'iy 6 segundopa ukhupi."
+      }
+    },
+    {
+      "source": "Clic hecho: separa los dedos",
+      "translations": {
+        "es-PE": "Clic hecho: separa los dedos",
+        "en-US": "Clicked: separate your fingers",
+        "ar-EG": "تم النقر: أبعد الإصبعين",
+        "ja-JP": "クリック済み：指を離してください",
+        "qu-PE": "Ñit'isqa: dedokunata rakiy"
+      }
+    },
+    {
+      "source": "Control no disponible: separa los dedos",
+      "translations": {
+        "es-PE": "Control no disponible: separa los dedos",
+        "en-US": "Control unavailable: separate your fingers",
+        "ar-EG": "عنصر التحكم غير متاح: أبعد الإصبعين",
+        "ja-JP": "操作できません：指を離してください",
+        "qu-PE": "Ñit'ina manam kanchu: dedokunata rakiy"
+      }
+    },
+    {
+      "source": "Alt + Mayús + A",
+      "translations": {
+        "es-PE": "Alt + Mayús + A",
+        "en-US": "Alt + Shift + A",
+        "ar-EG": "Alt + Shift + A",
+        "ja-JP": "Alt + Shift + A",
+        "qu-PE": "Alt + Shift + A"
+      }
+    },
+    {
+      "source": "Alt + Mayús + C",
+      "translations": {
+        "es-PE": "Alt + Mayús + C",
+        "en-US": "Alt + Shift + C",
+        "ar-EG": "Alt + Shift + C",
+        "ja-JP": "Alt + Shift + C",
+        "qu-PE": "Alt + Shift + C"
+      }
+    },
+    {
+      "source": "Pulgar cerrado: mantén para activar",
+      "translations": {
+        "en-US": "Thumb closed: hold to activate",
+        "ar-EG": "الإبهام مغلق: استمر للتفعيل",
+        "ja-JP": "親指を閉じたまま保持して実行",
+        "qu-PE": "Hatun ruk'ana wisq'asqa: hap'iy llamk'achinapaq",
+        "es-PE": "Pulgar cerrado: mantén para activar"
+      }
+    },
+    {
+      "source": "Clic hecho: abre el pulgar",
+      "translations": {
+        "en-US": "Clicked: open your thumb",
+        "ar-EG": "تم النقر: افتح الإبهام",
+        "ja-JP": "クリック完了：親指を開いてください",
+        "qu-PE": "Ñit'isqa: hatun ruk'anata kichariy",
+        "es-PE": "Clic hecho: abre el pulgar"
+      }
+    },
+    {
+      "source": "Control no disponible: abre el pulgar",
+      "translations": {
+        "en-US": "Control unavailable: open your thumb",
+        "ar-EG": "عنصر التحكم غير متاح: افتح الإبهام",
+        "ja-JP": "操作できません：親指を開いてください",
+        "qu-PE": "Mana llamk'achiy atikunchu: hatun ruk'anata kichariy",
+        "es-PE": "Control no disponible: abre el pulgar"
+      }
+    },
+    {
+      "source": "Pulgar hacia la palma · Clic al cerrar",
+      "translations": {
+        "en-US": "Thumb towards palm · Click on closing",
+        "ar-EG": "الإبهام نحو راحة اليد · النقر عند الإغلاق",
+        "ja-JP": "親指を手のひらへ · 閉じるとクリック",
+        "qu-PE": "Hatun ruk'ana maki pampaman · Wisq'aspa ñit'iy",
+        "es-PE": "Pulgar hacia la palma · Clic al cerrar"
+      }
+    },
+    {
+      "source": "Mantén",
+      "translations": {
+        "en-US": "Hold",
+        "ar-EG": "استمر",
+        "ja-JP": "保持",
+        "qu-PE": "Hap'iy",
+        "es-PE": "Mantén"
+      }
+    },
+    {
+      "source": "El clic ocurre con el pulgar cerrado tras la espera. Reabrir solo prepara el siguiente clic.",
+      "translations": {
+        "en-US": "The click fires after the wait while your thumb is closed. Reopening only prepares the next click.",
+        "ar-EG": "يحدث النقر بعد الانتظار والإبهام مغلق. إعادة فتحه تجهز النقرة التالية فقط.",
+        "ja-JP": "待ち時間が過ぎると、親指を閉じたままクリックします。開く動作は次のクリックの準備だけです。",
+        "qu-PE": "Suyay tukukuptin, hatun ruk'ana wisq'asqawan ñit'in. Kichariyqa hamuq ñit'iyta wakichinlla.",
+        "es-PE": "El clic ocurre con el pulgar cerrado tras la espera. Reabrir solo prepara el siguiente clic."
+      }
+    },
+    {
+      "source": "Sobre un control: un clic, sin desplazar. Sobre el fondo: mantén cerrado y mueve la mano. Reabre para soltar. El zoom sigue siendo con índice y medio.",
+      "translations": {
+        "en-US": "Over a control: one click, no scrolling. Over the background: keep closed and move your hand. Reopen to release. Zoom still uses index and middle fingers.",
+        "ar-EG": "فوق عنصر تحكم: نقرة واحدة دون تمرير. فوق الخلفية: أبقِ الإبهام مغلقًا وحرك يدك. افتحه للإنهاء. يبقى التكبير بالسبابة والوسطى.",
+        "ja-JP": "ボタンの上ではスクロールせず1回クリックします。背景では閉じたまま手を動かし、開くと終了します。ズームは人差し指と中指です。",
+        "qu-PE": "Llamk'achina hawanpi: huk ñit'iy, mana kuyuchispa. Qhipa pampapi: wisq'asqata hap'ispa makita kuyuchiy. Kichariy kacharinapaq. Hatunyachiyqa rikuchiq, chawpi ruk'anawanmi.",
+        "es-PE": "Sobre un control: un clic, sin desplazar. Sobre el fondo: mantén cerrado y mueve la mano. Reabre para soltar. El zoom sigue siendo con índice y medio."
+      }
+    },
+    {
+      "source": "Estabilidad y clic",
+      "translations": {
+        "en-US": "Stability and click",
+        "ar-EG": "الثبات والنقر",
+        "ja-JP": "安定性とクリック",
+        "qu-PE": "Takyay, ñit'iywan",
+        "es-PE": "Estabilidad y clic"
+      }
+    },
+    {
+      "source": "Espera del clic gestual",
+      "translations": {
+        "en-US": "Gesture click delay",
+        "ar-EG": "مدة انتظار النقر بالإيماءة",
+        "ja-JP": "ジェスチャークリックの待ち時間",
+        "qu-PE": "Makiwan ñit'iy suyana",
+        "es-PE": "Espera del clic gestual"
+      }
+    },
+    {
+      "source": "Solo sobre el fondo, una gráfica o un deslizador: tras la espera, mantén el pulgar cerrado y mueve la mano. Reabrir termina el arrastre, sin otro clic. Los botones no desplazan el panel.",
+      "translations": {
+        "en-US": "Only over the background, a chart or a slider: after the wait, keep your thumb closed and move your hand. Reopening ends the drag without another click. Buttons do not scroll the panel.",
+        "ar-EG": "فقط فوق الخلفية أو الرسم أو شريط التمرير: بعد الانتظار أبقِ الإبهام مغلقًا وحرك يدك. إعادة فتحه تنهي السحب دون نقرة أخرى. الأزرار لا تمرر اللوحة.",
+        "ja-JP": "背景、グラフ、スライダー上だけで、待ち時間後に親指を閉じたまま手を動かしてドラッグします。開くと追加クリックなしで終了します。ボタンはパネルをスクロールしません。",
+        "qu-PE": "Qhipa pampa, siq'i utaq kuyuchina hawanpilla: suyaspam hatun ruk'anata wisq'aspa makita kuyuchiy. Kichariyqa aysayta tukuchin, mana huk ñit'iywan. Ñit'inakunaqa manam panelta kuyuchinchu.",
+        "es-PE": "Solo sobre el fondo, una gráfica o un deslizador: tras la espera, mantén el pulgar cerrado y mueve la mano. Reabrir termina el arrastre, sin otro clic. Los botones no desplazan el panel."
+      }
+    },
+    {
+      "source": "CLIC CON EL PULGAR",
+      "translations": {
+        "es-PE": "CLIC CON EL PULGAR",
+        "en-US": "THUMB CLICK",
+        "ar-EG": "النقر بالإبهام",
+        "ja-JP": "親指でクリック",
+        "qu-PE": "MAMANA RUK'ANAWAN ÑIT'IY"
+      }
+    },
+    {
+      "source": "Señala y cierra el pulgar.",
+      "translations": {
+        "es-PE": "Señala y cierra el pulgar.",
+        "en-US": "Point and fold your thumb.",
+        "ar-EG": "أشر ثم اطوِ إبهامك.",
+        "ja-JP": "指し示して親指を折り曲げます。",
+        "qu-PE": "Rikuchiy, mamana ruk'anata q'impuy."
+      }
+    },
+    {
+      "source": "Sensibilidad al apuntar",
+      "translations": {
+        "es-PE": "Sensibilidad al apuntar",
+        "en-US": "Pointing sensitivity",
+        "ar-EG": "حساسية التأشير",
+        "ja-JP": "ポインター感度",
+        "qu-PE": "Rikuchinapaq kuyuy kallpa"
+      }
+    },
+    {
+      "source": "2x duplica el desplazamiento al apuntar. El zoom y el radio de tolerancia se ajustan por separado.",
+      "translations": {
+        "es-PE": "2x duplica el desplazamiento al apuntar. El zoom y el radio de tolerancia se ajustan por separado.",
+        "en-US": "2x doubles pointer travel. Zoom and the dead-zone radius have separate settings.",
+        "ar-EG": "تضاعف قيمة 2x حركة المؤشر. للتكبير ونصف قطر منطقة الثبات إعدادات مستقلة.",
+        "ja-JP": "2xではポインターの移動量が2倍になります。ズームと許容半径は別々に調整できます。",
+        "qu-PE": "2x rikuchiqpa kuyuyta iskay kutita yapan. Zoom hinallataq mana kuyuy muyu sapanmanta allichakun."
+      }
+    },
+    {
+      "source": "Sensibilidad de desplazamiento y zoom",
+      "translations": {
+        "es-PE": "Sensibilidad de desplazamiento y zoom",
+        "en-US": "Scroll and zoom sensitivity",
+        "ar-EG": "حساسية التمرير والتكبير",
+        "ja-JP": "スクロールとズームの感度",
+        "qu-PE": "Suchuchiy hinallataq zoom kallpa"
+      }
+    },
+    {
+      "source": "Espera del clic con pulgar",
+      "translations": {
+        "es-PE": "Espera del clic con pulgar",
+        "en-US": "Thumb-click delay",
+        "ar-EG": "مدة انتظار نقرة الإبهام",
+        "ja-JP": "親指クリックの待機時間",
+        "qu-PE": "Mamana ruk'anawan ñit'iypa suyay"
+      }
+    },
+    {
+      "source": "De 150 a 800 ms, solo para el pulgar. Si abres antes, no hace clic ni desplaza. Un clic por cierre.",
+      "translations": {
+        "es-PE": "De 150 a 800 ms, solo para el pulgar. Si abres antes, no hace clic ni desplaza. Un clic por cierre.",
+        "en-US": "150–800 ms, for the thumb only. Opening sooner cancels the click or drag. One click per closure.",
+        "ar-EG": "من 150 إلى 800 مللي ثانية للإبهام فقط. فتحه قبل ذلك يلغي النقر أو السحب. نقرة واحدة لكل إغلاق.",
+        "ja-JP": "親指のみ、150～800ms。待機時間より前に開くとクリックやドラッグは行いません。1回閉じるごとに1クリックです。",
+        "qu-PE": "150–800 ms, mamana ruk'anallapaq. Ñawpaqta kichaspaqa mana ñit'inchu nitaq suchuchinchu. Sapa wichq'aypi huk ñit'iylla."
+      }
+    },
+    {
+      "source": "Mantén el índice extendido y los otros tres dedos doblados. Abre el pulgar y ciérralo hacia la palma: tras la espera, hace clic sin reabrir. Ábrelo para otro clic.",
+      "translations": {
+        "es-PE": "Mantén el índice extendido y los otros tres dedos doblados. Abre el pulgar y ciérralo hacia la palma: tras la espera, hace clic sin reabrir. Ábrelo para otro clic.",
+        "en-US": "Keep your index finger raised and the other three fingers bent. Open your thumb, then fold it towards your palm: the click happens after the delay, before reopening. Open it for another click.",
+        "ar-EG": "أبقِ السبابة ممدودة والأصابع الثلاثة الأخرى مثنية. افتح الإبهام ثم اطوه نحو راحة اليد: تحدث النقرة بعد الانتظار دون إعادة فتحه. افتحه للتحضير لنقرة أخرى.",
+        "ja-JP": "人差し指を伸ばし、ほかの3本は曲げます。親指を開いてから手のひらに向けて折ると、待機後、開き直す前にクリックします。次のクリックには親指を開きます。",
+        "qu-PE": "Rikuchiq ruk'anata mast'ariy, huk kimsa ruk'anata q'impuy. Mamana ruk'anata kichay, chaymanta maki p'ampaman q'impuy: suyaspaqa ñit'in, manaraq kichaspa. Huk ñit'iypaq kichay."
+      }
+    },
+    {
+      "source": "Pausa y detención manuales",
+      "translations": {
+        "es-PE": "Pausa y detención manuales",
+        "en-US": "Manual pause and stop",
+        "ar-EG": "الإيقاف المؤقت والتوقف اليدوي",
+        "ja-JP": "手動で一時停止・停止",
+        "qu-PE": "Makiykiwan samachiy hinallataq sayachiy"
+      }
+    },
+    {
+      "source": "Usa Pausar gestos, Detener voz o Esc. Abrir o cerrar toda la mano no activa comandos.",
+      "translations": {
+        "es-PE": "Usa Pausar gestos, Detener voz o Esc. Abrir o cerrar toda la mano no activa comandos.",
+        "en-US": "Use Pause gestures, Stop voice or Esc. Opening or closing your whole hand does not activate commands.",
+        "ar-EG": "استخدم إيقاف الإيماءات مؤقتًا أو إيقاف الصوت أو Esc. فتح اليد أو إغلاقها بالكامل لا يفعّل أي أمر.",
+        "ja-JP": "「ジェスチャーを一時停止」「音声を停止」またはEscを使ってください。手全体を開いたり握ったりしてもコマンドは実行されません。",
+        "qu-PE": "Kuyuykunata samachiy, Kunkata sayachiy utaq Esc nisqata llamiy. Llapan makita kichay utaq wichq'ayqa mana kamachiyta ruwanchu."
+      }
+    },
+    {
+      "source": "Para una confirmación protegida, abre el pulgar y realiza otro cierre. La lectura y el clic son independientes.",
+      "translations": {
+        "es-PE": "Para una confirmación protegida, abre el pulgar y realiza otro cierre. La lectura y el clic son independientes.",
+        "en-US": "For a protected confirmation, open your thumb and close it again. Reading and clicking are independent.",
+        "ar-EG": "للتأكيد المحمي، افتح إبهامك ثم اطوه مرة أخرى. القراءة والنقر مستقلان.",
+        "ja-JP": "保護された確認には、親指を開いてもう一度閉じます。読み上げとクリックは独立しています。",
+        "qu-PE": "Waqaychasqa takyachiypaq, mamana ruk'anata kichay, huktawan wichq'ay. Ñawinchay hinallataq ñit'iyqa sapankama llamk'an."
+      }
+    },
+    {
+      "source": "Elige cerrando el pulgar hacia la palma. No se modifica nada hasta seleccionar.",
+      "translations": {
+        "es-PE": "Elige cerrando el pulgar hacia la palma. No se modifica nada hasta seleccionar.",
+        "en-US": "Select by folding your thumb towards your palm. Nothing changes until you select an option.",
+        "ar-EG": "اختر بطي الإبهام نحو راحة اليد. لا يتغير شيء حتى تختار.",
+        "ja-JP": "親指を手のひらに向けて折って選択します。選択するまでは何も変更されません。",
+        "qu-PE": "Mamana ruk'anata maki p'ampaman q'impuspa akllay. Mana akllasqakama imapas mana tikrakunchu."
+      }
+    },
+    {
+      "source": "Separa las puntas y usa el pulgar hacia la palma",
+      "translations": {
+        "es-PE": "Separa las puntas y usa el pulgar hacia la palma",
+        "en-US": "Separate the fingertips and fold your thumb towards your palm",
+        "ar-EG": "باعد بين طرفي الإصبعين واطوِ الإبهام نحو راحة اليد",
+        "ja-JP": "指先を離して、親指を手のひらに向けて折ってください",
+        "qu-PE": "Ruk'ana puntakunata rakiy, mamana ruk'anata maki p'ampaman q'impuy"
+      }
+    },
+    {
+      "source": "Estabilidad restablecida. Apuntar: 2x. Clic con pulgar: 150 ms.",
+      "translations": {
+        "es-PE": "Estabilidad restablecida. Apuntar: 2x. Clic con pulgar: 150 ms.",
+        "en-US": "Stability reset. Pointing: 2x. Thumb click: 150 ms.",
+        "ar-EG": "أُعيد ضبط الثبات. التأشير: 2x. نقرة الإبهام: 150 مللي ثانية.",
+        "ja-JP": "安定化をリセットしました。ポインター：2x。親指クリック：150ms。",
+        "qu-PE": "Takyaq kuyuy kutichisqa. Rikuchiy: 2x. Mamana ruk'anawan ñit'iy: 150 ms."
       }
     }
   ]

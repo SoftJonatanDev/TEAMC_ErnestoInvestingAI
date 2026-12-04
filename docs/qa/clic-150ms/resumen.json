@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-04",
+  "base": "TEAMC_ErnestoInvestingAI_Clic_Navegacion_Corregido.zip",
+  "gesture_default_ms": 150,
+  "specific_checks": 130,
+  "counts": {
+    "motor-y-estabilidad.json": 58,
+    "navegador.json": 58,
+    "navegacion.json": 14,
+    "pulgar-y-gestos.json": 44,
+    "dispositivos.json": 30,
+    "interaccion.json": 12,
+    "paneles.json": 40,
+    "idiomas.json": 235,
+    "graficas.json": 101,
+    "integridad-financiera.json": 28,
+    "recursos-http.json": 10
+  },
+  "data_files_identical": 14,
+  "bitacora_prefix_preserved": true,
+  "camera_hardware_tested": false,
+  "http_browser_blocked": true,
+  "browser_transport": "existing offline harness; application, gestures and Plotly sources are real"
+}

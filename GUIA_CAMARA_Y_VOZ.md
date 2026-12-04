@@ -1,7 +1,7 @@
-# Guía de cámara y voz · v3.1
+# Guía de cámara y voz · 4 de diciembre de 2026
 ## 1. Abrir el espacio de trabajo
 
-Extrae el ZIP completo. Desde la carpeta `Ernesto_Investing_AI`, ejecuta:
+Extrae el ZIP completo. Desde la carpeta `TEAMC_ErnestoInvestingAI`, ejecuta:
 
 ```powershell
 py iniciar.py --multimodal
@@ -78,43 +78,70 @@ físicas de la pantalla. Solo se guardan cuatro coordenadas, no imágenes.
 Restablecer elimina esa calibración personalizada. Cambiar la vista espejo también
 la restablece para evitar invertir el control accidentalmente.
 
-Menor **Respuesta del cursor** produce más suavizado. La **Sensibilidad** regula
-scroll, desplazamiento y zoom. Ratón y teclado siguen disponibles; el movimiento
+Menor **Respuesta del cursor** produce más suavizado. **Sensibilidad al apuntar**
+empieza en **2.0x**: duplica el desplazamiento objetivo por el mismo movimiento
+del dedo, alrededor del centro calibrado y antes de aplicar el suavizado y los
+límites de pantalla. **Sensibilidad de desplazamiento y zoom** es independiente
+y conserva su valor anterior. Ratón y teclado siguen disponibles; el movimiento
 real del ratón tiene prioridad temporal frente a los gestos.
 
 ## 4. Gestos implementados
 
 | Postura / movimiento | Acción |
 |---|---|
-| Solo índice extendido | Apuntar y mover el cursor virtual. |
-| Índice arriba + pulgar abierto, cerrado hacia la palma y abierto otra vez | Un clic sobre el control señalado, al reabrir el pulgar. |
+| Solo índice extendido | Mover el cursor estabilizado. |
+| Índice arriba + pulgar abierto y cerrado hacia la palma durante 150 ms | Un clic con el pulgar aún cerrado. Abrir solo prepara el siguiente gesto. |
 | Índice arriba + pulgar cerrado hacia la palma, mantener y mover | Arrastrar una gráfica, un deslizador o el contenido. Reabrir el pulgar para soltar, sin otro clic. |
 | Índice y medio extendidos, mover juntos verticalmente | Desplazar página o panel. |
 | Los mismos índice y medio, mover juntos horizontalmente sobre una gráfica | Desplazar la ventana de datos. |
 | Separar esos mismos índice y medio sobre la gráfica | Acercar la gráfica. |
 | Acercar esos mismos índice y medio | Alejar la gráfica. |
-| Palma abierta aproximadamente medio segundo | Pausar gestos; la vista previa permanece activa. |
 | Índice estable un segundo tras una pausa | Reanudar los gestos. |
-| Puño cerrado | Cancelar el gesto y detener la lectura. |
+
+### Gestos retirados
+
+La pinza entre las puntas del índice y el pulgar ya no hace clic, no inicia
+arrastre ni activa una espera. La palma abierta y el puño cerrado tampoco
+ejecutan comandos: no pausan la cámara ni detienen la voz.
+
+Para pausar usa **Pausar gestos**, para detener la lectura usa **Detener**
+en el asistente. Se conservan **Esc**, la parada general y la reanudación
+mediante el botón o manteniendo un índice un segundo tras una pausa manual.
+Una postura incompatible con un clic o arrastre pendiente lo libera por
+seguridad; no es una orden de puño ni tiene efectos sobre la voz.
+
+### Cursor estabilizado y preferencias
+
+En **Cámara → Estabilidad y clic**, ajusta el radio móvil de tolerancia
+(14 px al inicio; de 0 a 40 px). Dentro de él, los movimientos pequeños no desplazan
+el cursor. Al salir, el cursor avanza suavemente y el radio lo acompaña. Cero
+desactiva el radio. También se aplica durante los arrastres gestuales.
+
+El suavizado adaptativo está activado inicialmente. Conservas el ajuste de
+**Respuesta del cursor**, la opción de mostrar el radio y la espera del clic con pulgar
+entre **150 y 800 ms**. **Restablecer estabilidad** recupera 2x al apuntar, 14 px de radio y 150 ms de espera, sin
+borrar cuenta virtual, idioma, voz ni calibración. Las preferencias se guardan
+en el navegador.
+
+Al actualizar, el ajuste nuevo de apuntado comienza en 2x. La espera que antes
+compartían ambos gestos se conserva como **Espera del clic con pulgar**;
+se respeta un valor personalizado mayor de 150 ms. El ajuste de pinza se
+retira. No se borra calibración, radio, idioma ni voz. La migración no vuelve a
+duplicar la sensibilidad en futuras cargas: un cambio manual posterior persiste.
 
 ### Clic con el pulgar hacia la palma
 
-Mantén el índice extendido, arriba, y los dedos medio, anular y meñique
-doblados. Primero abre el pulgar hacia un lado; después dóblalo hacia la palma
-y vuelve a abrirlo. Hazlo con naturalidad, dejando que cada postura sea clara:
-**abierto → cerrado hacia la palma → abierto = un clic**.
+Mantén el índice extendido y los dedos medio, anular y meñique doblados. Señala el botón con el pulgar abierto; después ciérralo hacia la palma y mantenlo cerrado durante la espera configurada (**150 ms** inicialmente). **El clic ocurre mientras el pulgar está cerrado: no hay que reabrirlo para activarlo.**
 
-No se deben tocar las puntas del pulgar y del índice. La pinza anterior ya no
-es un gesto de clic. La posición del cursor se toma del índice; durante la
-pulsación queda anclada para reducir los saltos causados por mover el pulgar.
-El panel de cámara muestra si reconoce el pulgar abierto, cerrado o en transición.
+El movimiento reconocido de cierre conserva el último cursor estabilizado y el elemento original. Durante la espera no se mueve el cursor ni se desplaza la barra lateral. Mantener el cierre tras el clic no repite la acción. Abrir prepara el siguiente gesto; no genera otro clic.
 
-Para arrastrar, cierra el pulgar, mantenlo así y mueve la mano después de una
-breve pausa. Reabre para soltar. El arrastre no agrega un clic al final.
-Si se baja el índice, aparece otra postura, se pierde la mano o se pausa el
-control, la pulsación pendiente se cancela. Aparecer con el pulgar ya cerrado
-no pulsa nada: debes abrirlo antes. Para repetir un clic se exige otro ciclo
-completo, con un breve bloqueo entre clics.
+El acercamiento anticipado se reconoce por el movimiento del pulgar hacia la palma, no por juntar las puntas. El contacto de puntas queda excluido como clic. La posición estabilizada y el objetivo se conservan durante el cierre válido.
+
+Sobre el fondo, una gráfica sin punto seleccionable o un deslizador, mantener el cierre habilita arrastre tras la espera. El origen se reinicia para evitar saltos por el movimiento usado al cerrar. Reabrir termina el arrastre. Los puntos seleccionables del Optimizador siguen respondiendo al clic; el resto de la gráfica sigue siendo arrastrable.
+
+Si abres antes de la espera, bajas el índice, pierdes seguimiento, cambias a otra postura o pausas el control, la pulsación pendiente se cancela. Un control que desaparece o se deshabilita no recibe el clic. Aparecer con el pulgar cerrado no basta: primero debe reconocerse la postura abierta.
+
+La vista previa indica si el pulgar está abierto, cerrado o en transición, y el anillo muestra la espera. Esta depende de la siguiente detección válida; 150 ms no significa una latencia física idéntica en todas las cámaras.
 
 Para pasar de scroll a zoom, o de zoom a desplazamiento, **vuelve primero a un
 solo índice**. La primera variación clara bloquea el tipo de gesto mientras sigues
@@ -130,7 +157,7 @@ mínima y máxima, el tope horizontal y el ajuste vertical automático. Capital 
 drawdown continúan sincronizados. No se agregan ni cambian datos financieros.
 
 Al perder la mano, se cancela cualquier clic pendiente; no se ejecuta al reaparecer.
-Para seleccionar un punto del Optimizador, apúntalo con el índice y realiza el ciclo de pulgar abierto, cerrado hacia la palma y abierto.
+Para seleccionar un punto del Optimizador, apúntalo con el índice y mantén el pulgar cerrado hacia la palma durante la espera. El clic ocurre antes de reabrir. La superficie sin punto seleccionable conserva el arrastre.
 
 ## 5. Formularios y confirmaciones
 
@@ -140,8 +167,8 @@ se ejecutan los mismos eventos y validaciones del formulario original. Las
 contraseñas y los selectores de archivo requieren entrada convencional.
 
 Las órdenes conservan la revisión previa: llenar el formulario o leerlo no opera.
-Para pulsar **Confirmar** mediante gestos se exigen dos ciclos completos de pulgar distintos sobre
-el botón dentro de seis segundos. La primera muestra un aviso; la segunda hace
+Para pulsar **Confirmar** mediante gestos se exigen dos cierres del pulgar separados por una reapertura sobre
+el mismo botón dentro de seis segundos. La primera muestra un aviso; la segunda hace
 el clic normal, sin saltarse saldo, cantidad, comisión ni validaciones. Con ratón
 se conserva el flujo original. **La parada de cámara y voz siempre es inmediata**.
 
@@ -202,8 +229,8 @@ la página tradicional y libera los recursos.
 | No carga el seguimiento | Comprobar Internet, bloqueo de CDN/proxy o ejecutar `preparar_camara.py`. |
 | Modelo local incompleto | Ejecutar `preparar_camara.py --verify`; reinstalar con `--force` si corresponde. |
 | No aparece el cursor | Mostrar mano completa, extender solo índice, mejorar luz y calibrar. |
-| No reconoce el clic | Mantener el índice extendido, doblar los otros tres dedos y abrir el pulgar hacia un lado antes de cerrarlo hacia la palma. Reabrir para hacer el clic. Mirar el indicador de estado; no hacer pinza entre puntas. |
-| Se mueve a saltos | Aumentar suavizado bajando Respuesta del cursor; evitar contraluz y fondo complejo. |
+| No reconoce el clic | Mantener el índice extendido, doblar los otros tres dedos y abrir el pulgar hacia un lado antes de cerrarlo hacia la palma. Mantener el cierre durante la espera: no hace falta reabrir para el clic. Reabrir prepara el siguiente gesto. Mirar el indicador. |
+| Se mueve a saltos | Ajustar el radio de tolerancia y la Respuesta del cursor; evitar contraluz y fondo complejo. |
 | Confunde zoom y scroll | Volver al índice y comenzar el nuevo gesto con claridad; mantener estable la distancia a la cámara. |
 | No hay voz | Activarla con ratón, revisar volumen y voces del sistema; consultar el aviso del panel. |
 | El modelo va lento | Cerrar aplicaciones pesadas; se usa un worker y un fallback de CPU, pero el rendimiento varía. |
@@ -223,3 +250,6 @@ usan dobles controlados. No prueban la exactitud del modelo con una cámara
 física ni la voz audible de tu equipo. La detección puede fallar con oclusiones,
 contraluz, manos de perfil o movimientos demasiado rápidos. Conserva ratón y
 teclado como alternativa.
+
+
+La evidencia actual está en `docs/VALIDACION_APUNTADO_2X.md`. `docs/VALIDACION_CLIC_PULGAR.md` es histórico. `docs/VALIDACION_CLIC_150MS.md` corresponde a la entrega anterior. La entrega inicial del estabilizador está documentada en `docs/VALIDACION_GESTOS_200MS.md`. Las validaciones de versiones anteriores son históricas.

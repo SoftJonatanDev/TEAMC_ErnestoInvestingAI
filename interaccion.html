@@ -34,23 +34,36 @@
 <div class="mm-context"><span class="eyebrow">INTERACCIÓN SIN CONTACTO</span><h2>Tu mano es el control.</h2><p>Una cámara. Una sola mano. Ratón y teclado siempre disponibles.</p></div>
 <button aria-pressed="false" class="primary full-width" id="mm-camera-enable">Activar cámara</button><p class="mm-status" id="mm-camera-status" role="status">Cámara apagada. No se capturan imágenes.</p>
 <div class="mm-thumb-help">
-<span class="eyebrow">NUEVO CLIC CON EL PULGAR</span>
-<h3>El índice apunta. El pulgar pulsa.</h3>
-<ol class="mm-click-steps"><li><strong>Abre</strong><span>Índice arriba y pulgar separado de la palma.</span></li><li><strong>Cierra</strong><span>Dobla el pulgar hacia la palma. Mantén el índice arriba.</span></li><li><strong>Reabre</strong><span>Un clic al soltar. No unas las puntas de los dedos.</span></li></ol>
+<span class="eyebrow">CLIC CON EL PULGAR</span>
+<h3>Señala y cierra el pulgar.</h3>
+
+<h4>Pulgar hacia la palma · Clic al cerrar</h4>
+<ol class="mm-click-steps"><li><strong>Abre</strong><span>Índice arriba y pulgar separado de la palma.</span></li><li><strong>Cierra</strong><span>Dobla el pulgar hacia la palma. Mantén el índice arriba.</span></li><li><strong>Mantén</strong><span>El clic ocurre con el pulgar cerrado tras la espera. Reabrir solo prepara el siguiente clic.</span></li></ol>
 <div class="mm-thumb-feedback"><span>Estado del pulgar</span><strong id="mm-thumb-state">Sin seguimiento</strong></div>
 <progress aria-label="Apertura relativa del pulgar" hidden="" id="mm-thumb-meter" max="1" value="0"></progress>
-<p class="mm-small">Para arrastrar, mantén el pulgar cerrado y mueve la mano; reábrelo para soltar. El zoom sigue siendo con índice y medio.</p>
+<p class="mm-small">Sobre un control: un clic, sin desplazar. Sobre el fondo: mantén cerrado y mueve la mano. Reabre para soltar. El zoom sigue siendo con índice y medio.</p>
 </div><div class="mm-read-actions"><button disabled="" id="mm-pause-hand">Pausar gestos</button><button id="mm-show-preview">Mostrar vista previa</button><button disabled="" id="mm-calibrate">Calibrar área</button><button id="mm-reset-calibration">Restablecer área</button></div>
 <div class="mm-private-note"><strong>Privacidad por diseño</strong><p>Las imágenes se procesan en este navegador. No se graban ni se envían. No se solicita micrófono. Al ocultar la pestaña, se apaga la cámara.</p></div>
-<label for="mm-sensitivity">Sensibilidad <output id="mm-sensitivity-value">1.0x</output></label><input id="mm-sensitivity" max="1.6" min="0.6" step="0.1" type="range" value="1"/>
+<label for="mm-pointingSensitivity">Sensibilidad al apuntar <output id="mm-pointingSensitivity-value">2.0x</output></label><input id="mm-pointingSensitivity" min="0.5" max="4" step="0.1" type="range" value="2"/>
+<p class="mm-small">2x duplica el desplazamiento al apuntar. El zoom y el radio de tolerancia se ajustan por separado.</p>
+<label for="mm-sensitivity">Sensibilidad de desplazamiento y zoom <output id="mm-sensitivity-value">1.0x</output></label><input id="mm-sensitivity" max="1.6" min="0.6" step="0.1" type="range" value="1"/>
 <label for="mm-smoothing">Respuesta del cursor <output id="mm-smoothing-value">0.32</output></label><input id="mm-smoothing" max="0.65" min="0.15" step="0.05" type="range" value="0.3"/><p class="mm-small">Menor valor: más suavizado. Mayor valor: respuesta más rápida.</p>
+<div class="mm-stability-settings"><h3>Estabilidad y clic</h3>
+<label for="mm-deadZone">Radio de tolerancia <output id="mm-deadZone-value">14 px</output></label><input id="mm-deadZone" type="range" min="0" max="40" step="1" value="14"/>
+<p class="mm-small">Dentro del radio, el cursor no se mueve. Fuera, sigue al dedo suavemente. Cero desactiva el radio.</p>
+<label class="mm-check"><input checked="" id="mm-adaptiveSmoothing" type="checkbox"/>Suavizado adaptativo</label>
+<label class="mm-check"><input id="mm-showRadius" type="checkbox"/>Mostrar radio de tolerancia</label>
+<label for="mm-thumbHoldMs">Espera del clic con pulgar <output id="mm-thumbHoldMs-value">150 ms</output></label><input id="mm-thumbHoldMs" type="range" min="150" max="800" step="50" value="150"/>
+<p class="mm-small">De 150 a 800 ms, solo para el pulgar. Si abres antes, no hace clic ni desplaza. Un clic por cierre.</p>
+<button type="button" id="mm-reset-stability">Restablecer estabilidad</button>
+</div>
 <label class="mm-check"><input checked="" id="mm-mirror" type="checkbox"/>Vista espejo y control intuitivo</label><p class="mm-small" id="mm-calibration-status">Área de movimiento predeterminada.</p>
 <div class="mm-private-note"><strong>Recursos del seguimiento</strong><p id="mm-assets-info">Los recursos se descargan al activar la cámara. Necesitas conexión, salvo que los instales una vez con preparar_camara.py.</p></div>
 </section><details class="mm-settings mm-camera-guide" id="mm-guide-panel"><summary>Guía de gestos y atajos</summary>
 <div class="mm-context"><span class="eyebrow">GUÍA DE GESTOS</span><h2>Empieza con el índice.</h2><p>Muestra solo una mano, bien iluminada, dentro de la vista previa. Dobla los dedos que no uses.</p></div>
-<dl class="mm-gesture-guide"><dt>Índice extendido</dt><dd>Mueve el cursor. Después de una pausa, mantenlo 1 segundo para reanudar.</dd><dt>Índice arriba + pulgar hacia la palma</dt><dd>Mantén el índice extendido y los otros tres dedos doblados. Abre el pulgar hacia un lado, ciérralo hacia la palma y vuelve a abrirlo: un clic. No juntes las puntas del pulgar y del índice.</dd><dt>Arrastrar con el pulgar cerrado</dt><dd>Tras abrir y cerrar el pulgar, mantenlo cerrado y mueve el índice. Reabre el pulgar para soltar, sin generar un clic adicional.</dd><dt>Índice + medio: mueve juntos</dt><dd>Arriba o abajo: desplaza la página o panel. Sobre una gráfica, hacia los lados: recorre su historia.</dd><dt>Índice + medio: separa / acerca</dt><dd>Sobre una gráfica, sepáralos para acercar y júntalos para alejar. Usa los mismos dos dedos y la misma mano, sin el pulgar.</dd><dt>Palma abierta, medio segundo</dt><dd>Pausa los gestos sin apagar la vista previa. Índice durante 1 segundo para reanudar.</dd><dt>Puño cerrado</dt><dd>Cancela el gesto activo y detiene la lectura. No ejecuta el clic pendiente.</dd></dl>
+<dl class="mm-gesture-guide"><dt>Índice extendido</dt><dd>Mueve el cursor. Después de una pausa, mantenlo 1 segundo para reanudar.</dd><dt>Índice arriba + pulgar hacia la palma</dt><dd>Mantén el índice extendido y los otros tres dedos doblados. Abre el pulgar y ciérralo hacia la palma: tras la espera, hace clic sin reabrir. Ábrelo para otro clic.</dd><dt>Arrastrar con el pulgar cerrado</dt><dd>Solo sobre el fondo, una gráfica o un deslizador: tras la espera, mantén el pulgar cerrado y mueve la mano. Reabrir termina el arrastre, sin otro clic. Los botones no desplazan el panel.</dd><dt>Índice + medio: mueve juntos</dt><dd>Arriba o abajo: desplaza la página o panel. Sobre una gráfica, hacia los lados: recorre su historia.</dd><dt>Índice + medio: separa / acerca</dt><dd>Sobre una gráfica, sepáralos para acercar y júntalos para alejar. Usa los mismos dos dedos y la misma mano, sin el pulgar.</dd><dt>Pausa y detención manuales</dt><dd>Usa Pausar gestos, Detener voz o Esc. Abrir o cerrar toda la mano no activa comandos.</dd></dl>
 <div class="mm-private-note"><strong>Un gesto a la vez</strong><p>El primer movimiento con dos dedos fija scroll, desplazamiento o zoom. Vuelve a un solo índice antes de cambiar de acción. No se permite salir del rango de datos; el eje vertical sigue siendo automático.</p></div>
-<p class="mm-small">Para leer con el dedo, activa la voz y «Leer al señalar». Para una orden final protegida, se piden dos ciclos completos de pulgar separados sobre Confirmar. Los formularios ofrecen teclado virtual y selectores accesibles.</p>
+<p class="mm-small">Para una confirmación protegida, abre el pulgar y realiza otro cierre. La lectura y el clic son independientes.</p>
 <p class="mm-small"><strong>Esc</strong>: detener lectura y pausar gestos. <strong>Alt + Mayús + A</strong>: abrir el asistente. <strong>Alt + Mayús + C</strong>: abrir el panel de cámara.</p>
 <p class="mm-small">El control solo actúa dentro de esta aplicación. Los permisos del navegador y otros controles del sistema necesitan ratón o teclado. La precisión depende de iluminación, cámara y postura; no reemplaza una pantalla táctil física.</p>
 </details></div><footer class="mm-panel-footer"><i class="status-dot"></i><span>Minimizar no apaga la cámara · Control local</span></footer></aside>

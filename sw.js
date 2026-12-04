@@ -1,4 +1,4 @@
-const CACHE = 'ernesto-investing-ai-i18n-20261203-v1';
+const CACHE = 'ernesto-investing-ai-pointing2x-thumbonly-20261204-v6';
 const BASE = new URL('./', self.location);
 
 function offlineResponse() {

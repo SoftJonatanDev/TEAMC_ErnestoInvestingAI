@@ -1,0 +1,74 @@
+{
+  "method": "Actual UI sources, offline browser transport, synthetic hand inputs. Device contracts use explicit doubles. No physical camera or audible speech.",
+  "suites": [
+    {
+      "area": "Ganancia de apuntado y gestos retirados",
+      "file": "apuntado-y-retirados.json",
+      "passed": 32,
+      "total": 32
+    },
+    {
+      "area": "Clic con pulgar, anclaje y seguridad",
+      "file": "pulgar.json",
+      "passed": 36,
+      "total": 36
+    },
+    {
+      "area": "Geometria y zoom con dos dedos",
+      "file": "geometria.json",
+      "passed": 22,
+      "total": 22
+    },
+    {
+      "area": "Preferencias, migracion, cinco idiomas y movil",
+      "file": "ajustes-idiomas.json",
+      "passed": 39,
+      "total": 39
+    },
+    {
+      "area": "Menu real: 14 destinos, iconos, texto y movil",
+      "file": "menu-real.json",
+      "passed": 62,
+      "total": 62
+    },
+    {
+      "area": "Controles, deslizador, confirmaciones y Optimizador",
+      "file": "controles.json",
+      "passed": 11,
+      "total": 11
+    },
+    {
+      "area": "Interaccion conectada con graficas y voz",
+      "file": "interaccion.json",
+      "passed": 12,
+      "total": 12
+    },
+    {
+      "area": "Paneles independientes",
+      "file": "paneles.json",
+      "passed": 40,
+      "total": 40
+    },
+    {
+      "area": "Contratos de dispositivos con dobles explicitos",
+      "file": "dispositivos.json",
+      "passed": 30,
+      "total": 30
+    },
+    {
+      "area": "Consistencia de datos financieros",
+      "file": "consistencia-datos.json",
+      "passed": 28,
+      "total": 28
+    },
+    {
+      "area": "Recursos HTTP",
+      "file": "recursos-http.json",
+      "passed": 10,
+      "total": 10
+    }
+  ],
+  "total_passed": 322,
+  "total": 322,
+  "chart_clamp_invariants_separate": 1000
+}

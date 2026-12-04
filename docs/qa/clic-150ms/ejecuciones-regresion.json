@@ -1,0 +1,66 @@
+[
+  {
+    "command": [
+      "node",
+      "tests/multimodal_devices.cjs"
+    ],
+    "returncode": 0,
+    "seconds": 0.11
+  },
+  {
+    "command": [
+      "node",
+      "tests/chart_clamp.cjs"
+    ],
+    "returncode": 0,
+    "seconds": 0.06
+  },
+  {
+    "command": [
+      "/opt/pyvenv/bin/python",
+      "tests/chart_data_integrity.py"
+    ],
+    "returncode": 0,
+    "seconds": 1.02
+  },
+  {
+    "command": [
+      "/opt/pyvenv/bin/python",
+      "tests/multimodal_interaction.py"
+    ],
+    "returncode": 0,
+    "seconds": 7.0
+  },
+  {
+    "command": [
+      "/opt/pyvenv/bin/python",
+      "tests/multimodal_panels.py"
+    ],
+    "returncode": 0,
+    "seconds": 12.07
+  },
+  {
+    "command": [
+      "/opt/pyvenv/bin/python",
+      "tests/i18n_regression.py"
+    ],
+    "returncode": 0,
+    "seconds": 73.4
+  },
+  {
+    "command": [
+      "/opt/pyvenv/bin/python",
+      "tests/chart_navigation.py"
+    ],
+    "returncode": 0,
+    "seconds": 75.96
+  },
+  {
+    "command": [
+      "/opt/pyvenv/bin/python",
+      "tests/multimodal_http.py"
+    ],
+    "returncode": 0,
+    "seconds": 1.42
+  }
+]

@@ -1,0 +1,1407 @@
+{
+  "method": "Real sidebar/iframe and handlers; synthetic 21-landmark hands; offline transport harness.",
+  "results": [
+    {
+      "test": "Actual sidebar links are available",
+      "passed": true,
+      "detail": [
+        "index.html",
+        "watchlist.html",
+        "trading.html",
+        "leaderboard.html",
+        "clasificacion.html",
+        "regresion.html",
+        "recomendaciones.html",
+        "optimizador.html",
+        "portafolios.html",
+        "backtesting.html",
+        "perfil.html",
+        "configuracion.html",
+        "ayuda.html",
+        "acerca.html"
+      ]
+    },
+    {
+      "test": "watchlist.html: fold keeps link, cursor and 149 ms wait (text)",
+      "passed": true,
+      "detail": {
+        "before": 0,
+        "after": 0,
+        "clicks": 0,
+        "trace": [
+          {
+            "t": 233,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 266,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 299,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 332,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 365,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 398,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 431,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 464,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          },
+          {
+            "t": 497,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          },
+          {
+            "t": 530,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          }
+        ],
+        "locked": true,
+        "kind": "click"
+      }
+    },
+    {
+      "test": "watchlist.html: one click WHILE CLOSED at 150 ms, no sidebar scroll",
+      "passed": true,
+      "detail": {
+        "clicks": 1,
+        "before": 0,
+        "after": 0,
+        "dragging": false
+      }
+    },
+    {
+      "test": "watchlist.html: actual destination changes before reopening",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "watchlist.html: holding after navigation cannot activate another page",
+      "passed": true,
+      "detail": {
+        "clicks": 0,
+        "dragging": false
+      }
+    },
+    {
+      "test": "trading.html: fold keeps link, cursor and 149 ms wait (icon)",
+      "passed": true,
+      "detail": {
+        "before": 0,
+        "after": 0,
+        "clicks": 0,
+        "trace": [
+          {
+            "t": 233,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 266,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 299,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 332,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 365,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 398,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 431,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 464,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          },
+          {
+            "t": 497,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          },
+          {
+            "t": 530,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          }
+        ],
+        "locked": true,
+        "kind": "click"
+      }
+    },
+    {
+      "test": "trading.html: one click WHILE CLOSED at 150 ms, no sidebar scroll",
+      "passed": true,
+      "detail": {
+        "clicks": 1,
+        "before": 0,
+        "after": 0,
+        "dragging": false
+      }
+    },
+    {
+      "test": "trading.html: actual destination changes before reopening",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "trading.html: holding after navigation cannot activate another page",
+      "passed": true,
+      "detail": {
+        "clicks": 0,
+        "dragging": false
+      }
+    },
+    {
+      "test": "leaderboard.html: fold keeps link, cursor and 149 ms wait (padding)",
+      "passed": true,
+      "detail": {
+        "before": 0,
+        "after": 0,
+        "clicks": 0,
+        "trace": [
+          {
+            "t": 233,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 266,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 299,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 332,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 365,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 398,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 431,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 464,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          },
+          {
+            "t": 497,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          },
+          {
+            "t": 530,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          }
+        ],
+        "locked": true,
+        "kind": "click"
+      }
+    },
+    {
+      "test": "leaderboard.html: one click WHILE CLOSED at 150 ms, no sidebar scroll",
+      "passed": true,
+      "detail": {
+        "clicks": 1,
+        "before": 0,
+        "after": 0,
+        "dragging": false
+      }
+    },
+    {
+      "test": "leaderboard.html: actual destination changes before reopening",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "leaderboard.html: holding after navigation cannot activate another page",
+      "passed": true,
+      "detail": {
+        "clicks": 0,
+        "dragging": false
+      }
+    },
+    {
+      "test": "clasificacion.html: fold keeps link, cursor and 149 ms wait (text)",
+      "passed": true,
+      "detail": {
+        "before": 0,
+        "after": 0,
+        "clicks": 0,
+        "trace": [
+          {
+            "t": 233,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 266,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 299,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 332,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 365,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 398,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 431,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 464,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          },
+          {
+            "t": 497,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          },
+          {
+            "t": 530,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          }
+        ],
+        "locked": true,
+        "kind": "click"
+      }
+    },
+    {
+      "test": "clasificacion.html: one click WHILE CLOSED at 150 ms, no sidebar scroll",
+      "passed": true,
+      "detail": {
+        "clicks": 1,
+        "before": 0,
+        "after": 0,
+        "dragging": false
+      }
+    },
+    {
+      "test": "clasificacion.html: actual destination changes before reopening",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "clasificacion.html: holding after navigation cannot activate another page",
+      "passed": true,
+      "detail": {
+        "clicks": 0,
+        "dragging": false
+      }
+    },
+    {
+      "test": "regresion.html: fold keeps link, cursor and 149 ms wait (icon)",
+      "passed": true,
+      "detail": {
+        "before": 0,
+        "after": 0,
+        "clicks": 0,
+        "trace": [
+          {
+            "t": 233,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 266,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 299,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 332,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 365,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 398,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 431,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 464,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          },
+          {
+            "t": 497,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          },
+          {
+            "t": 530,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          }
+        ],
+        "locked": true,
+        "kind": "click"
+      }
+    },
+    {
+      "test": "regresion.html: one click WHILE CLOSED at 150 ms, no sidebar scroll",
+      "passed": true,
+      "detail": {
+        "clicks": 1,
+        "before": 0,
+        "after": 0,
+        "dragging": false
+      }
+    },
+    {
+      "test": "regresion.html: actual destination changes before reopening",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "regresion.html: holding after navigation cannot activate another page",
+      "passed": true,
+      "detail": {
+        "clicks": 0,
+        "dragging": false
+      }
+    },
+    {
+      "test": "recomendaciones.html: fold keeps link, cursor and 149 ms wait (padding)",
+      "passed": true,
+      "detail": {
+        "before": 0,
+        "after": 0,
+        "clicks": 0,
+        "trace": [
+          {
+            "t": 233,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 266,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 299,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 332,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 365,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 398,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 431,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 464,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          },
+          {
+            "t": 497,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          },
+          {
+            "t": 530,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          }
+        ],
+        "locked": true,
+        "kind": "click"
+      }
+    },
+    {
+      "test": "recomendaciones.html: one click WHILE CLOSED at 150 ms, no sidebar scroll",
+      "passed": true,
+      "detail": {
+        "clicks": 1,
+        "before": 0,
+        "after": 0,
+        "dragging": false
+      }
+    },
+    {
+      "test": "recomendaciones.html: actual destination changes before reopening",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "recomendaciones.html: holding after navigation cannot activate another page",
+      "passed": true,
+      "detail": {
+        "clicks": 0,
+        "dragging": false
+      }
+    },
+    {
+      "test": "optimizador.html: fold keeps link, cursor and 149 ms wait (text)",
+      "passed": true,
+      "detail": {
+        "before": 0,
+        "after": 0,
+        "clicks": 0,
+        "trace": [
+          {
+            "t": 233,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 266,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 299,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 332,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 365,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 398,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 431,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 464,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          },
+          {
+            "t": 497,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          },
+          {
+            "t": 530,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          }
+        ],
+        "locked": true,
+        "kind": "click"
+      }
+    },
+    {
+      "test": "optimizador.html: one click WHILE CLOSED at 150 ms, no sidebar scroll",
+      "passed": true,
+      "detail": {
+        "clicks": 1,
+        "before": 0,
+        "after": 0,
+        "dragging": false
+      }
+    },
+    {
+      "test": "optimizador.html: actual destination changes before reopening",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "optimizador.html: holding after navigation cannot activate another page",
+      "passed": true,
+      "detail": {
+        "clicks": 0,
+        "dragging": false
+      }
+    },
+    {
+      "test": "portafolios.html: fold keeps link, cursor and 149 ms wait (icon)",
+      "passed": true,
+      "detail": {
+        "before": 0,
+        "after": 0,
+        "clicks": 0,
+        "trace": [
+          {
+            "t": 233,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 266,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 299,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 332,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 365,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 398,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 431,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 464,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          },
+          {
+            "t": 497,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          },
+          {
+            "t": 530,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          }
+        ],
+        "locked": true,
+        "kind": "click"
+      }
+    },
+    {
+      "test": "portafolios.html: one click WHILE CLOSED at 150 ms, no sidebar scroll",
+      "passed": true,
+      "detail": {
+        "clicks": 1,
+        "before": 0,
+        "after": 0,
+        "dragging": false
+      }
+    },
+    {
+      "test": "portafolios.html: actual destination changes before reopening",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "portafolios.html: holding after navigation cannot activate another page",
+      "passed": true,
+      "detail": {
+        "clicks": 0,
+        "dragging": false
+      }
+    },
+    {
+      "test": "backtesting.html: fold keeps link, cursor and 149 ms wait (padding)",
+      "passed": true,
+      "detail": {
+        "before": 0,
+        "after": 0,
+        "clicks": 0,
+        "trace": [
+          {
+            "t": 233,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 266,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 299,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 332,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 365,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 398,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 431,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 464,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          },
+          {
+            "t": 497,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          },
+          {
+            "t": 530,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          }
+        ],
+        "locked": true,
+        "kind": "click"
+      }
+    },
+    {
+      "test": "backtesting.html: one click WHILE CLOSED at 150 ms, no sidebar scroll",
+      "passed": true,
+      "detail": {
+        "clicks": 1,
+        "before": 0,
+        "after": 0,
+        "dragging": false
+      }
+    },
+    {
+      "test": "backtesting.html: actual destination changes before reopening",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "backtesting.html: holding after navigation cannot activate another page",
+      "passed": true,
+      "detail": {
+        "clicks": 0,
+        "dragging": false
+      }
+    },
+    {
+      "test": "perfil.html: fold keeps link, cursor and 149 ms wait (text)",
+      "passed": true,
+      "detail": {
+        "before": 0,
+        "after": 0,
+        "clicks": 0,
+        "trace": [
+          {
+            "t": 233,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 266,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 299,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 332,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 365,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 398,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 431,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 464,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          },
+          {
+            "t": 497,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          },
+          {
+            "t": 530,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          }
+        ],
+        "locked": true,
+        "kind": "click"
+      }
+    },
+    {
+      "test": "perfil.html: one click WHILE CLOSED at 150 ms, no sidebar scroll",
+      "passed": true,
+      "detail": {
+        "clicks": 1,
+        "before": 0,
+        "after": 0,
+        "dragging": false
+      }
+    },
+    {
+      "test": "perfil.html: actual destination changes before reopening",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "perfil.html: holding after navigation cannot activate another page",
+      "passed": true,
+      "detail": {
+        "clicks": 0,
+        "dragging": false
+      }
+    },
+    {
+      "test": "configuracion.html: fold keeps link, cursor and 149 ms wait (icon)",
+      "passed": true,
+      "detail": {
+        "before": 0,
+        "after": 0,
+        "clicks": 0,
+        "trace": [
+          {
+            "t": 233,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 266,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 299,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 332,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 365,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 398,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 431,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 464,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          },
+          {
+            "t": 497,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          },
+          {
+            "t": 530,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          }
+        ],
+        "locked": true,
+        "kind": "click"
+      }
+    },
+    {
+      "test": "configuracion.html: one click WHILE CLOSED at 150 ms, no sidebar scroll",
+      "passed": true,
+      "detail": {
+        "clicks": 1,
+        "before": 0,
+        "after": 0,
+        "dragging": false
+      }
+    },
+    {
+      "test": "configuracion.html: actual destination changes before reopening",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "configuracion.html: holding after navigation cannot activate another page",
+      "passed": true,
+      "detail": {
+        "clicks": 0,
+        "dragging": false
+      }
+    },
+    {
+      "test": "ayuda.html: fold keeps link, cursor and 149 ms wait (padding)",
+      "passed": true,
+      "detail": {
+        "before": 39,
+        "after": 39,
+        "clicks": 0,
+        "trace": [
+          {
+            "t": 233,
+            "locked": true,
+            "scroll": 39,
+            "thumb": "open"
+          },
+          {
+            "t": 266,
+            "locked": true,
+            "scroll": 39,
+            "thumb": "open"
+          },
+          {
+            "t": 299,
+            "locked": true,
+            "scroll": 39,
+            "thumb": "open"
+          },
+          {
+            "t": 332,
+            "locked": true,
+            "scroll": 39,
+            "thumb": "open"
+          },
+          {
+            "t": 365,
+            "locked": true,
+            "scroll": 39,
+            "thumb": "transition"
+          },
+          {
+            "t": 398,
+            "locked": true,
+            "scroll": 39,
+            "thumb": "transition"
+          },
+          {
+            "t": 431,
+            "locked": true,
+            "scroll": 39,
+            "thumb": "transition"
+          },
+          {
+            "t": 464,
+            "locked": true,
+            "scroll": 39,
+            "thumb": "closed"
+          },
+          {
+            "t": 497,
+            "locked": true,
+            "scroll": 39,
+            "thumb": "closed"
+          },
+          {
+            "t": 530,
+            "locked": true,
+            "scroll": 39,
+            "thumb": "closed"
+          }
+        ],
+        "locked": true,
+        "kind": "click"
+      }
+    },
+    {
+      "test": "ayuda.html: one click WHILE CLOSED at 150 ms, no sidebar scroll",
+      "passed": true,
+      "detail": {
+        "clicks": 1,
+        "before": 39,
+        "after": 39,
+        "dragging": false
+      }
+    },
+    {
+      "test": "ayuda.html: actual destination changes before reopening",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ayuda.html: holding after navigation cannot activate another page",
+      "passed": true,
+      "detail": {
+        "clicks": 0,
+        "dragging": false
+      }
+    },
+    {
+      "test": "acerca.html: fold keeps link, cursor and 149 ms wait (text)",
+      "passed": true,
+      "detail": {
+        "before": 83,
+        "after": 83,
+        "clicks": 0,
+        "trace": [
+          {
+            "t": 233,
+            "locked": true,
+            "scroll": 83,
+            "thumb": "open"
+          },
+          {
+            "t": 266,
+            "locked": true,
+            "scroll": 83,
+            "thumb": "open"
+          },
+          {
+            "t": 299,
+            "locked": true,
+            "scroll": 83,
+            "thumb": "open"
+          },
+          {
+            "t": 332,
+            "locked": true,
+            "scroll": 83,
+            "thumb": "open"
+          },
+          {
+            "t": 365,
+            "locked": true,
+            "scroll": 83,
+            "thumb": "transition"
+          },
+          {
+            "t": 398,
+            "locked": true,
+            "scroll": 83,
+            "thumb": "transition"
+          },
+          {
+            "t": 431,
+            "locked": true,
+            "scroll": 83,
+            "thumb": "transition"
+          },
+          {
+            "t": 464,
+            "locked": true,
+            "scroll": 83,
+            "thumb": "closed"
+          },
+          {
+            "t": 497,
+            "locked": true,
+            "scroll": 83,
+            "thumb": "closed"
+          },
+          {
+            "t": 530,
+            "locked": true,
+            "scroll": 83,
+            "thumb": "closed"
+          }
+        ],
+        "locked": true,
+        "kind": "click"
+      }
+    },
+    {
+      "test": "acerca.html: one click WHILE CLOSED at 150 ms, no sidebar scroll",
+      "passed": true,
+      "detail": {
+        "clicks": 1,
+        "before": 83,
+        "after": 83,
+        "dragging": false
+      }
+    },
+    {
+      "test": "acerca.html: actual destination changes before reopening",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "acerca.html: holding after navigation cannot activate another page",
+      "passed": true,
+      "detail": {
+        "clicks": 0,
+        "dragging": false
+      }
+    },
+    {
+      "test": "index.html: fold keeps link, cursor and 149 ms wait (icon)",
+      "passed": true,
+      "detail": {
+        "before": 0,
+        "after": 0,
+        "clicks": 0,
+        "trace": [
+          {
+            "t": 233,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 266,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 299,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 332,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "open"
+          },
+          {
+            "t": 365,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 398,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 431,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "transition"
+          },
+          {
+            "t": 464,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          },
+          {
+            "t": 497,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          },
+          {
+            "t": 530,
+            "locked": true,
+            "scroll": 0,
+            "thumb": "closed"
+          }
+        ],
+        "locked": true,
+        "kind": "click"
+      }
+    },
+    {
+      "test": "index.html: one click WHILE CLOSED at 150 ms, no sidebar scroll",
+      "passed": true,
+      "detail": {
+        "clicks": 1,
+        "before": 0,
+        "after": 0,
+        "dragging": false
+      }
+    },
+    {
+      "test": "index.html: actual destination changes before reopening",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "index.html: holding after navigation cannot activate another page",
+      "passed": true,
+      "detail": {
+        "clicks": 0,
+        "dragging": false
+      }
+    },
+    {
+      "test": "Fingertip pinch retains its own 150 ms sidebar click",
+      "passed": true,
+      "detail": {
+        "before": 0,
+        "after": 1
+      }
+    },
+    {
+      "test": "Blank sidebar area still waits then scrolls, never clicks",
+      "passed": true,
+      "detail": {
+        "before": 0,
+        "after": 70,
+        "noEarlyScroll": true,
+        "mode": "drag",
+        "clicks": 0,
+        "dragging": false
+      }
+    },
+    {
+      "test": "Mobile drawer: thumb closure activates icon link without release",
+      "passed": true,
+      "detail": {
+        "locked": true,
+        "clicks": 1
+      }
+    },
+    {
+      "test": "Mobile has no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "No JavaScript exceptions",
+      "passed": true,
+      "detail": []
+    }
+  ]
+}

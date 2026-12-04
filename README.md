@@ -1,63 +1,34 @@
-# Actualizacion de idiomas y bitacora de IA - 2026-12-03
+# Ernesto Investing AI · Apuntado 2x y clic con pulgar
 
-El selector de **Configuracion / Settings** actualiza ahora la interfaz comun,
-los textos dinamicos, las graficas y los paneles independientes de voz y camara.
-La preferencia se guarda y se comparte con el contenedor multimodal.
+**Actualización del 4 de diciembre de 2026 sobre `TEAMC_ErnestoInvestingAI_Clic_Pulgar_Corregido.zip`.**
 
-**Inicio:** `py iniciar.py --multimodal` en Windows o
-`python3 iniciar.py --multimodal` en macOS/Linux. Extraer el ZIP completo en una
-carpeta nueva, cerrar el servidor anterior y recargar con **Ctrl + F5**.
-No abrir los HTML mediante `file://`. Si hay una PWA instalada, cerrarla y volver
-a abrirla despues de cargar esta version en el navegador; se actualizo su cache.
+El apuntado empieza en **2.0x**, con un control independiente del scroll y zoom. Se conservan el radio de tolerancia, suavizado adaptativo y calibración. Se retiraron los comandos de **palma abierta**, **puño cerrado** y **pinza temporizada** del motor y de la guía de acciones.
 
-**Documentacion de esta entrega:**
-- [Cambios y uso de idiomas](CAMBIOS_IDIOMAS.md).
-- [Bitacora de prompts y declaracion de uso de IA](BITACORA_PROMPTS_Y_DECLARACION_IA.md).
-- [Validacion y limites](docs/VALIDACION_IDIOMAS.md).
+**Clic actual:** índice extendido y pulgar que se cierra hacia la palma. Mantener el cierre durante **150 ms** inicialmente activa un solo clic, sin reabrir; la reapertura prepara el siguiente. El menú lateral conserva la prioridad de clic. Para arrastrar, cierra el pulgar sobre fondo, gráfica o deslizador, espera y mueve. El zoom sigue usando índice y medio de la misma mano.
 
-Los 14 JSON de datos son identicos a los del ZIP recibido. Los nombres comerciales,
-tickers, identificadores y cantidades no se traducen ni se convierten.
-Arabe, japones y quechua conservan la advertencia de traduccion en borrador:
-requieren revision linguistica humana. La voz solo se reproduce cuando el equipo
-ofrece una voz compatible; de lo contrario se conserva el texto y se informa.
+**Pausa y detención:** botones del panel, Esc y parada general. Mostrar toda la mano o el puño no ejecuta esas órdenes. Una postura no válida libera una interacción pendiente por seguridad, sin detener la voz.
 
----
+## Abrir esta entrega
 
-## Notas de versiones anteriores (historial conservado)
+Cierra el servidor anterior, extrae todo el ZIP en una carpeta nueva y ejecuta:
 
-# Asistente de voz y cámara independientes · v3.1
+```bash
+# Windows
+py iniciar.py --multimodal
+# macOS / Linux
+python3 iniciar.py --multimodal
+```
 
-Esta revisión separa la lectura y el control gestual en **dos paneles con accesos
-propios**, y cambia el clic al movimiento del **pulgar respecto a la palma**.
+Recarga con **Ctrl + F5**. La migración inicial configura apuntado a 2x sin borrar calibración, voz o estabilidad ni duplicarlo en cargas posteriores. Una espera personalizada se conserva para el clic con pulgar.
 
-**Clic:** mantén el índice arriba y los otros tres dedos doblados. Abre el pulgar,
-ciérralo hacia la palma y reábrelo. Se ejecuta un clic al soltar. No se usa la
-pinza pulgar-índice. Para arrastrar, mantén el pulgar cerrado y mueve la mano.
-El zoom continúa con los mismos índice y medio de una sola mano.
+[Guía actual](GUIA_CAMARA_Y_VOZ.md) · [Cambios](CAMBIOS_APUNTADO_2X.md) · [Validación](docs/VALIDACION_APUNTADO_2X.md) · [Bitácora de IA](BITACORA_PROMPTS_Y_DECLARACION_IA.md)
 
-**Inicio directo:** `py iniciar.py --multimodal` (Windows) o
-`python3 iniciar.py --multimodal` (macOS/Linux). También puedes abrir
-`INICIAR_MULTIMODAL_WINDOWS.bat`. Desde las pantallas normales hay botones separados
-**Asistente de voz** y **Cámara**. Abrir un panel no activa sus dispositivos;
-minimizarlo no apaga la función. En móvil los paneles se alternan sin interrumpir
-las modalidades ya activadas.
-
-Los 14 JSON de datos, la lógica financiera, el lector de texto y el controlador
-de gráficas permanecen iguales a los de la entrega anterior. Se conservan los
-límites horizontales, ajuste vertical y sincronización de las gráficas.
-
-**Recursos de cámara:** el ZIP no incluye los binarios de MediaPipe. Por defecto
-se descargan de jsDelivr/Google al activar la cámara. Para instalarlos localmente,
-ejecuta `py preparar_camara.py` (o `python3 preparar_camara.py`) con Internet.
-No hacen falta npm, claves API ni base de datos. Las voces dependen del dispositivo.
-
-Consulta `GUIA_CAMARA_Y_VOZ.md`, `CAMBIOS_PANEL_Y_PULGAR.md` y
-`docs/VALIDACION_PANEL_Y_PULGAR.md`. Las pruebas automatizadas no sustituyen una
-verificación local de la cámara, la inferencia del modelo y la voz audible.
+**Límite:** pruebas automatizadas con manos sintéticas y fuentes reales de la interfaz. No se certifica precisión de una webcam física ni pronunciación en otro equipo.
 
 ---
 
-# Ernesto Investing AI
+## Descripción del proyecto
+
 ## Interfaz simulada de alta fidelidad - v2.1
 
 **Equipo C - Interaccion Humano-Computador, FISI-UNMSM.**
@@ -212,3 +183,118 @@ comenzar con el escenario original. Recarga con `Ctrl+F5` tras sustituir una ver
 Se conserva `LICENSE` del proyecto original (CC BY 4.0 y atribucion educativa).
 Plotly.js se distribuye separadamente bajo MIT: consulta `vendor/LICENSE-plotly.txt`.
 No se incluyen fuentes tipograficas comerciales ni servicios de terceros.
+
+<details>
+<summary>Historial de entregas anteriores (gestos e instrucciones anteriores, no vigentes)</summary>
+
+# Corrección: clic al cerrar el pulgar · 4 de diciembre de 2026
+
+**Ahora el cierre del pulgar hacia la palma activa el clic tras 150 ms, sin tener que reabrirlo.** El cursor queda fijo sobre el control durante la espera. Los enlaces de la barra lateral no se convierten en scroll. Abrir el pulgar libera y prepara el siguiente gesto; mantenerlo cerrado no repite clics.
+
+La pinza entre índice y pulgar sigue disponible. Ambos gestos comparten **Cámara → Estabilidad y clic → Espera del clic gestual** (150–800 ms). Se preservan la calibración, estabilización, idiomas y voz interpretativa. El arrastre se inicia solo en superficies habilitadas, no en botones.
+
+**Inicio:** cierra el servidor anterior, extrae todo el ZIP en una carpeta nueva y ejecuta `py iniciar.py --multimodal` o `python3 iniciar.py --multimodal`. Recarga con **Ctrl + F5**.
+
+[Corrección y uso](CAMBIOS_CLIC_PULGAR_CIERRE.md) · [Validación de esta entrega](docs/VALIDACION_CLIC_PULGAR.md) · [Bitácora](BITACORA_PROMPTS_Y_DECLARACION_IA.md)
+
+**Límite de validación:** interfaz real con fotogramas sintéticos; la prueba con webcam física y voz audible sigue pendiente en el equipo de presentación.
+
+---
+
+## Historial técnico de entregas anteriores
+
+Las instrucciones históricas que describen el clic al reabrir quedan sustituidas por las de arriba y por la guía actual. No se presentan las métricas históricas como pruebas nuevas.
+
+# Cámara: clic lateral corregido y espera de 150 ms · 4 de diciembre de 2026
+
+**Novedad:** la pinza entre índice y pulgar fija el cursor y espera **150 ms**.
+Sobre un control hace un solo clic; sobre el fondo o una gráfica permite arrastrar
+manteniendo la pinza. Separar los dedos termina la acción. Se mantiene también
+el clic anterior del pulgar hacia la palma y el zoom con índice y medio.
+
+El panel de **Cámara** incluye un radio móvil de tolerancia (14 px iniciales),
+suavizado adaptativo, visualización opcional del radio y espera ajustable entre
+150 y 800 ms. No se añaden pantallas ni se combinan los paneles de cámara y voz.
+
+**Inicio:** extrae todo el ZIP en una carpeta nueva; desde `TEAMC_ErnestoInvestingAI`
+ejecuta `py iniciar.py --multimodal` o `python3 iniciar.py --multimodal`.
+Cierra el servidor anterior y recarga con **Ctrl + F5**.
+
+Al abrir esta versión se migra una sola vez el valor antiguo de 200 ms a
+150 ms. Otros tiempos personalizados se conservan. En **Cámara → Estabilidad y
+pinza** puedes comprobar y ajustar la espera. La calibración, el radio, la voz
+y el idioma no se restablecen.
+
+El cierre progresivo ahora fija el objetivo antes de que el índice lo abandone.
+Un enlace mantiene prioridad sobre el desplazamiento de la barra; el arrastre
+solo se habilita desde superficies no clicables, no desde un botón.
+
+Consulta [Cambios de esta entrega](CAMBIOS_CLIC_150MS.md),
+[Validación actual](docs/VALIDACION_CLIC_150MS.md) y
+[Bitácora actualizada](BITACORA_PROMPTS_Y_DECLARACION_IA.md).
+La guía de cámara se ha actualizado. Las notas de versiones anteriores que siguen
+son históricas: sus descripciones antiguas de la pinza no sustituyen estas instrucciones.
+
+---
+
+# Actualizacion de idiomas y bitacora de IA - 2026-12-03
+
+El selector de **Configuracion / Settings** actualiza ahora la interfaz comun,
+los textos dinamicos, las graficas y los paneles independientes de voz y camara.
+La preferencia se guarda y se comparte con el contenedor multimodal.
+
+**Inicio:** `py iniciar.py --multimodal` en Windows o
+`python3 iniciar.py --multimodal` en macOS/Linux. Extraer el ZIP completo en una
+carpeta nueva, cerrar el servidor anterior y recargar con **Ctrl + F5**.
+No abrir los HTML mediante `file://`. Si hay una PWA instalada, cerrarla y volver
+a abrirla despues de cargar esta version en el navegador; se actualizo su cache.
+
+**Documentacion de esta entrega:**
+- [Cambios y uso de idiomas](CAMBIOS_IDIOMAS.md).
+- [Bitacora de prompts y declaracion de uso de IA](BITACORA_PROMPTS_Y_DECLARACION_IA.md).
+- [Validacion y limites](docs/VALIDACION_IDIOMAS.md).
+
+Los 14 JSON de datos son identicos a los del ZIP recibido. Los nombres comerciales,
+tickers, identificadores y cantidades no se traducen ni se convierten.
+Arabe, japones y quechua conservan la advertencia de traduccion en borrador:
+requieren revision linguistica humana. La voz solo se reproduce cuando el equipo
+ofrece una voz compatible; de lo contrario se conserva el texto y se informa.
+
+---
+
+## Notas de versiones anteriores (historial conservado)
+
+# Asistente de voz y cámara independientes · v3.1
+
+Esta revisión separa la lectura y el control gestual en **dos paneles con accesos
+propios**, y cambia el clic al movimiento del **pulgar respecto a la palma**.
+
+**Clic:** mantén el índice arriba y los otros tres dedos doblados. Abre el pulgar,
+ciérralo hacia la palma y reábrelo. Se ejecuta un clic al soltar. No se usa la
+pinza pulgar-índice. Para arrastrar, mantén el pulgar cerrado y mueve la mano.
+El zoom continúa con los mismos índice y medio de una sola mano.
+
+**Inicio directo:** `py iniciar.py --multimodal` (Windows) o
+`python3 iniciar.py --multimodal` (macOS/Linux). También puedes abrir
+`INICIAR_MULTIMODAL_WINDOWS.bat`. Desde las pantallas normales hay botones separados
+**Asistente de voz** y **Cámara**. Abrir un panel no activa sus dispositivos;
+minimizarlo no apaga la función. En móvil los paneles se alternan sin interrumpir
+las modalidades ya activadas.
+
+Los 14 JSON de datos, la lógica financiera, el lector de texto y el controlador
+de gráficas permanecen iguales a los de la entrega anterior. Se conservan los
+límites horizontales, ajuste vertical y sincronización de las gráficas.
+
+**Recursos de cámara:** el ZIP no incluye los binarios de MediaPipe. Por defecto
+se descargan de jsDelivr/Google al activar la cámara. Para instalarlos localmente,
+ejecuta `py preparar_camara.py` (o `python3 preparar_camara.py`) con Internet.
+No hacen falta npm, claves API ni base de datos. Las voces dependen del dispositivo.
+
+Consulta `GUIA_CAMARA_Y_VOZ.md`, `CAMBIOS_PANEL_Y_PULGAR.md` y
+`docs/VALIDACION_PANEL_Y_PULGAR.md`. Las pruebas automatizadas no sustituyen una
+verificación local de la cámara, la inferencia del modelo y la voz audible.
+
+---
+
+
+</details>

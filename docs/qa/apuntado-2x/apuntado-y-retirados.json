@@ -1,0 +1,133 @@
+{
+  "method": "Deterministic synthetic landmarks and features; no physical camera.",
+  "results": [
+    {
+      "test": "New pointing default is 2x, independent from scroll/zoom",
+      "passed": true
+    },
+    {
+      "test": "Exactly doubled x mapping; mirror=false, calibrated=false",
+      "passed": true
+    },
+    {
+      "test": "Exactly doubled y mapping; mirror=false, calibrated=false",
+      "passed": true
+    },
+    {
+      "test": "Exactly doubled x mapping; mirror=false, calibrated=true",
+      "passed": true
+    },
+    {
+      "test": "Exactly doubled y mapping; mirror=false, calibrated=true",
+      "passed": true
+    },
+    {
+      "test": "Exactly doubled x mapping; mirror=true, calibrated=false",
+      "passed": true
+    },
+    {
+      "test": "Exactly doubled y mapping; mirror=true, calibrated=false",
+      "passed": true
+    },
+    {
+      "test": "Exactly doubled x mapping; mirror=true, calibrated=true",
+      "passed": true
+    },
+    {
+      "test": "Exactly doubled y mapping; mirror=true, calibrated=true",
+      "passed": true
+    },
+    {
+      "test": "Calibrated centre does not move when sensitivity changes",
+      "passed": true
+    },
+    {
+      "test": "All four screen edges remain clamped at 2x and 4x",
+      "passed": true
+    },
+    {
+      "test": "Pointing gain validation prevents NaN and zero/negative gains",
+      "passed": true
+    },
+    {
+      "test": "Retired delay option cannot re-enable a pinch",
+      "passed": true
+    },
+    {
+      "test": "Cursor still has a 14 px dead zone with no slow drift",
+      "passed": true
+    },
+    {
+      "test": "Stabilized pointer moves smoothly outside the tolerance circle",
+      "passed": true
+    },
+    {
+      "test": "Settled pointer displacement doubles at identical smoothing",
+      "passed": true
+    },
+    {
+      "test": "Holding palm for 3 seconds cannot pause, click or stop voice",
+      "passed": true
+    },
+    {
+      "test": "Holding fist for 3 seconds cannot pause, click or stop voice",
+      "passed": true
+    },
+    {
+      "test": "Holding neutral for 3 seconds cannot pause, click or stop voice",
+      "passed": true
+    },
+    {
+      "test": "Real 21-point palm geometry is inert",
+      "passed": true
+    },
+    {
+      "test": "Real 21-point fist geometry is inert",
+      "passed": true
+    },
+    {
+      "test": "Actual fingertip pinch cannot lock the cursor during approach or contact",
+      "passed": true
+    },
+    {
+      "test": "Pinch at 150, 200 and 800 ms never activates",
+      "passed": true
+    },
+    {
+      "test": "Manual pause still works independently from all unsupported hand postures",
+      "passed": true
+    },
+    {
+      "test": "Unsupported posture releases a pending drag safely, without stopping speech",
+      "passed": true
+    },
+    {
+      "test": "Two-finger scroll is unchanged when pointing gain doubles",
+      "passed": true
+    },
+    {
+      "test": "Two-finger pan is unchanged when pointing gain doubles",
+      "passed": true
+    },
+    {
+      "test": "Two-finger zoom is unchanged when pointing gain doubles",
+      "passed": true
+    },
+    {
+      "test": "Thumb hold still waits at least 150 ms at 15 fps",
+      "passed": true
+    },
+    {
+      "test": "Thumb hold still waits at least 150 ms at 30 fps",
+      "passed": true
+    },
+    {
+      "test": "Thumb hold still waits at least 150 ms at 60 fps",
+      "passed": true
+    },
+    {
+      "test": "No physical webcam or synthesis required for deterministic tests",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "method": "Real UI, gesture engine and bridge; synthetic frames; navigation via offline harness.",
+  "results": [
+    {
+      "test": "Real narrow sidebar: all approach and pending frames lock both engine and rendered cursor",
+      "passed": true,
+      "detail": {
+        "q": {
+          "x": 110.5,
+          "y": 175.578125
+        },
+        "trace": [
+          {
+            "t": 250,
+            "locked": true,
+            "mode": "approach",
+            "scroll": 0
+          },
+          {
+            "t": 300,
+            "locked": true,
+            "mode": "approach",
+            "scroll": 0
+          },
+          {
+            "t": 350,
+            "locked": true,
+            "mode": "approach",
+            "scroll": 0
+          },
+          {
+            "t": 400,
+            "locked": true,
+            "mode": "pending",
+            "scroll": 0
+          },
+          {
+            "t": 500,
+            "locked": true,
+            "mode": "pending",
+            "scroll": 0
+          },
+          {
+            "t": 549,
+            "locked": true,
+            "mode": "pending",
+            "scroll": 0
+          }
+        ],
+        "before": 0,
+        "clicks": 0,
+        "scroll": 0,
+        "kind": "click",
+        "drag": false
+      }
+    },
+    {
+      "test": "Real navigation link retains click ownership at 149 ms; no sidebar movement",
+      "passed": true,
+      "detail": {
+        "q": {
+          "x": 110.5,
+          "y": 175.578125
+        },
+        "trace": [
+          {
+            "t": 250,
+            "locked": true,
+            "mode": "approach",
+            "scroll": 0
+          },
+          {
+            "t": 300,
+            "locked": true,
+            "mode": "approach",
+            "scroll": 0
+          },
+          {
+            "t": 350,
+            "locked": true,
+            "mode": "approach",
+            "scroll": 0
+          },
+          {
+            "t": 400,
+            "locked": true,
+            "mode": "pending",
+            "scroll": 0
+          },
+          {
+            "t": 500,
+            "locked": true,
+            "mode": "pending",
+            "scroll": 0
+          },
+          {
+            "t": 549,
+            "locked": true,
+            "mode": "pending",
+            "scroll": 0
+          }
+        ],
+        "before": 0,
+        "clicks": 0,
+        "scroll": 0,
+        "kind": "click",
+        "drag": false
+      }
+    },
+    {
+      "test": "At 150 ms the original Watchlist link actually navigates once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "thumb navigates to trading.html via svg with exactly one click and no sidebar drag",
+      "passed": true,
+      "detail": {
+        "clicks": 1,
+        "before": 0,
+        "after": 0,
+        "drag": false
+      }
+    },
+    {
+      "test": "pinch navigates to clasificacion.html via span[data-i18n] with exactly one click and no sidebar drag",
+      "passed": true,
+      "detail": {
+        "clicks": 1,
+        "before": 0,
+        "after": 0,
+        "drag": false
+      }
+    },
+    {
+      "test": "pinch navigates to index.html via svg with exactly one click and no sidebar drag",
+      "passed": true,
+      "detail": {
+        "clicks": 1,
+        "before": 0,
+        "after": 0,
+        "drag": false
+      }
+    },
+    {
+      "test": "21-landmark wide-to-closed pinch keeps the actual sidebar link and rendered cursor fixed",
+      "passed": true,
+      "detail": {
+        "trace": [
+          {
+            "i": 1,
+            "locked": true,
+            "scroll": 0,
+            "mode": "approach"
+          },
+          {
+            "i": 2,
+            "locked": true,
+            "scroll": 0,
+            "mode": "approach"
+          },
+          {
+            "i": 3,
+            "locked": true,
+            "scroll": 0,
+            "mode": "approach"
+          },
+          {
+            "i": 4,
+            "locked": true,
+            "scroll": 0,
+            "mode": "approach"
+          },
+          {
+            "i": 5,
+            "locked": true,
+            "scroll": 0,
+            "mode": "approach"
+          },
+          {
+            "i": 6,
+            "locked": true,
+            "scroll": 0,
+            "mode": "approach"
+          },
+          {
+            "i": 7,
+            "locked": true,
+            "scroll": 0,
+            "mode": "approach"
+          },
+          {
+            "i": 8,
+            "locked": true,
+            "scroll": 0,
+            "mode": "approach"
+          },
+          {
+            "i": 9,
+            "locked": true,
+            "scroll": 0,
+            "mode": "pending"
+          },
+          {
+            "i": 10,
+            "locked": true,
+            "scroll": 0,
+            "mode": "pending"
+          }
+        ],
+        "start": 0,
+        "contact": 497,
+        "clicks": 0,
+        "locked": true,
+        "kind": "click",
+        "drag": false
+      }
+    },
+    {
+      "test": "Wide gesture does not count approach time toward the 150 ms contact wait",
+      "passed": true,
+      "detail": {
+        "trace": [
+          {
+            "i": 1,
+            "locked": true,
+            "scroll": 0,
+            "mode": "approach"
+          },
+          {
+            "i": 2,
+            "locked": true,
+            "scroll": 0,
+            "mode": "approach"
+          },
+          {
+            "i": 3,
+            "locked": true,
+            "scroll": 0,
+            "mode": "approach"
+          },
+          {
+            "i": 4,
+            "locked": true,
+            "scroll": 0,
+            "mode": "approach"
+          },
+          {
+            "i": 5,
+            "locked": true,
+            "scroll": 0,
+            "mode": "approach"
+          },
+          {
+            "i": 6,
+            "locked": true,
+            "scroll": 0,
+            "mode": "approach"
+          },
+          {
+            "i": 7,
+            "locked": true,
+            "scroll": 0,
+            "mode": "approach"
+          },
+          {
+            "i": 8,
+            "locked": true,
+            "scroll": 0,
+            "mode": "approach"
+          },
+          {
+            "i": 9,
+            "locked": true,
+            "scroll": 0,
+            "mode": "pending"
+          },
+          {
+            "i": 10,
+            "locked": true,
+            "scroll": 0,
+            "mode": "pending"
+          }
+        ],
+        "start": 0,
+        "contact": 497,
+        "clicks": 0,
+        "locked": true,
+        "kind": "click",
+        "drag": false
+      }
+    },
+    {
+      "test": "Wide landmark gesture navigates exactly once at the first closed frame of 150 ms",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Holding fingers after navigation cannot click a second page",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Bridge independently rejects drag on a real navigation link",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "A real sidebar background waits 150 ms and then scrolls only when deliberately dragged",
+      "passed": true,
+      "detail": {
+        "before": 0,
+        "max": 336,
+        "wait": {
+          "locked": true,
+          "scroll": 0
+        },
+        "mode": "drag",
+        "after": 81,
+        "released": true
+      }
+    },
+    {
+      "test": "Mobile sidebar link navigates with the same fixed cursor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "No JavaScript exceptions",
+      "passed": true,
+      "detail": []
+    }
+  ]
+}

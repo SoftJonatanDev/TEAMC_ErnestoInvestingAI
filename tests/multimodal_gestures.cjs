@@ -4,37 +4,16 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const {Engine,features}=require('../js/multimodal/gesture-engine.js');
 const results=[];
 function check(name,test){try{test();results.push({test:name,passed:true});console.log('PASS',name);}catch(e){results.push({test:name,passed:false,error:e.message});console.error('FAIL',name,e.stack);}}
-function fixture(){const log=[];const cb=new Proxy({}, {get:(_,key)=>(...args)=>log.push({name:key,args})});const e=new Engine(cb,{mirror:false,smoothing:.6,bounds:{left:0,right:1,top:0,bottom:1}});return {e,log};}
+function fixture(){const log=[],cb={};for(const name of ['click','press','release','cancel','visible','zoom','scroll','pan','stopReading'])cb[name]=(...args)=>{log.push({name,args});};cb.thumbTarget=()=>({kind:'click'});cb.thumbResolve=t=>t.kind;const e=new Engine(cb,{mirror:false,smoothing:.6,bounds:{left:0,right:1,top:0,bottom:1}});return {e,log};}
 const f=(shape='point',x=.5,y=.5,sep=.4,thumb='open')=>({shape,index:{x,y},mid:{x,y},separation:sep,thumbState:thumb});
 const thumb=(state,x=.5,y=.5)=>f('point',x,y,.4,state);
 const events=(log,name)=>log.filter(x=>x.name===name);
 function ready(e,t=0){e.step(thumb('open'),t);e.step(thumb('open'),t+250);}
 function press(e,t=300){e.step(thumb('closed'),t);e.step(thumb('closed'),t+100);}
 function release(e,t=520,x=.5){e.step(thumb('open',x),t);e.step(thumb('open',x),t+80);}
-check('Open -> palm-closed -> open with raised index emits ONE click',()=>{const {e,log}=fixture();ready(e);press(e);release(e);e.step(thumb('open'),900);assert.equal(events(log,'click').length,1);assert.equal(events(log,'press').length,1);assert.equal(events(log,'release').length,1);});
-check('A closed thumb on first appearance cannot click',()=>{const {e,log}=fixture();e.step(thumb('closed'),0);e.step(thumb('closed'),250);release(e);assert.equal(events(log,'click').length,0);assert.equal(events(log,'press').length,0);});
-check('A fresh open posture is required after every click',()=>{const {e,log}=fixture();ready(e);press(e);release(e);e.step(thumb('closed'),800);e.step(thumb('closed'),950);release(e,1100);assert.equal(events(log,'click').length,1);});
-check('Two intentional thumb cycles produce two clicks after cooldown',()=>{const {e,log}=fixture();ready(e);press(e);release(e);e.step(thumb('open'),1400);press(e,1500);release(e,1720);assert.equal(events(log,'click').length,2);});
-check('Stable closed thumb does not repeat clicks',()=>{const {e,log}=fixture();ready(e);press(e);for(let t=500;t<5000;t+=80)e.step(thumb('closed'),t);assert.equal(events(log,'click').length,0);assert.equal(events(log,'press').length,1);});
-check('Very brief closed-thumb jitter is ignored',()=>{const {e,log}=fixture();ready(e);e.step(thumb('closed'),300);e.step(thumb('closed'),330);release(e,350);assert.equal(events(log,'click').length,0);assert.equal(events(log,'press').length,0);});
-check('Release must also remain stable (hysteresis)',()=>{const {e,log}=fixture();ready(e);press(e);e.step(thumb('open'),520);e.step(thumb('closed'),560);assert.equal(events(log,'click').length,0);release(e,650);assert.equal(events(log,'click').length,1);});
-check('Old fingertip pinch feature never triggers a click',()=>{const {e,log}=fixture();ready(e);for(const t of [300,400,500])e.step({...f('pinch'),pinch:.01},t);release(e,700);assert.equal(events(log,'click').length,0);});
-check('Close index/thumb tips alone are not used by the new engine',()=>{const {e,log}=fixture();ready(e);for(const t of [300,400,500])e.step({...thumb('transition'),pinch:.01},t);release(e,700);assert.equal(events(log,'click').length,0);});
-check('Click cannot start until index pointing is armed',()=>{const {e,log}=fixture();e.step(thumb('open'),0);e.step(thumb('closed'),60);e.step(thumb('closed'),160);release(e,220);assert.equal(events(log,'click').length,0);});
-check('Lowering index cancels pending click immediately',()=>{const {e,log}=fixture();ready(e);press(e);e.step(f('fist'),460);release(e,520);assert.equal(events(log,'click').length,0);assert.ok(events(log,'cancel').length);});
-check('Neutral / unsupported posture cancels pending click',()=>{const {e,log}=fixture();ready(e);press(e);e.step(f('neutral'),460);release(e,520);assert.equal(events(log,'click').length,0);assert.equal(e.thumbPress,null);});
-check('Switching to index-middle gestures cannot complete a click',()=>{const {e,log}=fixture();ready(e);press(e);e.step(f('two'),460);e.step(f('two'),580);release(e,700);assert.equal(events(log,'click').length,0);});
-check('Thumb closure while index+middle extended never clicks',()=>{const {e,log}=fixture();ready(e);e.step(f('two'),300);e.step(f('two'),450);for(const t of [500,650])e.step(f('two',.5,.5,.4,'closed'),t);e.step(f('two'),800);release(e,1000);assert.equal(events(log,'click').length,0);});
-check('Tracking loss cancels even a one-frame pending click',()=>{const {e,log}=fixture();ready(e);press(e);e.step(null,420);release(e,450);assert.equal(events(log,'click').length,0);assert.ok(events(log,'cancel').length);});
-check('Loss hides cursor, releases visual press, and disarms',()=>{const {e,log}=fixture();ready(e);press(e);e.step(null,450);assert.equal(events(log,'visible').at(-1).args[0],false);assert.equal(e.thumbPress,null);assert.equal(e.thumbReady,false);assert.equal(e.armed,false);assert.equal(events(log,'release').length,1);});
-check('Reconfiguration cancels an active click',()=>{const {e,log}=fixture();ready(e);press(e);e.configure({smoothing:.4});release(e,520);assert.equal(events(log,'click').length,0);});
-check('Long stationary press is cancelled, not deferred until release',()=>{const {e,log}=fixture();ready(e);press(e);e.step(thumb('closed'),1400);release(e,1500);assert.equal(events(log,'click').length,0);assert.equal(e.thumbPress,null);});
-check('Ambiguous thumb posture for too long cancels a press',()=>{const {e,log}=fixture();ready(e);press(e);e.step(thumb('transition'),450);e.step(thumb('transition'),810);release(e,850);assert.equal(events(log,'click').length,0);});
-check('Cursor excursion then return cannot accidentally become a click',()=>{const {e,log}=fixture();ready(e);press(e);e.step(thumb('closed',.56),450);e.step(thumb('closed'),500);release(e);assert.equal(events(log,'click').length,0);assert.equal(events(log,'dragStart').length,0);});
-check('Held palm-folded thumb plus motion starts drag, no extra click',()=>{const {e,log}=fixture();ready(e);press(e);e.step(thumb('closed',.6),700);e.step(thumb('closed',.65),750);release(e,820,.65);assert.equal(events(log,'click').length,0);assert.equal(events(log,'dragStart').length,1);assert.ok(events(log,'drag').length>=2);assert.equal(events(log,'dragEnd').length,1);});
-check('Interrupted drag is cancelled without click',()=>{const {e,log}=fixture();ready(e);press(e);e.step(thumb('closed',.6),700);e.step(null,750);release(e,900);assert.equal(events(log,'click').length,0);assert.ok(events(log,'cancel').length);});
-check('Open palm pauses; one held index resumes',()=>{const {e}=fixture();ready(e);e.step(f('palm'),300);e.step(f('palm'),900);assert.equal(e.paused,true);e.step(f(),1000);e.step(f(),2100);assert.equal(e.paused,false);});
-check('Fist cancels gesture and stops reading',()=>{const {e,log}=fixture();ready(e);e.step(f('fist'),300);e.step(f('fist'),600);assert.equal(events(log,'stopReading').length,1);assert.ok(events(log,'cancel').length);});
+// Detailed click-on-closure cases are in thumb_close_click.cjs.
+check('Open palm no longer pauses gestures',()=>{const {e}=fixture();ready(e);e.step(f('palm'),300);e.step(f('palm'),900);assert.equal(e.paused,false);});
+check('Fist no longer stops reading or pauses gestures',()=>{const {e,log}=fixture();ready(e);e.step(f('fist'),300);e.step(f('fist'),600);assert.equal(events(log,'stopReading').length,0);assert.equal(e.paused,false);});
 check('Paused engine cannot perform thumb click',()=>{const {e,log}=fixture();ready(e);e.pause(true);press(e);release(e);assert.equal(events(log,'click').length,0);});
 check('Index-middle vertical motion chooses scroll only',()=>{const {e,log}=fixture();ready(e);e.step(f('two'),300);e.step(f('two'),450);e.step(f('two',.5,.55),550);e.step(f('two',.5,.6),650);assert.ok(events(log,'scroll').length);assert.equal(events(log,'zoom').length,0);assert.equal(events(log,'pan').length,0);});
 check('Index-middle horizontal motion chooses pan only',()=>{const {e,log}=fixture();ready(e);e.step(f('two'),300);e.step(f('two'),450);e.step(f('two',.55,.5),550);e.step(f('two',.6,.5),650);assert.ok(events(log,'pan').length);assert.equal(events(log,'scroll').length,0);});
@@ -65,10 +44,10 @@ check('Palm-local thumb geometry survives scale and rotation in 3D world coordin
  }
 });
 check('World palm geometry makes thumb state independent of image size',()=>{const world=hand('closed'),small=world.map(p=>({x:p.x*.45,y:p.y*.45,z:p.z*.45}));assert.equal(features(small,world).thumbState,features(world,world).thumbState);});
-check('Open-hand geometry still classifies as palm',()=>assert.equal(features(hand('open','palm')).shape,'palm'));
+check('Open-hand geometry is neutral, not a command',()=>assert.equal(features(hand('open','palm')).shape,'neutral'));
 check('Two-finger geometry still identifies index and middle',()=>assert.equal(features(hand('closed','two')).shape,'two'));
 check('Finger separation remains uniform-scale invariant',()=>{const h=hand('open','two'),b=h.map(p=>({x:p.x*1.4+.1,y:p.y*1.4-.1,z:p.z*1.4}));assert.ok(Math.abs(features(h).separation-features(b).separation)<1e-10);});
-check('Actual landmark open-close-open sequence reaches click FSM',()=>{const {e,log}=fixture();for(const t of [0,250])e.update(hand(),null,t);for(const t of [300,400])e.update(hand('closed'),null,t);for(const t of [520,600])e.update(hand(),null,t);assert.equal(events(log,'click').length,1);});
-check('Actual old pinch landmarks cannot click even after arming',()=>{const {e,log}=fixture();for(const t of [0,250])e.update(hand(),null,t);for(const t of [300,400])e.update(hand('pinchtip'),null,t);for(const t of [520,600])e.update(hand(),null,t);assert.equal(events(log,'click').length,0);});
+check('Actual landmarks click while closed, then release without another click',()=>{const {e,log}=fixture();for(const t of [0,250])e.update(hand(),null,t);for(const t of [300,400,450])e.update(hand('closed'),null,t);for(const t of [520,600])e.update(hand(),null,t);assert.equal(events(log,'click').length,1);});
+check('Fingertip contact never activates a thumb click',()=>{const {e,log}=fixture();for(const t of [0,250])e.update(hand(),null,t);for(const t of [300,400])e.update(hand('pinchtip'),null,t);for(const t of [520,600])e.update(hand(),null,t);assert.equal(events(log,'click').length,0);});
 const out=path.join(__dirname,'../test-results');fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'multimodal-gestures.json'),JSON.stringify(results,null,2));
 console.log(`Gesture checks: ${results.filter(x=>x.passed).length}/${results.length}`);if(results.some(x=>!x.passed))process.exitCode=1;

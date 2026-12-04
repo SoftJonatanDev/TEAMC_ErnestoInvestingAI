@@ -52,3 +52,18 @@ html.mm-root,body.mm-host{height:100%;overflow:hidden;scroll-behavior:auto}.mm-h
  .mm-thumb-help{padding:12px}
  .mm-camera-mark{width:40px;height:40px;flex-basis:40px}
 }
+
+/* Timed pinch and lazy-brush stabilization. Both overlays ignore hit testing. */
+.mm-cursor::before{content:"";position:absolute;left:50%;top:50%;width:calc(var(--dead-zone,14px)*2);height:calc(var(--dead-zone,14px)*2);transform:translate(-50%,-50%);border:1px dashed #58dfbd99;border-radius:50%;background:#58dfbd0b;pointer-events:none;display:none}
+.mm-cursor.show-radius::before{display:block}
+.mm-cursor.click-pending{transform:none;border-color:#ffd18c;background:conic-gradient(#ffd18c calc(var(--click-progress,0)*1turn),#12202bd9 0)}
+.mm-cursor.show-radius.pressed{transform:none}
+.mm-pointer-note{padding:12px;border-radius:9px;border:1px solid var(--bd);background:var(--hl)}
+.mm-pointer-note strong{font-size:12px}
+.mm-pointer-note .mm-small{margin:6px 0 10px}
+.mm-chip{font-size:10px;font-variant-numeric:tabular-nums;border-radius:5px;padding:3px 7px;background:var(--bg);color:var(--ac);display:inline-block}
+.mm-thumb-help h4{font-size:12px;margin:16px 0 12px}
+.mm-stability-settings{margin:16px 0;padding:14px;border:1px solid var(--bd);border-radius:12px;background:var(--bg)}
+.mm-stability-settings h3{font-size:13px;margin:0 0 14px}
+.mm-stability-settings output{font-variant-numeric:tabular-nums;direction:ltr;white-space:nowrap}
+#mm-reset-stability{width:100%;margin-top:8px;min-height:40px}

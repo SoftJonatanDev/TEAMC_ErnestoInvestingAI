@@ -1,0 +1,292 @@
+[
+  {
+    "file": "BITACORA_PROMPTS_Y_DECLARACION_IA.md",
+    "change": "modified",
+    "sha256": "425495d80f6ec29cbffce2663dae091da61def211a417328ab55c9ce205497ea"
+  },
+  {
+    "file": "CAMBIOS_APUNTADO_2X.md",
+    "change": "added",
+    "sha256": "1be1628f352b2e5c8b6bf53d92d016b29eb609cae9ef87c01ad53c4aa1fbdfbd"
+  },
+  {
+    "file": "GUIA_CAMARA_Y_VOZ.md",
+    "change": "modified",
+    "sha256": "28e9f33872effde9800515dde2f33eff8d6028d128098db1d32058d3babfa746"
+  },
+  {
+    "file": "LEEME_PRIMERO.txt",
+    "change": "modified",
+    "sha256": "6c3231d5d6252db9d34b07eef653c67492de998dafc147d2d862d42f223a3002"
+  },
+  {
+    "file": "README.md",
+    "change": "modified",
+    "sha256": "c10a945d9f81d8dc76acffcd5c52f16afccb9604e2ead40231f864daa1599352"
+  },
+  {
+    "file": "css/multimodal.css",
+    "change": "modified",
+    "sha256": "833eb13d2c5f60d1a3c688460b0597223e838d798182c711c3e5c9a1a6377628"
+  },
+  {
+    "file": "docs/VALIDACION_APUNTADO_2X.md",
+    "change": "added",
+    "sha256": "68089db5e3cb113fc2f382cbea9f74d11c54ac69d20282c9760026e962415e93"
+  },
+  {
+    "file": "docs/qa/apuntado-2x/ajustes-idiomas.json",
+    "change": "added",
+    "sha256": "89a031962c8743875bf89c8426c6daf5c370b15af47afee2480856d980027ea2"
+  },
+  {
+    "file": "docs/qa/apuntado-2x/apuntado-y-retirados.json",
+    "change": "added",
+    "sha256": "5b34694883dde1c5fec42ef2efea980a459eb286f39138291013effd507da2a5"
+  },
+  {
+    "file": "docs/qa/apuntado-2x/consistencia-datos.json",
+    "change": "added",
+    "sha256": "84d1b552af0b4c90396529b9768a04bc2121f78e25f5f574f77f69f0a0259d26"
+  },
+  {
+    "file": "docs/qa/apuntado-2x/controles.json",
+    "change": "added",
+    "sha256": "64a489b2531eb56c03f2a71dd06374e6290ddb96fc660d2e52318b8c8fc10e13"
+  },
+  {
+    "file": "docs/qa/apuntado-2x/dispositivos.json",
+    "change": "added",
+    "sha256": "66a17f6fc4c3af674ea9d5b0689e96200a3dd39bb1cead0e2f8a49775e590c1c"
+  },
+  {
+    "file": "docs/qa/apuntado-2x/geometria.json",
+    "change": "added",
+    "sha256": "0aee06637c9d01b3179190378c89d8b2e0a674c6fe4c96335ee87329eb9b6ecd"
+  },
+  {
+    "file": "docs/qa/apuntado-2x/integridad.json",
+    "change": "added",
+    "sha256": "ebcbbbfcf12330ab41d0b657df964cf568666a4e3c4f87143b9915d9c89afad7"
+  },
+  {
+    "file": "docs/qa/apuntado-2x/interaccion.json",
+    "change": "added",
+    "sha256": "f134624ee8100af04bef919395ea728df1d516a2e53b93ece421112b361bad5d"
+  },
+  {
+    "file": "docs/qa/apuntado-2x/limites-graficas.log",
+    "change": "added",
+    "sha256": "e6147de05a31eae8920b1d1c9bd27bd0bfb019b041dec3826128e3d3fc062838"
+  },
+  {
+    "file": "docs/qa/apuntado-2x/menu-real.json",
+    "change": "added",
+    "sha256": "2c2e12eda9632c12869f9266fbe1daef658de5a1cd429d6b26c2d129080b7082"
+  },
+  {
+    "file": "docs/qa/apuntado-2x/paneles.json",
+    "change": "added",
+    "sha256": "3e9d88ce18606dde657d31db9c0f9abffacaf940a6b15f71fa9078c05800e342"
+  },
+  {
+    "file": "docs/qa/apuntado-2x/pulgar.json",
+    "change": "added",
+    "sha256": "c6127ba95274ed8fdd476e6f0b8d6d10d78254e56a256bdaf004f7866e9ba0c7"
+  },
+  {
+    "file": "docs/qa/apuntado-2x/recursos-http.json",
+    "change": "added",
+    "sha256": "26e0faa27641b0486e846e1216edadb831bf764826911cd08503da700d150865"
+  },
+  {
+    "file": "docs/qa/apuntado-2x/resumen.json",
+    "change": "added",
+    "sha256": "e64717ffa9d08afa1fa5e950d7c81e2ed1de6248cc59d5683fc4d1b48571bf18"
+  },
+  {
+    "file": "docs/qa/apuntado-2x/sensibilidad-escritorio.png",
+    "change": "added",
+    "sha256": "3039876fe1ed01d949ada2da22b63392c79c1a62b38c569a5d8cf2ab9187f996"
+  },
+  {
+    "file": "docs/qa/apuntado-2x/sensibilidad-movil.png",
+    "change": "added",
+    "sha256": "ae635250a2c8072fcdef99a2e2fa62d562bec0baae0d49f80f2e59123cfcb22b"
+  },
+  {
+    "file": "interaccion.html",
+    "change": "modified",
+    "sha256": "22c308969624cc469ed09f57a2193fdca66a29b0f28478839639e2da1678652f"
+  },
+  {
+    "file": "js/multimodal/gesture-engine.js",
+    "change": "modified",
+    "sha256": "a16829a4bbae9dd8183303ccede4c577d297896585a05bda2b79caa3894976b9"
+  },
+  {
+    "file": "js/multimodal/host.js",
+    "change": "modified",
+    "sha256": "86634b9e9cb10c089acd46c50ef698c7aa35306751003b55591518dafa1b2410"
+  },
+  {
+    "file": "js/multimodal/input-bridge.js",
+    "change": "modified",
+    "sha256": "dee2ecddc16b90d5a596e9c94a4fc5535e0c4281fe0743f00c9a129b265d41d5"
+  },
+  {
+    "file": "locales/ui.json",
+    "change": "modified",
+    "sha256": "6b961e000fd07a870e914fa20182dab07652385a43b5fd4357f5363e790c8d14"
+  },
+  {
+    "file": "sw.js",
+    "change": "modified",
+    "sha256": "3212a427ce3b034c6a1da4132112d00bd588a9ace81dfd8e2a82398ab8609811"
+  },
+  {
+    "file": "test-results/asistente-voz-movil.png",
+    "change": "modified",
+    "sha256": "459e703fed1228902da558b9749e00606eb63abb8c8e4bcb30bee4bbef2ba115"
+  },
+  {
+    "file": "test-results/multimodal-gestures.json",
+    "change": "modified",
+    "sha256": "0aee06637c9d01b3179190378c89d8b2e0a674c6fe4c96335ee87329eb9b6ecd"
+  },
+  {
+    "file": "test-results/multimodal-http.log",
+    "change": "modified",
+    "sha256": "07d5ae33b66d9baa60cae18a53a05737106de112c3fdbebf921038476811588d"
+  },
+  {
+    "file": "test-results/multimodal-interaction.json",
+    "change": "modified",
+    "sha256": "f134624ee8100af04bef919395ea728df1d516a2e53b93ece421112b361bad5d"
+  },
+  {
+    "file": "test-results/multimodal-panels.json",
+    "change": "modified",
+    "sha256": "3e9d88ce18606dde657d31db9c0f9abffacaf940a6b15f71fa9078c05800e342"
+  },
+  {
+    "file": "test-results/paneles-separados-escritorio.png",
+    "change": "modified",
+    "sha256": "190ebbfe86eac681010378cb6fc45a6d28c59239aedd771f10443327f46ccbb0"
+  },
+  {
+    "file": "test-results/paneles-separados-movil.png",
+    "change": "modified",
+    "sha256": "f23ccce847b7bbbbdac2f5b3adac29e00a9c4288a24a04594a554f19f0ddff36"
+  },
+  {
+    "file": "test-results/sensibilidad-2x/ajustes-idiomas.json",
+    "change": "added",
+    "sha256": "89a031962c8743875bf89c8426c6daf5c370b15af47afee2480856d980027ea2"
+  },
+  {
+    "file": "test-results/sensibilidad-2x/ayuda-clic-pulgar-movil.png",
+    "change": "added",
+    "sha256": "811acc0a167ea1ca3e1862baf425e56ff3385ba14da33b1a3648e5c0f92e1de6"
+  },
+  {
+    "file": "test-results/sensibilidad-2x/controles.json",
+    "change": "added",
+    "sha256": "64a489b2531eb56c03f2a71dd06374e6290ddb96fc660d2e52318b8c8fc10e13"
+  },
+  {
+    "file": "test-results/sensibilidad-2x/menu-pulgar-149ms.png",
+    "change": "added",
+    "sha256": "e9716906e6bb5b1c262a4a7e92b5733646d7dc3a85c0e47b391028b569db799d"
+  },
+  {
+    "file": "test-results/sensibilidad-2x/motor-pulgar.json",
+    "change": "added",
+    "sha256": "c6127ba95274ed8fdd476e6f0b8d6d10d78254e56a256bdaf004f7866e9ba0c7"
+  },
+  {
+    "file": "test-results/sensibilidad-2x/navegador.json",
+    "change": "added",
+    "sha256": "2c2e12eda9632c12869f9266fbe1daef658de5a1cd429d6b26c2d129080b7082"
+  },
+  {
+    "file": "test-results/sensibilidad-2x/pointing-and-removals.json",
+    "change": "added",
+    "sha256": "5b34694883dde1c5fec42ef2efea980a459eb286f39138291013effd507da2a5"
+  },
+  {
+    "file": "test-results/sensibilidad-2x/sensibilidad-escritorio.png",
+    "change": "added",
+    "sha256": "3039876fe1ed01d949ada2da22b63392c79c1a62b38c569a5d8cf2ab9187f996"
+  },
+  {
+    "file": "test-results/sensibilidad-2x/sensibilidad-movil.png",
+    "change": "added",
+    "sha256": "ae635250a2c8072fcdef99a2e2fa62d562bec0baae0d49f80f2e59123cfcb22b"
+  },
+  {
+    "file": "tests/README.md",
+    "change": "modified",
+    "sha256": "5162b444d9088e8be658b89ed8da9962fd4d27c93a7e3d7a01dee7a032dbdd44"
+  },
+  {
+    "file": "tests/gesture_closure_trace.cjs",
+    "change": "modified",
+    "sha256": "01fbbaf3b2501197dc953f7ae34f9439ca83da95627b4b2dbd41a349c4e73975"
+  },
+  {
+    "file": "tests/gesture_pinch_browser.py",
+    "change": "modified",
+    "sha256": "a22df6b11c5273535c42ad532fb82a6879803bef1b90555ce615ff73d544a6b7"
+  },
+  {
+    "file": "tests/gesture_pinch_stability.cjs",
+    "change": "modified",
+    "sha256": "baccacdd938a30fcb0a653e36a786b431346412a70d0f4b8f8a3aba0446a8e08"
+  },
+  {
+    "file": "tests/gesture_sidebar_regression.py",
+    "change": "modified",
+    "sha256": "615ecc7772ba9b9090c16b7fab87303c4e3ea381fd18005deea305cd84e287b5"
+  },
+  {
+    "file": "tests/multimodal_gestures.cjs",
+    "change": "modified",
+    "sha256": "fec12133afd8c61ab6f2dee653a487510c68221aeedc25f363b776a3b582a9c9"
+  },
+  {
+    "file": "tests/multimodal_interaction.py",
+    "change": "modified",
+    "sha256": "a6bb2bdd29892fbb5ce25a4a47b661fc4db46f9a71ba54e8af277820ce79dbd7"
+  },
+  {
+    "file": "tests/multimodal_panels.py",
+    "change": "modified",
+    "sha256": "a35dd2a0d449b114525facbdcf270ca24c471ba5dbbf4eff1ede9d14fa1fa1f8"
+  },
+  {
+    "file": "tests/pointing_settings_browser.py",
+    "change": "added",
+    "sha256": "a60e5c41e3eb6db78d67bfb11a115af5c803ce472b9adf35ee54865e0c04f5a4"
+  },
+  {
+    "file": "tests/pointing_thumb_only.cjs",
+    "change": "added",
+    "sha256": "7fcd4dff21ad3bdb32f59565d0ee486c1e07b5aecec9311b0989d4279bcf787d"
+  },
+  {
+    "file": "tests/thumb_close_click.cjs",
+    "change": "modified",
+    "sha256": "7691f5c26270385cf2abd6cb37e04f67b95be98c59cb438d6c916ffe50d6876d"
+  },
+  {
+    "file": "tests/thumb_controls_browser.py",
+    "change": "modified",
+    "sha256": "3bbcec98b9bdf5757270f966abdbc2281b1c461905e6657b486be2064e4332f8"
+  },
+  {
+    "file": "tests/thumb_sidebar_browser.py",
+    "change": "modified",
+    "sha256": "1527299eef5e473d84b1865bd4fa03fc157aeac6687db320a6bfadbb655f80ad"
+  }
+]

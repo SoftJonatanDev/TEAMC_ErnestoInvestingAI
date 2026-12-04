@@ -1,0 +1,149 @@
+{
+  "method": "Synthetic 21-landmark hands and deterministic frame timing. No webcam inference.",
+  "results": [
+    {
+      "test": "The thumb clicks on CLOSURE at 150 ms, without reopening",
+      "passed": true
+    },
+    {
+      "test": "Closing captures the pre-movement point and freezes the rendered callback",
+      "passed": true
+    },
+    {
+      "test": "The target is captured once, before any wait-time hand movement",
+      "passed": true
+    },
+    {
+      "test": "Holding a folded thumb for three seconds gives only one click",
+      "passed": true
+    },
+    {
+      "test": "Reopening after the click does not issue another click",
+      "passed": true
+    },
+    {
+      "test": "Release at 149 ms cancels the pending closure",
+      "passed": true
+    },
+    {
+      "test": "Open frame at the exact deadline cancels instead of firing stale data",
+      "passed": true
+    },
+    {
+      "test": "A closed thumb first appearing in view cannot click",
+      "passed": true
+    },
+    {
+      "test": "The hand must be pointing and open before clicking",
+      "passed": true
+    },
+    {
+      "test": "A second deliberate open-close cycle produces exactly a second click",
+      "passed": true
+    },
+    {
+      "test": "Stable reopening rearms without a hidden second debounce delay",
+      "passed": true
+    },
+    {
+      "test": "A button can never become a drag even with large hand motion",
+      "passed": true
+    },
+    {
+      "test": "Blank surface waits 150 ms and then becomes drag, never a click",
+      "passed": true
+    },
+    {
+      "test": "Drag origin ignores hand motion used to close the thumb",
+      "passed": true
+    },
+    {
+      "test": "Reopening ends dragging once, with no delayed click",
+      "passed": true
+    },
+    {
+      "test": "Disabled or replaced target does not click or start scroll",
+      "passed": true
+    },
+    {
+      "test": "Missing detection cancels closure before the deadline",
+      "passed": true
+    },
+    {
+      "test": "A stalled frame cannot finish a 150 ms closure timer",
+      "passed": true
+    },
+    {
+      "test": "Loss following a click does not click again with the thumb still closed",
+      "passed": true
+    },
+    {
+      "test": "Two fingers, fist and neutral posture cancel pending closure",
+      "passed": true
+    },
+    {
+      "test": "Pause and preferences changes cancel, not commit, pending closure",
+      "passed": true
+    },
+    {
+      "test": "A configured 300 ms hold applies to the thumb and is not hard-coded",
+      "passed": true
+    },
+    {
+      "test": "Visible progress is 50 percent at 75 ms",
+      "passed": true
+    },
+    {
+      "test": "Uncertain thumb posture resets continuous closure time, not the anchor",
+      "passed": true
+    },
+    {
+      "test": "Palm transition freezes the cursor before the closed threshold",
+      "passed": true
+    },
+    {
+      "test": "Fingertip pinch and thumb do not double-fire in one continuous closure",
+      "passed": true
+    },
+    {
+      "test": "An uncommitted thumb can become a pinch with a NEW contact timer",
+      "passed": true
+    },
+    {
+      "test": "After a completed pinch, folding the thumb cannot click again until open",
+      "passed": true
+    },
+    {
+      "test": "21 landmarks: gradual palm fold clicks while CLOSED; mirrored=false, rotation=-35",
+      "passed": true
+    },
+    {
+      "test": "21 landmarks: gradual palm fold clicks while CLOSED; mirrored=false, rotation=0",
+      "passed": true
+    },
+    {
+      "test": "21 landmarks: gradual palm fold clicks while CLOSED; mirrored=false, rotation=35",
+      "passed": true
+    },
+    {
+      "test": "21 landmarks: gradual palm fold clicks while CLOSED; mirrored=true, rotation=-35",
+      "passed": true
+    },
+    {
+      "test": "21 landmarks: gradual palm fold clicks while CLOSED; mirrored=true, rotation=0",
+      "passed": true
+    },
+    {
+      "test": "21 landmarks: gradual palm fold clicks while CLOSED; mirrored=true, rotation=35",
+      "passed": true
+    },
+    {
+      "test": "Regression: shrinking tip distance at start of PALM fold no longer swallows click",
+      "passed": true
+    },
+    {
+      "test": "Full 21-landmark fingertip pinch remains operational",
+      "passed": true
+    }
+  ]
+}

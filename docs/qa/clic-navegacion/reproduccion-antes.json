@@ -1,0 +1,148 @@
+{
+  "q": {
+    "x": 110.5,
+    "y": 175.578125
+  },
+  "trace": [
+    {
+      "t": 0,
+      "ratio": 1,
+      "dy": 0,
+      "c": {
+        "x": 110.50000000000004,
+        "y": 175.578125
+      },
+      "hit": "<span data-i18n=\"nav_watch\">Vigilancia</span>",
+      "kind": null,
+      "mode": null,
+      "thumb": false,
+      "scroll": 0
+    },
+    {
+      "t": 100,
+      "ratio": 1,
+      "dy": 0,
+      "c": {
+        "x": 110.50000000000004,
+        "y": 175.578125
+      },
+      "hit": "<span data-i18n=\"nav_watch\">Vigilancia</span>",
+      "kind": null,
+      "mode": null,
+      "thumb": false,
+      "scroll": 0
+    },
+    {
+      "t": 200,
+      "ratio": 1,
+      "dy": 0,
+      "c": {
+        "x": 110.50000000000004,
+        "y": 175.578125
+      },
+      "hit": "<span data-i18n=\"nav_watch\">Vigilancia</span>",
+      "kind": null,
+      "mode": null,
+      "thumb": false,
+      "scroll": 0
+    },
+    {
+      "t": 250,
+      "ratio": 0.55,
+      "dy": 28,
+      "c": {
+        "x": 110.50000000000004,
+        "y": 182.70670788896282
+      },
+      "hit": "<span data-i18n=\"nav_watch\">Vigilancia</span>",
+      "kind": null,
+      "mode": null,
+      "thumb": false,
+      "scroll": 0
+    },
+    {
+      "t": 300,
+      "ratio": 0.43,
+      "dy": 37,
+      "c": {
+        "x": 110.50000000000004,
+        "y": 190.98261352909472
+      },
+      "hit": "<a href=\"watchlist.html\"><svg class=\"icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"curr",
+      "kind": null,
+      "mode": null,
+      "thumb": false,
+      "scroll": 0
+    },
+    {
+      "t": 350,
+      "ratio": 0.32,
+      "dy": 42,
+      "c": {
+        "x": 110.50000000000004,
+        "y": 197.27940335363823
+      },
+      "hit": "<ul><li><a href=\"index.html\" aria-current=\"page\"><svg class=\"icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" ",
+      "kind": null,
+      "mode": null,
+      "thumb": false,
+      "scroll": 0
+    },
+    {
+      "t": 400,
+      "ratio": 0.12,
+      "dy": 40,
+      "c": {
+        "x": 110.50000000000004,
+        "y": 197.27940335363823
+      },
+      "hit": "<ul><li><a href=\"index.html\" aria-current=\"page\"><svg class=\"icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" ",
+      "kind": "drag",
+      "mode": "pending",
+      "thumb": false,
+      "scroll": 0
+    },
+    {
+      "t": 500,
+      "ratio": 0.12,
+      "dy": 57,
+      "c": {
+        "x": 110.50000000000004,
+        "y": 197.27940335363823
+      },
+      "hit": "<ul><li><a href=\"index.html\" aria-current=\"page\"><svg class=\"icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" ",
+      "kind": "drag",
+      "mode": "pending",
+      "thumb": false,
+      "scroll": 0
+    },
+    {
+      "t": 600,
+      "ratio": 0.12,
+      "dy": 70,
+      "c": {
+        "x": 110.50000000000004,
+        "y": 197.27940335363823
+      },
+      "hit": "<ul><li><a href=\"index.html\" aria-current=\"page\"><svg class=\"icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" ",
+      "kind": "drag",
+      "mode": "drag",
+      "thumb": false,
+      "scroll": 0
+    },
+    {
+      "t": 650,
+      "ratio": 0.12,
+      "dy": -25,
+      "c": {
+        "x": 110.50000000000004,
+        "y": 126.40440335363827
+      },
+      "hit": "<ul><li><a href=\"index.html\" aria-current=\"page\"><svg class=\"icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" ",
+      "kind": "drag",
+      "mode": "drag",
+      "thumb": false,
+      "scroll": 71
+    }
+  ]
+}

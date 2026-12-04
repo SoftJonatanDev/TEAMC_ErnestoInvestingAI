@@ -1,66 +1,37 @@
-ERNESTO INVESTING AI - CAMARA Y VOZ INDEPENDIENTES v3.1
+ERNESTO INVESTING AI - APUNTADO 2X Y CLIC CON PULGAR
+Actualización: 4 de diciembre de 2026
 
-1. Extrae TODO el ZIP en una carpeta nueva. No abras archivos dentro del ZIP.
-2. Abre una terminal en la carpeta que contiene iniciar.py.
-3. Inicia el modo nuevo:
+1. Cierra el servidor anterior y extrae todo el ZIP en una carpeta nueva.
+2. Desde TEAMC_ErnestoInvestingAI:
+   Windows:      py iniciar.py --multimodal
+   macOS/Linux:  python3 iniciar.py --multimodal
+3. Recarga con Ctrl+F5. Abre Cámara y actívala expresamente.
 
-   Windows:     py iniciar.py --multimodal
-   macOS/Linux: python3 iniciar.py --multimodal
+APUNTAR
+Sensibilidad al apuntar empieza en 2.0x y es independiente del scroll y zoom.
+El radio de tolerancia, el suavizado y la calibración siguen disponibles.
 
-   En Windows tambien puedes abrir INICIAR_MULTIMODAL_WINDOWS.bat.
-   Mantiene la terminal abierta. Ctrl+C detiene el servidor.
-   Se necesita Python 3; no necesitas npm, Node, base de datos ni claves API.
+HACER CLIC
+Índice extendido; los otros tres dedos doblados. Abre el pulgar y después
+ciérralo hacia la palma. Mantén el cierre 150 ms inicialmente. El cursor se
+fija y hace clic mientras el pulgar sigue cerrado. Reabrir prepara otro clic.
+Los enlaces del menú lateral no desplazan su contenedor antes del clic.
 
-4. En el navegador, pulsa el boton Camara para abrir SU panel.
-   Pulsa Activar camara y acepta el permiso.
-   Este permiso inicial puede necesitar raton o teclado.
-5. Muestra una mano y extiende solo el indice. Usa Calibrar area.
-6. Usa el boton independiente Asistente de voz > Activar voz para escuchar.
-   La voz no necesita camara. Cada panel tiene su propio boton de cerrar.
-   Minimizar o cambiar de panel NO apaga la camara ni detiene la lectura.
-   En movil se muestra un panel a la vez; en escritorio pueden verse ambos.
+GESTOS RETIRADOS
+Juntar las puntas de índice y pulgar ya no activa una pinza temporizada.
+Abrir toda la mano o cerrar el puño no pausa ni detiene la voz.
+Usa Pausar gestos, Detener voz, Esc o la parada general cuando corresponda.
+Una postura inválida libera un clic o arrastre pendiente por seguridad.
 
-GESTOS PRINCIPALES
-- Indice: mover el cursor.
-- Clic NUEVO: indice arriba; abre el pulgar, cierralo hacia la palma y vuelve
-  a abrirlo. Los otros tres dedos permanecen doblados. Un clic al reabrir.
-  NO juntes las puntas del pulgar y del indice: la pinza ya no hace clic.
-- Arrastrar: manten el pulgar cerrado hacia la palma y mueve la mano.
-  Reabre el pulgar para soltar, sin generar otro clic.
-- Indice + medio: juntos arriba/abajo para scroll, lateral sobre una grafica
-  para recorrerla; separar/acercar esos mismos dedos para zoom.
-- Vuelve a un solo indice antes de cambiar entre desplazamiento y zoom.
-- Palma: pausar; indice durante 1 segundo: reanudar.
-- Puno: cancelar gesto y detener lectura.
-- Esc: pausa gestos y detiene voz. Boton de parada: apaga ambos.
+DESPLAZAR Y AMPLIAR
+Se conservan el arrastre con pulgar cerrado en superficies, los dos dedos
+índice y medio para scroll y zoom, y los límites de todas las gráficas.
 
-CONEXION Y PRIVACIDAD
-- La camara esta apagada inicialmente y nunca pide microfono.
-- El seguimiento se procesa en el navegador: no se graban ni envian imagenes.
-- El ZIP NO incluye los binarios de MediaPipe. El modo predeterminado los
-  descarga de jsDelivr/Google al activar la camara y necesita conexion.
-- Para instalar esos recursos localmente, ejecuta UNA VEZ con Internet:
+No se borran los ajustes personales, salvo retirar el antiguo ajuste de pinza.
+La espera personalizada del clic se conserva como espera del pulgar.
+Cámara y voz siguen en paneles independientes y comienzan apagadas.
+MediaPipe necesita Internet salvo instalación local previa con preparar_camara.py.
 
-   Windows:     py preparar_camara.py
-   macOS/Linux: python3 preparar_camara.py
-
-  Despues recarga con Ctrl+F5. --verify comprueba la instalacion local.
-  No se garantiza que la cache del navegador permita trabajar sin conexion;
-  usa el instalador para una demostracion offline.
-- Las voces locales dependen del navegador/sistema. Las voces remotas estan
-  deshabilitadas por defecto; activarlas permite enviar texto al proveedor.
-- Al ocultar la pestana DEL NAVEGADOR se apaga la camara (no al cerrar su panel). Para volver a usarla, activala otra vez.
-
-IMPORTANTE
-- Usa localhost/127.0.0.1 o HTTPS, nunca file://.
-- El control funciona dentro de la pagina, no sobre todo el sistema operativo.
-- No se puede asegurar precision de pantalla tactil: depende de camara y luz.
-- Para operar sin asistente, ejecuta iniciar.py sin --multimodal.
-- Conserva el mismo navegador, host y puerto para mantener tu cuenta virtual.
-- Todos los datos y operaciones siguen siendo simulaciones educativas.
-- La nueva entrega se ejecuta desde ESTA carpeta, no desde figma-src.
-
-Lee GUIA_CAMARA_Y_VOZ.md, CAMBIOS_PANEL_Y_PULGAR.md
-y docs/VALIDACION_PANEL_Y_PULGAR.md.
-Las pruebas de logica usan entradas simuladas. No se valido una camara fisica,
-la inferencia del modelo descargable ni la voz audible en este entorno.
+Las pruebas usan gestos sintéticos. La prueba física de cámara sigue pendiente.
+Consulta GUIA_CAMARA_Y_VOZ.md, CAMBIOS_APUNTADO_2X.md y
+docs/VALIDACION_APUNTADO_2X.md.

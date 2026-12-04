@@ -73,7 +73,7 @@ with sync_playwright() as pw:
     p.locator('#mm-guide-panel summary').click()
     check('Gesture guide belongs to camera, not voice',p.locator('#mm-camera-window #mm-guide-panel[open]').count()==1 and p.locator('#mm-panel #mm-guide-panel').count()==0)
     text=p.locator('#mm-guide-panel').inner_text()
-    check('Guide teaches thumb to palm, not fingertip pinch','palma' in text and 'pulgar' in text and 'pinza corta' not in text)
+    check('Guide preserves only the thumb-to-palm click','palma' in text and 'pulgar' in text and 'Pinza temporizada' not in text and 'Puño cerrado' not in text)
     check('Guide preserves same-hand index-middle zoom', 'mismos dos dedos' in text and 'sin el pulgar' in text)
     check('Mobile host has no horizontal overflow',p.evaluate('document.documentElement.scrollWidth<=innerWidth'))
     check('Mobile tool fits viewport',p.locator('#mm-camera-window').bounding_box()['width']<=390)

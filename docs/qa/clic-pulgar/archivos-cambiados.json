@@ -1,0 +1,222 @@
+[
+  {
+    "file": "BITACORA_PROMPTS_Y_DECLARACION_IA.md",
+    "change": "modified",
+    "sha256": "6a4ce4431bc1425c01479ad6ad511f2dd8149be4b2e89e12b8917ef089ed7b65"
+  },
+  {
+    "file": "CAMBIOS_CLIC_PULGAR_CIERRE.md",
+    "change": "added",
+    "sha256": "1e76d3210a863916de990f7b152ad29c4cc90d44823de54b8d98f26204e7d30a"
+  },
+  {
+    "file": "GUIA_CAMARA_Y_VOZ.md",
+    "change": "modified",
+    "sha256": "6c2143a13b09efe748f2966dc2d7485fc214046341db87e57dda46b54389b250"
+  },
+  {
+    "file": "LEEME_PRIMERO.txt",
+    "change": "modified",
+    "sha256": "73e29a5ef3928633ec12f514a17ae1bde577ff7ffd7a86c5575f73af8deda320"
+  },
+  {
+    "file": "README.md",
+    "change": "modified",
+    "sha256": "7f01b7265adf5ef439d24a7864a3fec35ff1a062a76324d09de99e86d00455b1"
+  },
+  {
+    "file": "docs/VALIDACION_CLIC_PULGAR.md",
+    "change": "added",
+    "sha256": "19c8bd3f0fae03e48ffd2ad724cced88247583618608840c593f01218dc70901"
+  },
+  {
+    "file": "docs/qa/clic-pulgar/ayuda-clic-pulgar-movil.png",
+    "change": "added",
+    "sha256": "dc2f38c464f2308a6dcf77d589aecc43cff8a8b77b29c70678626223b684bf9d"
+  },
+  {
+    "file": "docs/qa/clic-pulgar/consistencia-datos.json",
+    "change": "added",
+    "sha256": "84d1b552af0b4c90396529b9768a04bc2121f78e25f5f574f77f69f0a0259d26"
+  },
+  {
+    "file": "docs/qa/clic-pulgar/controles.json",
+    "change": "added",
+    "sha256": "64a489b2531eb56c03f2a71dd06374e6290ddb96fc660d2e52318b8c8fc10e13"
+  },
+  {
+    "file": "docs/qa/clic-pulgar/dispositivos.json",
+    "change": "added",
+    "sha256": "66a17f6fc4c3af674ea9d5b0689e96200a3dd39bb1cead0e2f8a49775e590c1c"
+  },
+  {
+    "file": "docs/qa/clic-pulgar/geometria-y-gestos.json",
+    "change": "added",
+    "sha256": "60344abc2b1af6d61e75bfd1d1fff4a1995a31447fa2685cfb58283e49db098b"
+  },
+  {
+    "file": "docs/qa/clic-pulgar/integridad.json",
+    "change": "added",
+    "sha256": "0fc8d11b5d8ed05ca823c0fb360a755c50a5c047fa449d8e8d0e481d969d2094"
+  },
+  {
+    "file": "docs/qa/clic-pulgar/interaccion.json",
+    "change": "added",
+    "sha256": "b992011f4472bfa9c133755a5212aa74210ed261446b0bfc40a83552161ea6f1"
+  },
+  {
+    "file": "docs/qa/clic-pulgar/limites-graficas.log",
+    "change": "added",
+    "sha256": "e6147de05a31eae8920b1d1c9bd27bd0bfb019b041dec3826128e3d3fc062838"
+  },
+  {
+    "file": "docs/qa/clic-pulgar/menu-pulgar-149ms.png",
+    "change": "added",
+    "sha256": "470359233262fcd512d24ea5b8ab41d8e69173d7b239dfc8d1a8fdb7139376c9"
+  },
+  {
+    "file": "docs/qa/clic-pulgar/motor.json",
+    "change": "added",
+    "sha256": "9d2bd243bd92540b641a44e383d2de4eca83173c0fcd3e85f3d5288cc42e4788"
+  },
+  {
+    "file": "docs/qa/clic-pulgar/navegacion.json",
+    "change": "added",
+    "sha256": "3505ee41845a85ec71b867350a9596c84681d4da9d7f31b1b73638544ad1bd38"
+  },
+  {
+    "file": "docs/qa/clic-pulgar/paneles.json",
+    "change": "added",
+    "sha256": "d6f1476a0d6b88c9350e4bdad40094bc770f09c4a89ee36b517873ce1db71dca"
+  },
+  {
+    "file": "docs/qa/clic-pulgar/pinza-estabilidad.json",
+    "change": "added",
+    "sha256": "485af914bc2d278ae3ed690fd96eee3ecdd81dcb7b6eccb395a80bb4bde541c6"
+  },
+  {
+    "file": "docs/qa/clic-pulgar/pinza-idiomas-navegador.json",
+    "change": "added",
+    "sha256": "170bd25cd386f32fd674326dae0101a0e442a216bdae435f81ac1837139badbf"
+  },
+  {
+    "file": "docs/qa/clic-pulgar/recursos-http.json",
+    "change": "added",
+    "sha256": "26e0faa27641b0486e846e1216edadb831bf764826911cd08503da700d150865"
+  },
+  {
+    "file": "docs/qa/clic-pulgar/reproduccion-menu-anterior.json",
+    "change": "added",
+    "sha256": "2ef815b343649c2300a976eab5399022ae8df18e3659e366dd2e4197d81f1a61"
+  },
+  {
+    "file": "docs/qa/clic-pulgar/reproduccion-motor-anterior.json",
+    "change": "added",
+    "sha256": "095e62e5ca27a397d6eb2be218050590ee7185df037211c9f9c56172b72ff6a9"
+  },
+  {
+    "file": "docs/qa/clic-pulgar/resumen.json",
+    "change": "added",
+    "sha256": "c917f9486f738df00cad702bb77fd3982044b462751d3c93cb257715c4198194"
+  },
+  {
+    "file": "interaccion.html",
+    "change": "modified",
+    "sha256": "982519cc78d1757b271e9235fb78e52d0431b12f51c6c9b1ca99c9de11a5070e"
+  },
+  {
+    "file": "js/multimodal/gesture-engine.js",
+    "change": "modified",
+    "sha256": "b81e8c3a78baf3e61e302f9feb7baca7997084d3092f5bddeda7da726ccc206b"
+  },
+  {
+    "file": "js/multimodal/host.js",
+    "change": "modified",
+    "sha256": "7307525b9fac217e9bf6708a48e4a86dc0ac39b1f4992ae4cca5b6ad09883ccd"
+  },
+  {
+    "file": "js/multimodal/input-bridge.js",
+    "change": "modified",
+    "sha256": "68ed93388fb3aa30d9d5ee6c77d03b27f3a1dcd0d1dfc7b4fd2d3492bdcf1ea2"
+  },
+  {
+    "file": "locales/ui.json",
+    "change": "modified",
+    "sha256": "56dcf3b569d80704196d7f4022b5e0d9ea02f7441f3f6d8a4922da74fc16b25c"
+  },
+  {
+    "file": "sw.js",
+    "change": "modified",
+    "sha256": "4fdae04b155164942b7f665360988b165cb312bf801e62ebb138ff2cecf2c859"
+  },
+  {
+    "file": "test-results/clic-pulgar/ayuda-clic-pulgar-movil.png",
+    "change": "added",
+    "sha256": "dc2f38c464f2308a6dcf77d589aecc43cff8a8b77b29c70678626223b684bf9d"
+  },
+  {
+    "file": "test-results/clic-pulgar/controles.json",
+    "change": "added",
+    "sha256": "64a489b2531eb56c03f2a71dd06374e6290ddb96fc660d2e52318b8c8fc10e13"
+  },
+  {
+    "file": "test-results/clic-pulgar/menu-pulgar-149ms.png",
+    "change": "added",
+    "sha256": "470359233262fcd512d24ea5b8ab41d8e69173d7b239dfc8d1a8fdb7139376c9"
+  },
+  {
+    "file": "test-results/clic-pulgar/motor.json",
+    "change": "added",
+    "sha256": "9d2bd243bd92540b641a44e383d2de4eca83173c0fcd3e85f3d5288cc42e4788"
+  },
+  {
+    "file": "test-results/clic-pulgar/navegador.json",
+    "change": "added",
+    "sha256": "3505ee41845a85ec71b867350a9596c84681d4da9d7f31b1b73638544ad1bd38"
+  },
+  {
+    "file": "tests/README.md",
+    "change": "modified",
+    "sha256": "647ba87904a8916c645ee573f00ca0698e9f73c5bd122afe3f3a4d5ec9a9f68d"
+  },
+  {
+    "file": "tests/gesture_pinch_browser.py",
+    "change": "modified",
+    "sha256": "885f246521ca03a23d6233633bd5e21675556cf56c2e248b4481c885eb2388bd"
+  },
+  {
+    "file": "tests/gesture_pinch_stability.cjs",
+    "change": "modified",
+    "sha256": "3b55ab18b8419c8ee780562b5a6137a9420e3694645c73cd44d5f133362919d1"
+  },
+  {
+    "file": "tests/multimodal_gestures.cjs",
+    "change": "modified",
+    "sha256": "ca5d1ab1f738b682a6ba643ff222839b9d230a04c8f039ca1a39dbb4e23945d1"
+  },
+  {
+    "file": "tests/multimodal_interaction.py",
+    "change": "modified",
+    "sha256": "96bea8efdd304cae6f68a18abc55bf979e0e73107f55ddac443e77bf91487393"
+  },
+  {
+    "file": "tests/thumb_close_click.cjs",
+    "change": "added",
+    "sha256": "22aa6d35a16cbd21f4e39d8974b4534d4d3aa3824ee2bb1f091c2005d0529ac6"
+  },
+  {
+    "file": "tests/thumb_closure_fixture.js",
+    "change": "added",
+    "sha256": "039700238e832fef86f2dc8b5f4df47e7b9894db2b223623658cfc3693a80be3"
+  },
+  {
+    "file": "tests/thumb_controls_browser.py",
+    "change": "added",
+    "sha256": "fdee3aae4fc7aba06fd0ad060248af088fdf6e6224747859606783dd08b406b5"
+  },
+  {
+    "file": "tests/thumb_sidebar_browser.py",
+    "change": "added",
+    "sha256": "bd60d5833aa88cb589f4542c02a362a6f4b6b58f9bb190d405b2f89139f6423f"
+  }
+]

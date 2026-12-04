@@ -4,13 +4,28 @@
 window.EIAMultimodalHost=true;
 const $=s=>document.querySelector(s),frame=$('#mm-app'),cursor=$('#mm-cursor'),highlight=$('#mm-highlight');
 const pages=['index','watchlist','trading','leaderboard','clasificacion','regresion','recomendaciones','optimizador','portafolios','backtesting','perfil','configuracion','ayuda','acerca'].map(x=>x+'.html');
-const defaults={rate:1,pitch:1,volume:.85,voiceURI:'',allowRemote:false,hoverRead:false,autoRead:false,notifyRead:false,sensitivity:1,smoothing:.3,mirror:true,bounds:{left:.14,right:.86,top:.12,bottom:.88}};
+const defaults={rate:1,pitch:1,volume:.85,voiceURI:'',allowRemote:false,hoverRead:false,autoRead:false,notifyRead:false,sensitivity:1,pointingSensitivity:2,smoothing:.3,deadZone:14,adaptiveSmoothing:true,thumbHoldMs:EIAGestures.THUMB.holdMs,gestureSettingsVersion:3,showRadius:false,mirror:true,bounds:{left:.14,right:.86,top:.12,bottom:.88}};
 let stored={};try{stored=JSON.parse(localStorage.getItem('eia_multimodal_v1'))||{};}catch{}
+// Version 3 removes the timed pinch; retain only the user's thumb hold setting.
+// Pointer gain is NEW and starts at 2x exactly once. Scroll/zoom gain is preserved.
+if(!stored||typeof stored!=='object'||Array.isArray(stored))stored={};
+const migrateGestureSettings=Number(stored.gestureSettingsVersion||0)<3;
+if(migrateGestureSettings){
+ if(stored.thumbHoldMs==null){
+  const old=Number(stored.pinchHoldMs);
+  stored.thumbHoldMs=stored.pinchHoldMs!=null&&Number.isFinite(old)?old:EIAGestures.THUMB.holdMs;
+  if(Number(stored.gestureSettingsVersion||0)<2&&old===200)stored.thumbHoldMs=EIAGestures.THUMB.holdMs;
+ }
+ stored.pointingSensitivity=2;stored.gestureSettingsVersion=3;
+}
+delete stored.pinchHoldMs;
 const prefs={...defaults,...stored};
-for(const [key,min,max] of [['rate',.6,1.6],['pitch',.7,1.3],['volume',0,1],['sensitivity',.6,1.6],['smoothing',.15,.65]])prefs[key]=Number.isFinite(+prefs[key])?Math.max(min,Math.min(max,+prefs[key])):defaults[key];
+for(const name of ['adaptiveSmoothing','showRadius'])if(typeof prefs[name]!=='boolean')prefs[name]=defaults[name];
+for(const [key,min,max] of [['rate',.6,1.6],['pitch',.7,1.3],['volume',0,1],['sensitivity',.6,1.6],['pointingSensitivity',.5,4],['smoothing',.15,.65],['deadZone',0,40],['thumbHoldMs',EIAGestures.THUMB.minMs,EIAGestures.THUMB.maxMs]])prefs[key]=Number.isFinite(+prefs[key])?Math.max(min,Math.min(max,+prefs[key])):defaults[key];
 if(!prefs.bounds||!['left','right','top','bottom'].every(k=>Number.isFinite(prefs.bounds[k])&&prefs.bounds[k]>=0&&prefs.bounds[k]<=1)||prefs.bounds.right-prefs.bounds.left<.15||prefs.bounds.bottom-prefs.bounds.top<.15)prefs.bounds={...defaults.bounds};
+if(migrateGestureSettings){try{localStorage.setItem('eia_multimodal_v1',JSON.stringify(prefs));}catch{}}
 const save=()=>{try{localStorage.setItem('eia_multimodal_v1',JSON.stringify(prefs));}catch{notice('No se pudieron guardar las preferencias en este navegador.');}};
-let reader,engine,camera,bridge,noticeTimer,lastPhysical=0,lastPoint=null,lastReadable=null,dwellInfo=null,calibration=null,lastFeatures=null,popupFocus=null,navVersion=0,themeObserver;
+let reader,engine,camera,bridge,noticeTimer,lastPhysical=0,lastPoint=null,lastReadable=null,dwellInfo=null,calibration=null,lastFeatures=null,popupFocus=null,navVersion=0,themeObserver,pendingGesturePrefs=false;
 function notice(text){$('#mm-notice').textContent=text;$('#mm-notice').hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('#mm-notice').hidden=true,6500);}
 function appDoc(){try{return frame.contentDocument;}catch{return null;}}
 function appWin(){try{return frame.contentWindow;}catch{return null;}}
@@ -43,6 +58,19 @@ window.addEventListener('resize',()=>{
 $('#mm-camera-skip').onclick=e=>{e.preventDefault();showPanel('camera');panelElement('camera').focus();};
 $('.mm-skip').onclick=e=>{e.preventDefault();showPanel('voice');panelElement('voice').focus();};
 function setGestureStatus(s){if($('#mm-gesture-label').textContent!==s)$('#mm-gesture-label').textContent=s;}
+// Keep a slider drag alive while its own settings change. Apply new tracking
+// parameters after release, not half-way through the gesture that edits them.
+function configureTracking(){
+ if(bridge?.dragging){pendingGesturePrefs=true;return;}
+ pendingGesturePrefs=false;engine.configure(prefs);
+}
+function applyPendingTracking(){
+ if(!pendingGesturePrefs)return;pendingGesturePrefs=false;
+ queueMicrotask(()=>engine.configure(prefs));
+}
+function finishDrag(){bridge.end();applyPendingTracking();}
+function updateRadius(){cursor.style.setProperty('--dead-zone',prefs.deadZone+'px');cursor.classList.toggle('show-radius',!!prefs.showRadius);}
+updateRadius();
 function resetDwell(){dwellInfo=null;cursor.style.setProperty('--progress',0);}
 function dwell(p,time){
  if(!p||!reader?.enabled||!prefs.hoverRead||calibration){resetDwell();return;}
@@ -57,7 +85,7 @@ function popup(title,html){closePopup();popupFocus=document.activeElement;$('#mm
 function closePopup(){if($('#mm-popup').hidden)return;$('#mm-popup').hidden=true;frame.inert=false;calibration=null;engine?.reset();popupFocus?.isConnected&&popupFocus.focus({preventScroll:true});popupFocus=null;}
 function selectMenu(el){
  const label=el.labels?.[0]?.textContent||el.getAttribute('aria-label')||'Selecciona una opción';
- const body=popup(label,`<p class="mm-small">Señala con el índice y cierra y reabre el pulgar hacia la palma para elegir. No se modifica nada hasta seleccionar.</p><div class="mm-options">${[...el.options].map((o,i)=>`<button type="button" data-option="${i}" ${o.disabled||o.parentElement.disabled?'disabled':''} aria-pressed="${el.selectedIndex===i}">${UI.esc(o.textContent)}</button>`).join('')}</div>`);
+ const body=popup(label,`<p class="mm-small">Elige cerrando el pulgar hacia la palma. No se modifica nada hasta seleccionar.</p><div class="mm-options">${[...el.options].map((o,i)=>`<button type="button" data-option="${i}" ${o.disabled||o.parentElement.disabled?'disabled':''} aria-pressed="${el.selectedIndex===i}">${UI.esc(o.textContent)}</button>`).join('')}</div>`);
  body.onclick=e=>{const b=e.target.closest('[data-option]');if(!b||!el.isConnected)return;el.selectedIndex=Number(b.dataset.option);const w=el.ownerDocument.defaultView;el.dispatchEvent(new w.Event('input',{bubbles:true}));el.dispatchEvent(new w.Event('change',{bubbles:true}));closePopup();notice('Opción seleccionada.');};
 }
 function editInput(el){
@@ -86,10 +114,13 @@ reader=new EIAReader.Reader({
 engine=new EIAGestures.Engine({
  cursor:p=>{cursor.style.left=p.x+'px';cursor.style.top=p.y+'px';lastPoint=p;},visible:yes=>{cursor.hidden=!yes;if(!yes)highlight.hidden=true;},status:setGestureStatus,
  hover:p=>{bridge.hover(p);const h=bridge.hit(p);if(h&&h.doc!==document)lastReadable=EIAReader.readableTarget(h.el)||lastReadable;},dwell,
- press:()=>cursor.classList.add('pressed'),release:()=>cursor.classList.remove('pressed'),click:p=>bridge.click(p),
- dragStart:p=>bridge.startDrag(p),drag:p=>bridge.drag(p),dragEnd:()=>bridge.end(),
+ press:()=>cursor.classList.add('pressed'),release:()=>cursor.classList.remove('pressed'),
+ thumbTarget:p=>{bridge.hover(p);return bridge.clickTarget(p);},thumbResolve:(target,p)=>bridge.resolveTarget(target,p),
+ clickProgress:value=>{cursor.classList.toggle('click-pending',value!==null);cursor.style.setProperty('--click-progress',value??0);},
+ click:(p,meta)=>bridge.click(p,meta?.target??null,meta?.gesture),
+ dragStart:p=>bridge.startDrag(p),drag:p=>bridge.drag(p),dragEnd:finishDrag,
  twoStart:p=>bridge.begin(p),pan:(d,p)=>bridge.pan({x:d.x*prefs.sensitivity,y:d.y},p),scroll:(d,p)=>bridge.scroll({x:d.x,y:d.y*prefs.sensitivity},p),zoom:(f,p)=>bridge.zoom(f,p),twoEnd:()=>bridge.end(),
- cancel:()=>{bridge.cancel();resetDwell();cursor.classList.remove('pressed');},stopReading:()=>reader.stop(),lost:()=>{bridge.cancel();resetDwell();},
+ cancel:()=>{bridge.cancel();applyPendingTracking();resetDwell();cursor.classList.remove('pressed','click-pending');},lost:()=>{bridge.cancel();resetDwell();},
  pause:paused=>{$('#mm-pause-hand').textContent=paused?'Reanudar gestos':'Pausar gestos';cursor.hidden=true;highlight.hidden=true;resetDwell();}
 },prefs);
 const connections=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[0,17],[17,18],[18,19],[19,20]];
@@ -99,6 +130,7 @@ function thumbFeedback(f){
  const output=$('#mm-thumb-state'),meter=$('#mm-thumb-meter');
  meter.hidden=!f||f.shape!=='point';
  if(!f){output.textContent='Sin seguimiento';meter.value=0;return;}
+ if(f.tipsTouching){output.textContent='Separa las puntas y usa el pulgar hacia la palma';meter.hidden=true;return;}
  if(f.shape!=='point'){output.textContent='Extiende solo el índice para hacer clic';return;}
  output.textContent={open:'Abierto',closed:'Cerrado hacia la palma',transition:'En transición'}[f.thumbState]||'Sin lectura';
  meter.value=EIAGestures.clamp((f.thumbSpread-EIAGestures.THUMB.closed)/(EIAGestures.THUMB.open-EIAGestures.THUMB.closed),0,1);
@@ -143,7 +175,22 @@ $('#mm-pause-hand').onclick=()=>engine.pause(!engine.paused);$('#mm-pause-voice'
 $('#mm-popup-close').onclick=closePopup;$('#mm-popup').addEventListener('click',e=>{if(e.target===$('#mm-popup'))closePopup();});
 $('#mm-preview-hide').onclick=()=>{$('#mm-preview').hidden=true;notice('Vista previa oculta. La cámara sigue activa; puedes apagarla desde el panel Cámara o con la parada de la barra inferior.');};$('#mm-show-preview').onclick=()=>{if(camera.state==='on')$('#mm-preview').hidden=false;else notice('La vista previa aparece al activar la cámara.');};
 $('#mm-calibrate').onclick=startCalibration;$('#mm-reset-calibration').onclick=()=>{prefs.bounds={...defaults.bounds};save();engine.configure(prefs);$('#mm-calibration-status').textContent='Área de movimiento predeterminada.';notice('Área de movimiento restablecida.');};
-for(const name of ['rate','pitch','volume','sensitivity','smoothing']){const input=$('#mm-'+name);input.value=prefs[name];const display=()=>{$('#mm-'+name+'-value').textContent=name==='volume'?Math.round(prefs[name]*100)+'%':name==='smoothing'?prefs[name].toFixed(2):prefs[name].toFixed(1)+(name==='pitch'?'':'x');};display();input.oninput=()=>{prefs[name]=Number(input.value);display();save();if(['sensitivity','smoothing'].includes(name))engine.configure(prefs);else reader.configure(prefs);};}
+for(const name of ['rate','pitch','volume','sensitivity','pointingSensitivity','smoothing']){const input=$('#mm-'+name);input.value=prefs[name];const display=()=>{$('#mm-'+name+'-value').textContent=name==='volume'?Math.round(prefs[name]*100)+'%':name==='smoothing'?prefs[name].toFixed(2):prefs[name].toFixed(1)+(name==='pitch'?'':'x');};display();input.oninput=()=>{prefs[name]=Number(input.value);display();save();if(['sensitivity','pointingSensitivity','smoothing'].includes(name))configureTracking();else reader.configure(prefs);};}
+// Only movement preferences are reset here; voice, privacy and calibration survive.
+for(const name of ['deadZone','thumbHoldMs']){
+ const input=$('#mm-'+name),out=$('#mm-'+name+'-value');
+ const display=()=>{input.value=prefs[name];out.textContent=prefs[name]+(name==='deadZone'?' px':' ms');input.setAttribute('aria-valuetext',out.textContent);};display();
+ input.oninput=()=>{prefs[name]=Number(input.value);display();save();configureTracking();updateRadius();};
+}
+for(const name of ['adaptiveSmoothing','showRadius']){
+ const input=$('#mm-'+name);input.checked=prefs[name];input.onchange=()=>{prefs[name]=input.checked;save();updateRadius();if(name==='adaptiveSmoothing')engine.configure(prefs);};
+}
+$('#mm-reset-stability').onclick=()=>{
+ for(const name of ['pointingSensitivity','smoothing','deadZone','thumbHoldMs','adaptiveSmoothing','showRadius'])prefs[name]=defaults[name];
+ for(const name of ['pointingSensitivity','smoothing','deadZone','thumbHoldMs']){const input=$('#mm-'+name);input.value=prefs[name];input.dispatchEvent(new Event('input'));}
+ for(const name of ['adaptiveSmoothing','showRadius'])$('#mm-'+name).checked=prefs[name];
+ save();engine.configure(prefs);updateRadius();notice('Estabilidad restablecida. Apuntar: 2x. Clic con pulgar: 150 ms.');
+};
 for(const [id,key] of [['mm-remote','allowRemote'],['mm-hover-read','hoverRead'],['mm-auto-read','autoRead'],['mm-notify-read','notifyRead'],['mm-mirror','mirror']]){const input=$('#'+id);input.checked=!!prefs[key];input.onchange=()=>{prefs[key]=input.checked;resetDwell();if(key==='allowRemote'){reader.configure(prefs);notice(input.checked?'Voces remotas permitidas: el proveedor puede recibir el texto.':'Solo se permiten voces locales.');}if(key==='mirror'){prefs.bounds={...defaults.bounds};engine.configure(prefs);$('.mm-video-wrap').classList.toggle('mirror',prefs.mirror);$('#mm-calibration-status').textContent='Área restablecida al cambiar la vista espejo.';}save();};}
 $('.mm-video-wrap').classList.toggle('mirror',prefs.mirror);$('#mm-voice-choice').onchange=e=>{prefs.voiceURI=e.target.value;save();reader.configure(prefs);};
 for(const el of document.querySelectorAll('[data-mm-icon]'))el.innerHTML=UI.icon(el.dataset.mmIcon,18);
@@ -151,7 +198,7 @@ function safePage(input){try{const url=new URL(input,location.href),base=new URL
 $('#mm-exit').onclick=()=>{const current=safePage(appWin()?.location?.href||'index.html');camera.stop();reader.stop();location.href=current;};
 function manual(e,offset={x:0,y:0}){if(!e.isTrusted)return;if(e.type==='pointermove'){lastPoint={x:e.clientX+offset.x,y:e.clientY+offset.y};if(Math.abs(e.movementX)+Math.abs(e.movementY)<1)return;}if(camera.state==='on'&&!calibration){lastPhysical=performance.now()+1000;engine.reset();cursor.hidden=true;highlight.hidden=true;}}
 function keys(e){if(e.key==='Escape'){reader.stop();if(camera.state==='on')engine.pause(true);closePopup();resetDwell();}if(e.altKey&&e.shiftKey&&e.code==='KeyA'){e.preventDefault();showPanel();}if(e.altKey&&e.shiftKey&&e.code==='KeyC'){e.preventDefault();showPanel('camera');}}
-document.addEventListener('pointermove',e=>manual(e),{passive:true});document.addEventListener('pointerdown',e=>manual(e),{passive:true});document.addEventListener('keydown',keys);
+document.addEventListener('wheel',e=>manual(e),{passive:true});document.addEventListener('pointermove',e=>manual(e),{passive:true});document.addEventListener('pointerdown',e=>manual(e),{passive:true});document.addEventListener('keydown',keys);
 $('#mm-popup').addEventListener('keydown',e=>{if(e.key!=='Tab')return;const items=[...$('#mm-popup').querySelectorAll('button,input,select,[tabindex="0"]')].filter(x=>!x.disabled&&x.offsetParent!==null);if(e.shiftKey&&document.activeElement===items[0]){e.preventDefault();items.at(-1)?.focus();}else if(!e.shiftKey&&document.activeElement===items.at(-1)){e.preventDefault();items[0]?.focus();}});
 function attachApplication(){
  const doc=appDoc(),win=appWin();if(!doc?.body?.dataset?.page)return;
