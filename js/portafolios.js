@@ -183,8 +183,8 @@
         <td data-label="Grupo">${esc(d.grupo)}</td>
         <td data-label="Razón de inclusión">${esc(d.razon)}</td>
         <td data-label="Señales relacionadas">
-          <a class="pf-sig" href="clasificacion.html?ticker=${q}">Clasificación<span class="sr-only"> de ${tk}</span></a>
-          <a class="pf-sig" href="regresion.html?ticker=${q}">Regresión<span class="sr-only"> de ${tk}</span></a></td>
+          <a class="pf-sig" href="clasificacion.html?ticker=${q}">Clasificación<span class="sr-only"> del activo ${tk}</span></a>
+          <a class="pf-sig" href="regresion.html?ticker=${q}">Regresión<span class="sr-only"> del activo ${tk}</span></a></td>
       </tr>`;
     }).join('');
   }
@@ -264,6 +264,17 @@
 
   // El botón de tema de common.js llama a window.onTheme: se redibujan gráficos y leyenda
   window.onTheme = pintarTema;
+  window.onLocale = function(){
+    if(!datos)return;
+    $('#pf-meta').textContent='Datos al '+fechaLarga(datos.fecha);
+    modelos.forEach((m,i)=>{
+      const card=document.querySelector('.pf-card[data-i="'+i+'"]');if(!card)return;
+      const template=document.createElement('template');template.innerHTML=htmlTarjeta(m,i);
+      const fresh=template.content.firstElementChild;
+      for(const selector of ['.pf-mets','.pf-leg','.sr-only']){const target=card.querySelector(selector),source=fresh.querySelector(selector);if(target&&source)target.innerHTML=source.innerHTML;}
+    });
+    pintarDetalle();pintarAlternativa();pintarTema();
+  };
   // Si el usuario no eligió tema, seguir los cambios del sistema operativo
   try {
     matchMedia('(prefers-color-scheme:dark)').addEventListener('change', pintarTema);

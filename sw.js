@@ -1,4 +1,4 @@
-const CACHE = 'ernesto-investing-ai-v3';
+const CACHE = 'ernesto-investing-ai-i18n-20261203-v1';
 const BASE = new URL('./', self.location);
 
 function offlineResponse() {
@@ -13,10 +13,14 @@ const PAGES = [
   'index.html','watchlist.html','trading.html','leaderboard.html',
   'clasificacion.html','regresion.html','recomendaciones.html',
   'optimizador.html','portafolios.html','backtesting.html',
-  'perfil.html','configuracion.html','ayuda.html','acerca.html'
+  'perfil.html','configuracion.html','ayuda.html','acerca.html','interaccion.html'
 ];
 const STATIC = [
-  'css/styles.css','css/premium.css','css/multimodal.css',
+  'css/styles.css','css/premium.css','css/multimodal.css','css/i18n.css',
+  'js/i18n-ui.js','js/i18n-host.js','locales/ui.json',
+  'js/multimodal/reader.js','js/multimodal/host.js','js/multimodal/camera.js',
+  'js/multimodal/gesture-engine.js','js/multimodal/input-bridge.js',
+  'js/multimodal/hand-worker.js','vendor/mediapipe/sources.json',
   'js/common.js','js/premium-shell.js','js/ui.js','js/i18n.js',
   'js/market.js','js/dashboard.js','js/watchlist-pro.js','js/trading-pro.js',
   'js/league.js','js/clasificacion.js','js/regresion.js',
@@ -54,7 +58,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))
+      .then(keys => Promise.all(keys.filter(key => key.startsWith('ernesto-investing-ai-') && key !== CACHE).map(key => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
@@ -65,15 +69,13 @@ self.addEventListener('fetch', event => {
   if (requestUrl.origin !== self.location.origin) return;
 
   if (event.request.mode === 'navigate') {
-    event.respondWith(
-      caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE).then(cache => cache.put(event.request, copy));
-        }
-        return response;
-      }).catch(() => caches.match(url('index.html')).then(fallback => fallback || offlineResponse())))
-    );
+    event.respondWith(fetch(event.request).then(response => {
+      if (response.ok) { const copy=response.clone(); caches.open(CACHE).then(cache=>cache.put(event.request,copy)); }
+      return response;
+    }).catch(async()=>{
+      const cache=await caches.open(CACHE);
+      return await cache.match(event.request) || await cache.match(event.request,{ignoreSearch:true}) || await cache.match(url('index.html')) || offlineResponse();
+    }));
     return;
   }
 

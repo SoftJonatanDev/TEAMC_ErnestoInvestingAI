@@ -15,7 +15,7 @@ def open_local(page,name,storage=None):
         tag.decompose()
     for tag in soup.find_all('link',rel='stylesheet'):
         style=soup.new_tag('style');style.string=(ROOT/tag['href']).read_text();tag.replace_with(style)
-    for tag in soup.find_all('link'):tag.decompose()
+    for tag in soup.find_all('link'):tag.unwrap()
     page.set_content(str(soup),wait_until='domcontentloaded')
     page.evaluate(r'''({fixtures,initial})=>{
       const data={...initial};

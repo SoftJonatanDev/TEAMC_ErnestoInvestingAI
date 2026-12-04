@@ -40,7 +40,7 @@
   };
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const icon = (name, size=18) => `<svg class="icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name] || paths.chart}"/></svg>`;
-  const language = () => window.EIA ? EIA.lang() : 'es-PE';
+  const language = () => window.EIA ? EIA.lang() : (window.I18N?.state().locale || 'es-PE');
   const num = (v,d=2) => new Intl.NumberFormat(language(),{minimumFractionDigits:d,maximumFractionDigits:d}).format(Number(v)||0);
   const money = v => '$'+num(v);
   const pct = v => `${v>0?'+':''}${num(v)}%`;
@@ -86,7 +86,7 @@
   }
   function csv(filename,headers,rows) {
     const cell=v=>{let s=String(v??'');if(typeof v==='string'&&/^[=+@\-\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
-    const text='\uFEFF'+[headers,...rows].map(r=>r.map(cell).join(',')).join('\r\n');
+    const text='\uFEFF'+[headers.map(h=>window.I18NUI?.text(h)||h),...rows].map(r=>r.map(cell).join(',')).join('\r\n');
     const url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));
     const a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
     toast('Archivo CSV exportado. Incluye datos simulados.');

@@ -78,9 +78,9 @@ reader=new EIAReader.Reader({
  transcript:(text,title)=>{$('#mm-transcript').textContent=text;$('#mm-transcript-title').textContent=title;$('#mm-reading-progress').textContent='';},
  progress:(i,n,text)=>{$('#mm-reading-progress').textContent=(i+1)+' / '+n;$('#mm-current-sentence').textContent=text;},
  voices:list=>{
-  const select=$('#mm-voice-choice');select.replaceChildren();const eligible=list.filter(v=>prefs.allowRemote||v.localService);
-  for(const v of eligible){const o=document.createElement('option');o.value=v.voiceURI;o.textContent=v.name+' - '+v.lang+(v.localService?' (local)':' (remota)');select.append(o);}
-  if(!eligible.length){select.innerHTML='<option value="">No hay voces disponibles</option>';select.disabled=true;}else{select.disabled=false;select.value=eligible.find(v=>v.voiceURI===prefs.voiceURI)?.voiceURI||eligible.find(v=>v.lang.startsWith('es'))?.voiceURI||eligible[0].voiceURI;}
+  const select=$('#mm-voice-choice');select.replaceChildren();const language=(window.I18N?.state().locale||'es-PE').split('-')[0].toLowerCase();const eligible=list.filter(v=>(prefs.allowRemote||v.localService)&&v.lang.toLowerCase().split(/[-_]/)[0]===language);
+  for(const v of eligible){const o=document.createElement('option');o.value=v.voiceURI;o.setAttribute('translate','no');o.textContent=v.name+' - '+v.lang+' ('+(window.I18NUI?.text(v.localService?'local':'remota')||(v.localService?'local':'remota'))+')';select.append(o);}
+  if(!eligible.length){select.innerHTML='<option value="">No hay voces disponibles</option>';select.disabled=true;}else{select.disabled=false;select.value=eligible.find(v=>v.voiceURI===prefs.voiceURI)?.voiceURI||eligible.find(v=>v.lang.toLowerCase()===(window.I18N?.state().locale||'es-PE').toLowerCase())?.voiceURI||eligible[0].voiceURI;}
  },notice
 },prefs);
 engine=new EIAGestures.Engine({
@@ -156,7 +156,7 @@ $('#mm-popup').addEventListener('keydown',e=>{if(e.key!=='Tab')return;const item
 function attachApplication(){
  const doc=appDoc(),win=appWin();if(!doc?.body?.dataset?.page)return;
  const version=++navVersion;window.EIAMultimodal.ready=false;lastReadable=null;bridge.cancel();engine.reset();resetDwell();reader.stop();lastPhysical=performance.now()+700;
- const onReady=()=>{if(version!==navVersion)return;$('#mm-loading').hidden=true;$('#mm-current-page').textContent=doc.querySelector('h1')?.textContent||doc.title;refreshCharts();
+ const onReady=()=>{if(version!==navVersion)return;window.EIAHostLocale?.sync();win.addEventListener('i18nchange',()=>{window.EIAHostLocale?.sync();$('#mm-current-page').textContent=doc.querySelector('h1')?.textContent||doc.title;setTimeout(refreshCharts,100);});$('#mm-loading').hidden=true;$('#mm-current-page').textContent=doc.querySelector('h1')?.textContent||doc.title;refreshCharts();
   try{history.replaceState(null,'','interaccion.html?pagina='+encodeURIComponent(safePage(win.location.href))+'&panel='+lastPanel);}catch{}
   document.documentElement.dataset.theme=doc.documentElement.dataset.theme||'dark';themeObserver?.disconnect();themeObserver=new MutationObserver(()=>document.documentElement.dataset.theme=doc.documentElement.dataset.theme||'dark');themeObserver.observe(doc.documentElement,{attributes:true,attributeFilter:['data-theme']});
   if(reader.enabled&&prefs.autoRead)reader.speak(EIAReader.summary(doc),{title:'Nuevo módulo'});
@@ -172,6 +172,8 @@ setInterval(()=>{const now=performance.now();if(camera.state==='on'&&lastDetecti
 document.addEventListener('visibilitychange',()=>{if(document.hidden){camera.stop();reader.stop();closePopup();}});
 window.addEventListener('pagehide',()=>{camera.stop();reader.stop();});
 window.EIAMultimodal={engine,bridge,reader,camera,prefs,ready:false,showPanel,hidePanel,refreshCharts,readChart,startCalibration};
+window.addEventListener('i18nchange',()=>{reader.stop();reader.configure({});lastReadable=null;resetDwell();$('#mm-transcript').textContent='Idioma cambiado. Elige qué quieres escuchar.';$('#mm-transcript-title').textContent='Texto del asistente';$('#mm-current-sentence').textContent='';$('#mm-current-page').textContent=appDoc()?.querySelector('h1')?.textContent||'Tu espacio de trabajo';refreshCharts();window.I18N?.apply();});
+window.EIAHostI18nReady?.then(()=>{reader.configure({});window.I18N?.apply();});
 if(new URLSearchParams(location.search).get('panel')==='camera'){hidePanel('voice',false);showPanel('camera');}else updatePanels();
 fetch('vendor/mediapipe/sources.json').then(r=>r.json()).then(c=>{if(c.mode==='local')$('#mm-assets-info').textContent='Modelo y bibliotecas instalados localmente. No se necesita Internet para el seguimiento.';}).catch(()=>{});
 if(location.protocol==='file:'){$('#mm-loading').innerHTML='<strong>Abre el proyecto con iniciar.py</strong><p>El control necesita un servidor local o HTTPS, no doble clic en el HTML.</p>';}

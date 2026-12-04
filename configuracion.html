@@ -17,11 +17,11 @@
     :where(body[data-page="configuracion"]) fieldset input[type="radio"]{width:auto;inline-size:1.1rem;block-size:1.1rem;flex:none;margin:0}
     :where(body[data-page="configuracion"]) footer.pie{max-inline-size:78rem;margin-inline:auto;padding-inline:1rem;padding-block:1rem 2rem}
   </style>
-<link rel="stylesheet" href="css/premium.css"><link rel="stylesheet" href="css/multimodal.css"></head>
+<link rel="stylesheet" href="css/premium.css"><link rel="stylesheet" href="css/multimodal.css"><link rel="stylesheet" href="css/i18n.css"></head>
 <body data-page="configuracion">
 <main>
   <h1 data-i18n="cuenta.configuracion.titulo">Configuración regional y de interfaz</h1>
-  <p class="aviso">La nueva interfaz está redactada en español. El selector conserva las traducciones existentes y adapta los formatos regionales; la traducción de los componentes nuevos no es completa. Todas las cantidades monetarias se mantienen en USD.</p>
+  <p class="aviso" id="locale-scope-note">El idioma se aplica a la interfaz, los mensajes y las herramientas de asistencia. Los datos, símbolos bursátiles e importes no cambian de significado; las cantidades monetarias siguen en USD.</p>
   <div class="settings-grid">
     <section class="card">
       <label for="eia-locale" data-i18n="cuenta.configuracion.idioma">Idioma</label>
@@ -64,7 +64,7 @@
   <div id="eia-settings-live" role="status" aria-live="polite"></div>
 </main>
 <footer class="pie"><p data-i18n="cuenta.configuracion.footer">Las preferencias se guardan únicamente en este navegador.</p></footer>
-<script src="js/i18n.js"></script>
+<script src="js/i18n.js"></script><script src="js/i18n-ui.js"></script>
 <script src="vendor/plotly.min.js"></script><script src="js/chart-viewport.js"></script><script src="js/chart-bridge.js"></script><script src="js/ui.js"></script><script src="js/premium-shell.js"></script><script src="js/common.js"></script><script src="js/market.js"></script>
 <script src="js/cuenta.js"></script>
 <script src="js/multimodal/launcher.js"></script></body>

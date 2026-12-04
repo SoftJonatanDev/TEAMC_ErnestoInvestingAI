@@ -46,6 +46,7 @@
     $('#export-market').onclick=()=>UI.csv('mercado-simulado.csv',['Ticker','Nombre','Precio demo USD','Cambio demo %','Volatilidad anual %','Naturaleza de datos'],visibleAssets().map(a=>[a.ticker,a.nombre,a.last,Number(a.change.toFixed(2)),a.volatilidad_anual_pct,'Sinteticos / simulados']));
     window.addEventListener('market:tick',()=>{renderMetrics();renderQuote();renderBreadth();if(!$('#market-table').contains(document.activeElement))renderTable();});
     window.addEventListener('market:watch',()=>{renderQuote();renderTable();});window.addEventListener('market:state',renderMetrics);
+    window.onLocale=()=>{renderMetrics();renderQuote();renderSummary();renderBreadth();renderInsight();renderTable();};
     renderMetrics();renderAsset();renderBreadth();renderTable();await candle.promise;
   };
 })();

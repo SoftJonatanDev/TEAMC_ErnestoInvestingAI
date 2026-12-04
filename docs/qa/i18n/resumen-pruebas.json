@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-03",
+  "suites": [
+    {
+      "report": "test-results/i18n-regression.json",
+      "checks": 235,
+      "passed": 235
+    },
+    {
+      "report": "test-results/chart-navigation.json",
+      "checks": 101,
+      "passed": 101
+    },
+    {
+      "report": "test-results/chart-data-integrity.json",
+      "checks": 28,
+      "passed": 28
+    },
+    {
+      "report": "test-results/flows.json",
+      "checks": 34,
+      "passed": 34
+    },
+    {
+      "report": "test-results/multimodal-panels.json",
+      "checks": 40,
+      "passed": 40
+    },
+    {
+      "report": "test-results/multimodal-gestures.json",
+      "checks": 44,
+      "passed": 44
+    },
+    {
+      "report": "test-results/multimodal-devices.json",
+      "checks": 30,
+      "passed": 30
+    }
+  ],
+  "checks": 512,
+  "passed": 512,
+  "additional_range_invariant_cases": 1000,
+  "physical_camera_tested": false,
+  "audible_voice_tested": false
+}

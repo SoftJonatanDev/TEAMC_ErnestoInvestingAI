@@ -46,7 +46,7 @@
   function renderStatus() {
     const decision = decisions()[ticker];
     $('#recommendation-status').textContent = decision
-      ? `${decision.action === 'accepted' ? 'Aceptada' : 'Descartada'} · ${decision.localTime}`
+      ? `${decision.action === 'accepted' ? 'Aceptada' : 'Descartada'} · ${new Intl.DateTimeFormat(EIA.lang(),{dateStyle:'medium',timeStyle:'short',timeZone:EIA.timeZone()}).format(new Date(decision.time))}`
       : 'Sin decisión persistida.';
   }
 
@@ -84,6 +84,7 @@
   }
 
   window.init = async function () {
+    window.onLocale=render;
     try {
       [classification, regression] = await Promise.all([
         loadJSON('05_clasificadores_binarios.json'),

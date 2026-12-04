@@ -1,3 +1,30 @@
+# Actualizacion de idiomas y bitacora de IA - 2026-12-03
+
+El selector de **Configuracion / Settings** actualiza ahora la interfaz comun,
+los textos dinamicos, las graficas y los paneles independientes de voz y camara.
+La preferencia se guarda y se comparte con el contenedor multimodal.
+
+**Inicio:** `py iniciar.py --multimodal` en Windows o
+`python3 iniciar.py --multimodal` en macOS/Linux. Extraer el ZIP completo en una
+carpeta nueva, cerrar el servidor anterior y recargar con **Ctrl + F5**.
+No abrir los HTML mediante `file://`. Si hay una PWA instalada, cerrarla y volver
+a abrirla despues de cargar esta version en el navegador; se actualizo su cache.
+
+**Documentacion de esta entrega:**
+- [Cambios y uso de idiomas](CAMBIOS_IDIOMAS.md).
+- [Bitacora de prompts y declaracion de uso de IA](BITACORA_PROMPTS_Y_DECLARACION_IA.md).
+- [Validacion y limites](docs/VALIDACION_IDIOMAS.md).
+
+Los 14 JSON de datos son identicos a los del ZIP recibido. Los nombres comerciales,
+tickers, identificadores y cantidades no se traducen ni se convierten.
+Arabe, japones y quechua conservan la advertencia de traduccion en borrador:
+requieren revision linguistica humana. La voz solo se reproduce cuando el equipo
+ofrece una voz compatible; de lo contrario se conserva el texto y se informa.
+
+---
+
+## Notas de versiones anteriores (historial conservado)
+
 # Asistente de voz y cámara independientes · v3.1
 
 Esta revisión separa la lectura y el control gestual en **dos paneles con accesos

@@ -55,7 +55,7 @@
   // ==========================================================================
   var fmt = {};
   function crearFormatos() {
-    var l = estado.locale;
+    var l = window.I18N ? I18N.state().locale : document.documentElement.lang || 'es-PE'; estado.locale = l;
     var porc = function (min, max) { return new Intl.NumberFormat(l, { style: 'percent', minimumFractionDigits: min, maximumFractionDigits: max }); };
     fmt.pct2 = porc(2, 2);   // recibe fracción: 0,2358 → 23,58 %
     fmt.pct0 = porc(0, 0);   // para las marcas de los ejes
@@ -528,5 +528,6 @@
   }
 
   // ---------- Inicio ----------
+  window.onLocale = function(){crearFormatos();actualizarTodo();pintarElegibles();pintarVerificacionGlobal();};
   window.init = iniciar;
 })();

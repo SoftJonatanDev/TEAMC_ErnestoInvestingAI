@@ -48,6 +48,7 @@
         yaxis:{...axis,ticksuffix:suffix(ya),title:{text:ya.name||'',font:{size:11,color:mut}},autorange:ya.max===0?'min':true,range:ya.max===0?[null,0]:undefined},
         hovermode:o.tooltip?.trigger==='item'?'closest':'x unified',hoverlabel:{bgcolor:panel,bordercolor:bd,font:{color:fg,size:11}},dragmode:'pan',shapes,annotations};
       if(xa.type==='category'&&xa.data?.length){const every=Math.max(1,Math.ceil(xa.data.length/6));layout.xaxis.tickvals=xa.data.filter((_,i)=>i%every===0);layout.xaxis.ticktext=layout.xaxis.tickvals.map(v=>{try{return typeof xa.axisLabel?.formatter==='function'?xa.axisLabel.formatter(v):v;}catch{return v;}});}
+      window.I18NUI?.plot(traces,layout);
       this.promise=this.promise.then(()=>{if(!this.alive)return;
         if(!isPie){
           this.viewport=ChartViewport.prepare(this.el,traces,layout,{

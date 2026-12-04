@@ -8,7 +8,7 @@
     constructor(el,data,ticker,range=60){
       this.el=el;this.data=data;this.ticker=ticker;this.range=range;this.mode='candle';this.promise=Promise.resolve();
       this.observer=new ResizeObserver(()=>{if(el._fullLayout)Plotly.Plots.resize(el).catch(()=>{});});
-      this.observer.observe(el);window.addEventListener('themechange',()=>this.render());
+      this.observer.observe(el);window.addEventListener('themechange',()=>this.render());window.addEventListener('i18nchange',()=>this.render());
     }
     setTicker(ticker){this.ticker=ticker;return this.render();}
     setRange(range){this.range=Math.max(10,Math.min(this.data.fechas.length,range));return this.render();}
@@ -33,6 +33,7 @@
         yaxis:{domain:[.23,1],side:'right',gridcolor:UI.css('--bd'),zeroline:false,nticks:5,tickfont:{size:10,color:UI.css('--mut')},tickformat:'.2f',showspikes:true,spikecolor:UI.css('--mut'),spikethickness:1,spikedash:'dot'},
         yaxis2:{domain:[0,.15],showgrid:false,showticklabels:false,zeroline:false,fixedrange:true},
         annotations:[{xref:'paper',yref:'paper',x:0,y:.18,text:'VOLUMEN SINT\u00c9TICO',showarrow:false,font:{size:8,color:UI.css('--mut')},xanchor:'left'}]});
+      window.I18NUI?.plot(traces,layout);
       const options={key:this.ticker+'-'+this.range,labels:x,initialRange:[x.length-this.range-0.5,x.length-0.5],positive:true,unit:'sesiones',minSpan:10,
         tickFormatter:v=>new Date(v+'T12:00:00Z').toLocaleDateString(EIA.lang(),{day:'2-digit',month:'short',year:'2-digit',timeZone:'UTC'})};
       this.promise=this.promise.then(()=>{

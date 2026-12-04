@@ -1,0 +1,354 @@
+[
+  {
+    "file": "configuracion.html",
+    "status": "modified"
+  },
+  {
+    "file": "leaderboard.html",
+    "status": "modified"
+  },
+  {
+    "file": "CAMBIOS_IDIOMAS.md",
+    "status": "added"
+  },
+  {
+    "file": "interaccion.html",
+    "status": "modified"
+  },
+  {
+    "file": "watchlist.html",
+    "status": "modified"
+  },
+  {
+    "file": "sw.js",
+    "status": "modified"
+  },
+  {
+    "file": "portafolios.html",
+    "status": "modified"
+  },
+  {
+    "file": "recomendaciones.html",
+    "status": "modified"
+  },
+  {
+    "file": "trading.html",
+    "status": "modified"
+  },
+  {
+    "file": "index.html",
+    "status": "modified"
+  },
+  {
+    "file": "README.md",
+    "status": "modified"
+  },
+  {
+    "file": "clasificacion.html",
+    "status": "modified"
+  },
+  {
+    "file": "perfil.html",
+    "status": "modified"
+  },
+  {
+    "file": "ayuda.html",
+    "status": "modified"
+  },
+  {
+    "file": "regresion.html",
+    "status": "modified"
+  },
+  {
+    "file": "BITACORA_PROMPTS_Y_DECLARACION_IA.md",
+    "status": "added"
+  },
+  {
+    "file": "optimizador.html",
+    "status": "modified"
+  },
+  {
+    "file": "backtesting.html",
+    "status": "modified"
+  },
+  {
+    "file": "acerca.html",
+    "status": "modified"
+  },
+  {
+    "file": "css/i18n.css",
+    "status": "added"
+  },
+  {
+    "file": "js/optimizador.js",
+    "status": "modified"
+  },
+  {
+    "file": "js/regresion.js",
+    "status": "modified"
+  },
+  {
+    "file": "js/league.js",
+    "status": "modified"
+  },
+  {
+    "file": "js/dashboard.js",
+    "status": "modified"
+  },
+  {
+    "file": "js/ui.js",
+    "status": "modified"
+  },
+  {
+    "file": "js/chart-bridge.js",
+    "status": "modified"
+  },
+  {
+    "file": "js/portafolios.js",
+    "status": "modified"
+  },
+  {
+    "file": "js/watchlist-pro.js",
+    "status": "modified"
+  },
+  {
+    "file": "js/backtesting.js",
+    "status": "modified"
+  },
+  {
+    "file": "js/common.js",
+    "status": "modified"
+  },
+  {
+    "file": "js/i18n.js",
+    "status": "modified"
+  },
+  {
+    "file": "js/recomendaciones.js",
+    "status": "modified"
+  },
+  {
+    "file": "js/i18n-ui.js",
+    "status": "added"
+  },
+  {
+    "file": "js/premium-shell.js",
+    "status": "modified"
+  },
+  {
+    "file": "js/cuenta.js",
+    "status": "modified"
+  },
+  {
+    "file": "js/clasificacion.js",
+    "status": "modified"
+  },
+  {
+    "file": "js/i18n-host.js",
+    "status": "added"
+  },
+  {
+    "file": "js/trading-pro.js",
+    "status": "modified"
+  },
+  {
+    "file": "js/financial-chart.js",
+    "status": "modified"
+  },
+  {
+    "file": "docs/VALIDACION_IDIOMAS.md",
+    "status": "added"
+  },
+  {
+    "file": "tests/multimodal_harness.py",
+    "status": "modified"
+  },
+  {
+    "file": "tests/i18n_regression.py",
+    "status": "added"
+  },
+  {
+    "file": "tests/offline_harness.py",
+    "status": "modified"
+  },
+  {
+    "file": "locales/es-PE.json",
+    "status": "modified"
+  },
+  {
+    "file": "locales/ar-EG.json",
+    "status": "modified"
+  },
+  {
+    "file": "locales/ja-JP.json",
+    "status": "modified"
+  },
+  {
+    "file": "locales/ui.json",
+    "status": "added"
+  },
+  {
+    "file": "locales/en-US.json",
+    "status": "modified"
+  },
+  {
+    "file": "locales/qu-PE.json",
+    "status": "modified"
+  },
+  {
+    "file": "test-results/recibo-orden.png",
+    "status": "added"
+  },
+  {
+    "file": "test-results/idioma-index-ja-JP.png",
+    "status": "added"
+  },
+  {
+    "file": "test-results/idioma-index-ar-EG.png",
+    "status": "added"
+  },
+  {
+    "file": "test-results/chart-data-integrity.json",
+    "status": "added"
+  },
+  {
+    "file": "test-results/chart-index-mobile.png",
+    "status": "added"
+  },
+  {
+    "file": "test-results/dashboard-light.png",
+    "status": "added"
+  },
+  {
+    "file": "test-results/chart-optimizador-mobile.png",
+    "status": "added"
+  },
+  {
+    "file": "test-results/confirmacion-orden.png",
+    "status": "added"
+  },
+  {
+    "file": "test-results/multimodal-gestures.json",
+    "status": "added"
+  },
+  {
+    "file": "test-results/idioma-configuracion-ar-EG.png",
+    "status": "added"
+  },
+  {
+    "file": "test-results/chart-index-desktop.png",
+    "status": "added"
+  },
+  {
+    "file": "test-results/idioma-paneles-ar-EG.png",
+    "status": "added"
+  },
+  {
+    "file": "test-results/chart-backtesting-mobile.png",
+    "status": "added"
+  },
+  {
+    "file": "test-results/chart-regresion-mobile.png",
+    "status": "added"
+  },
+  {
+    "file": "test-results/chart-trading-mobile.png",
+    "status": "added"
+  },
+  {
+    "file": "test-results/chart-navigation.json",
+    "status": "added"
+  },
+  {
+    "file": "test-results/i18n-regression.json",
+    "status": "added"
+  },
+  {
+    "file": "test-results/flows.json",
+    "status": "added"
+  },
+  {
+    "file": "test-results/paneles-separados-escritorio.png",
+    "status": "added"
+  },
+  {
+    "file": "test-results/idioma-configuracion-en-US.png",
+    "status": "added"
+  },
+  {
+    "file": "test-results/chart-regresion-desktop.png",
+    "status": "added"
+  },
+  {
+    "file": "test-results/i18n-coverage.json",
+    "status": "added"
+  },
+  {
+    "file": "test-results/chart-optimizador-desktop.png",
+    "status": "added"
+  },
+  {
+    "file": "test-results/multimodal-devices.json",
+    "status": "added"
+  },
+  {
+    "file": "test-results/paneles-separados-movil.png",
+    "status": "added"
+  },
+  {
+    "file": "test-results/asistente-voz-movil.png",
+    "status": "added"
+  },
+  {
+    "file": "test-results/idioma-settings-ar-movil.png",
+    "status": "added"
+  },
+  {
+    "file": "test-results/chart-backtesting-desktop.png",
+    "status": "added"
+  },
+  {
+    "file": "test-results/idioma-paneles-movil.png",
+    "status": "added"
+  },
+  {
+    "file": "test-results/chart-trading-desktop.png",
+    "status": "added"
+  },
+  {
+    "file": "test-results/idioma-index-en-US.png",
+    "status": "added"
+  },
+  {
+    "file": "test-results/multimodal-panels.json",
+    "status": "added"
+  },
+  {
+    "file": "test-results/idioma-configuracion-ja-JP.png",
+    "status": "added"
+  },
+  {
+    "file": "test-results/idioma-paneles-en-US.png",
+    "status": "added"
+  },
+  {
+    "file": "docs/qa/i18n/resumen-pruebas.json",
+    "status": "added"
+  },
+  {
+    "file": "docs/qa/i18n/diccionarios-restaurados.json",
+    "status": "added"
+  },
+  {
+    "file": "docs/qa/i18n/integridad-datos.json",
+    "status": "added"
+  },
+  {
+    "file": "js/multimodal/host.js",
+    "status": "modified"
+  },
+  {
+    "file": "js/multimodal/reader.js",
+    "status": "modified"
+  }
+]

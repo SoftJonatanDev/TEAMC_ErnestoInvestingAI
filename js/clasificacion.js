@@ -200,6 +200,7 @@
 
     renderPills(); renderTickerSelect(); renderKPIs(); renderHeatmap();
     renderModeloSelect(); renderMetricas(); renderCTA();
+    window.onLocale=()=>{renderPills();renderKPIs();renderHeatmap();renderMetricas();renderCTA();};
     enlazarEventos();
     try { const u=new URL(location.href);u.searchParams.set('ticker',ST.ticker);history.replaceState({ticker:ST.ticker},'',u); } catch (_) {}
     window.addEventListener('popstate',()=>{

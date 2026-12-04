@@ -15,7 +15,8 @@ def html_source(name, app=False):
         style.string=(ROOT/tag['href']).read_text(encoding='utf-8')
         tag.replace_with(style)
     for tag in soup.find_all('link'):
-        tag.decompose()
+        # Keep nested style nodes when the HTML parser attaches them to a void link.
+        tag.unwrap()
     for tag in soup.find_all('script',src=True):
         script="(0,eval)(parent.__plotlySource);" if app and tag['src']=='vendor/plotly.min.js' else (ROOT/tag['src']).read_text(encoding='utf-8')
         del tag['src']

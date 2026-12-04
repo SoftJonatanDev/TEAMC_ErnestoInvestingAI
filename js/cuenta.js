@@ -113,7 +113,7 @@
       document.querySelector('#eia-market-preview').textContent = formatter.format(date);
     };
     localeSelect.addEventListener('change', () => {
-      if (window.I18N) window.I18N.set({ locale: localeSelect.value, tz: tzSelect.value });
+
       document.documentElement.lang = localeSelect.value;
       document.documentElement.dir = localeSelect.value === 'ar-EG' ? 'rtl' : 'ltr';
       if (window.I18N) window.I18N.apply();
@@ -156,6 +156,7 @@
         window.I18N.t('cuenta.configuracion.estado') : 'Preferencias guardadas en este navegador.';
     });
     preview();
+    window.onLocale = preview;
   }
 
   async function initAbout() {
@@ -190,6 +191,7 @@
     normalizeTheme();
     if (page === 'perfil') { await initProfile(); window.addEventListener('market:tick', initProfile); window.addEventListener('market:state', initProfile); }
     if (page === 'configuracion') initSettings();
-    if (page === 'acerca') await initAbout();
+    if (page === 'acerca') { await initAbout(); window.onLocale = initAbout; }
+    if (page === 'perfil') window.onLocale = initProfile;
   };
 })();

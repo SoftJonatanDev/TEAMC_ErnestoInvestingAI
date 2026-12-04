@@ -55,7 +55,7 @@ const EIA = {
     store("eia_lang", next);
     I18N.set({ locale: next });
     I18N.apply();
-    location.reload();
+    this.setLocale(next);
   },
   setLocale(next) {
     if (!LOCALES.includes(next)) return;
@@ -64,18 +64,22 @@ const EIA = {
     I18N.set({ locale: next });
     I18N.apply();
     refreshRegionalShell();
+    try { const url=new URL(location.href); if(url.searchParams.has('locale')) { url.searchParams.set('locale',next); history.replaceState(history.state,'',url); } } catch (_) {}
+    window.dispatchEvent(new CustomEvent('i18nchange',{detail:I18N.state()}));
   },
   setTimeZone(next) {
     if (!TIMEZONES.includes(next)) return;
     store("eia_tz", next);
     I18N.set({ tz: next });
     refreshRegionalShell();
+    window.dispatchEvent(new CustomEvent('i18nchange',{detail:I18N.state()}));
   },
   setPseudo(enabled) {
     store("eia_pseudo", enabled ? "1" : "0");
     I18N.set({ pseudo: !!enabled });
     I18N.apply();
     refreshRegionalShell();
+    window.dispatchEvent(new CustomEvent('i18nchange',{detail:I18N.state()}));
   },
   refreshPreferences: refreshRegionalShell,
   setTheme(theme) {
@@ -165,6 +169,7 @@ async function initializeI18n() {
   const loaded = {};
   dictionaries.forEach(([code, dictionary]) => { loaded[code] = dictionary; });
   I18N.load(loaded);
+  await I18NUI.init(loaded);
 
   const params = new URLSearchParams(location.search);
   const savedLocale = store("eia_locale") || store("eia_lang") || "es-PE";
@@ -215,4 +220,20 @@ document.addEventListener("DOMContentLoaded", async () => {
   } catch (error) {
     showError(error);
   }
+});
+
+window.addEventListener('i18nchange', () => {
+  if (!document.body.classList.contains('app-ready')) return;
+  window.onLocale?.();
+  window.PremiumShell?.regional?.();
+  I18N.apply();
+});
+window.addEventListener('storage', event => {
+  if (!['eia_locale','eia_tz','eia_pseudo'].includes(event.key)) return;
+  const next=store('eia_locale')||store('eia_lang')||'es-PE';
+  const zone=store('eia_tz')||'America/Lima';
+  if (!LOCALES.includes(next)||!TIMEZONES.includes(zone)) return;
+  I18N.set({locale:next,tz:zone,pseudo:store('eia_pseudo')==='1'});
+  refreshRegionalShell();
+  window.dispatchEvent(new CustomEvent('i18nchange',{detail:I18N.state()}));
 });

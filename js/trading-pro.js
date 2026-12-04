@@ -28,6 +28,7 @@
   }
   function renderAll(){renderMetrics();renderQuote();renderPositions();renderOrders();estimate();}
   window.init=async()=>{
+    window.onLocale=()=>{renderMetrics();renderQuote();renderChartSummary();estimate();renderPositions();renderOrders();};
     ohlc=await loadJSON('14_ohlcv_sintetico_504d.json');document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=UI.icon(el.dataset.icon,16));$('#chart-reset').innerHTML=UI.icon('refresh',14);$('#trade-watch').innerHTML=UI.icon('star',16);
     const desired=(new URLSearchParams(location.search).get('ticker')||EIA.ticker()||'AAPL').toUpperCase();ticker=Market.assets.some(a=>a.ticker===desired)?desired:'AAPL';
     const watched=Market.watch();$('#order-asset').innerHTML=`<optgroup label="Mi Vigilancia">${Market.assets.filter(a=>watched.includes(a.ticker)).map(a=>`<option value="${a.ticker}">${a.ticker} \u00b7 ${UI.esc(a.nombre)}</option>`).join('')}</optgroup><optgroup label="Universo de activos">${Market.assets.filter(a=>!watched.includes(a.ticker)).map(a=>`<option value="${a.ticker}">${a.ticker} \u00b7 ${UI.esc(a.nombre)}</option>`).join('')}</optgroup>`;

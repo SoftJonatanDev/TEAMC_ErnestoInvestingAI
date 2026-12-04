@@ -45,7 +45,7 @@
   // ==========================================================================
   var fmt = {};
   function crearFormatos() {
-    var l = estado.locale;
+    var l = window.I18N ? I18N.state().locale : document.documentElement.lang || 'es-PE'; estado.locale = l;
     fmt.precio = new Intl.NumberFormat(l, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     fmt.num3 = new Intl.NumberFormat(l, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
     // Porcentaje: se recibe el valor ya en % (2,93) y se divide entre 100 para Intl
@@ -569,5 +569,6 @@
   };
 
   // ---------- Inicio ----------
+  window.onLocale = function(){crearFormatos();actualizarTodo();};
   window.init = iniciar;
 })();

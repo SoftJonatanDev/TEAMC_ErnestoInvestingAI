@@ -34,6 +34,7 @@
   }
   function renderAll(){renderSummary();renderWatch();renderAlerts();}
   window.init=async()=>{
+    window.onLocale=renderAll;
     document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=UI.icon(el.dataset.icon,15));$('#add-watch').onclick=addAsset;$('#add-alert').onclick=()=>createAlert();
     $('#watch-table').onclick=e=>{const remove=e.target.closest('[data-remove]'),alert=e.target.closest('[data-alert]');if(remove){const ticker=remove.dataset.remove;Market.toggleWatch(ticker);showUndo(`${ticker} se quitó de Vigilancia`,()=>{Market.toggleWatch(ticker);});}if(alert)createAlert(alert.dataset.alert);};
     $('#alert-grid').onclick=async e=>{const toggle=e.target.closest('[data-toggle-alert]'),del=e.target.closest('[data-delete-alert]'),edit=e.target.closest('[data-edit-alert]');if(toggle)Market.toggleAlert(toggle.dataset.toggleAlert);if(edit)editAlert(edit.dataset.editAlert);if(del&&await UI.confirm('Eliminar alerta','Esta condici\u00f3n dejar\u00e1 de evaluarse. Tus activos y operaciones no cambiar\u00e1n.','Eliminar',true)){const id=del.dataset.deleteAlert,snapshot=JSON.parse(JSON.stringify(Market.alerts()));Market.deleteAlert(id);showUndo('Alerta eliminada',()=>{localStorage.setItem('eia_alerts_v2',JSON.stringify(snapshot));window.dispatchEvent(new CustomEvent('market:alerts'));});}};

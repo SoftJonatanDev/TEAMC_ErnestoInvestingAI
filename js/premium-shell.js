@@ -40,7 +40,7 @@
       </aside>
       <header class="app-topbar"><button class="icon-btn mobile-menu" aria-label="Abrir men\u00fa" aria-expanded="false">${UI.icon('menu',20)}</button><div class="breadcrumbs"><span>${current[4]}</span>${UI.icon('chevron',12)}<strong>${shortLabels[pages.indexOf(current)]}</strong></div>
         <div class="topbar-actions"><button class="command-trigger" aria-label="Buscar activos o m\u00f3dulos, Control K">${UI.icon('search',15)}<span>Buscar activos o m\u00f3dulos</span><kbd>Ctrl K</kbd></button><span class="topbar-divider"></span><label class="sr-only" for="idioma">Idioma</label><select id="idioma" class="idioma">${options}</select><button id="tema" class="icon-btn" aria-label="Cambiar tema" title="Cambiar tema" aria-pressed="true">${UI.icon('sun',18)}</button><button id="notifications-trigger" class="icon-btn" aria-label="Ver notificaciones">${UI.icon('bell',18)}<span class="notification-dot" hidden></span></button><a class="avatar" href="perfil.html" aria-label="Mi perfil">EC</a></div>
-      </header><div class="quote-ribbon" aria-label="Resumen del mercado simulado"><div class="ribbon-label"><span class="status-dot"></span>DEMO MARKET</div><div id="ribbon-quotes" style="display:flex"></div></div><p id="draft-notice" class="aviso" role="note" data-i18n="draft_notice" hidden></p>`);
+      </header><div class="quote-ribbon" aria-label="Resumen del mercado simulado"><div class="ribbon-label"><span class="status-dot"></span>Mercado de demostraci\u00f3n</div><div id="ribbon-quotes" style="display:flex"></div></div><p id="draft-notice" class="aviso" role="note" data-i18n="draft_notice" hidden></p>`);
     const main=document.querySelector('main');main.id='contenido';main.setAttribute('tabindex','-1');main.setAttribute('aria-busy','true');
     const oldTitle=main.querySelector('h1');if(oldTitle)oldTitle.remove();
     main.insertAdjacentHTML('afterbegin',`<section class="page-heading"><div><p class="eyebrow">${current[4]==='Mercados'?'TU VISI\u00d3N DEL MERCADO':current[4]==='Laboratorio IA'?'ANALIZA. COMPARA. DECIDE.':'ERNESTO INVESTING AI'}</p><h1>${current[1]}</h1><p>${current[5]}</p></div><div class="heading-actions" id="heading-actions"><span class="demo-label">${UI.icon('shield',13)} Entorno simulado</span></div></section>`);
@@ -77,5 +77,10 @@
   function ready(){document.body.classList.add('app-ready');document.querySelector('main').setAttribute('aria-busy','false');updateThemeIcon();
     document.querySelectorAll('.tw,.table-scroll,.hm,.envoltura').forEach(el=>{el.setAttribute('tabindex','0');if(!el.getAttribute('aria-label'))el.setAttribute('aria-label','Tabla desplazable: usa las flechas para recorrer las columnas');});
   }
-  window.PremiumShell={build,connect,ready};
+  function regional(){
+    updateThemeIcon(); updateRibbon();
+    const clock=document.querySelector('#session-clock');
+    if(clock)clock.textContent=new Date().toLocaleTimeString(EIA.lang(),{hour:'2-digit',minute:'2-digit',timeZone:EIA.timeZone()})+' '+EIA.timeZone().split('/').at(-1).replace('_',' ');
+  }
+  window.PremiumShell={build,connect,ready,regional};
 })();
