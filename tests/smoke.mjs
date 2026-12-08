@@ -47,7 +47,7 @@ try {
         }));
         const issues = [...errors];
         if (info.width > width + 2) issues.push(`Overflow: ${info.width}px`);
-        if (info.links !== 13) issues.push('Expected 13 navigation links');
+        if (info.links !== 14) issues.push('Expected 14 navigation links');
         if (!info.title || !info.skip || info.loadError) issues.push('Missing shell or load error');
         if (await page.locator(selector).count() === 0) issues.push('Missing ' + selector);
         if (info.charts < charts) issues.push(`Missing charts: ${info.charts}/${charts}`);
