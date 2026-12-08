@@ -11,7 +11,8 @@ const pages = [
   ['optimizador', '#det-cuerpo', 1], ['portafolios', '#pf-tarjetas', 3],
   ['backtesting', '#graf-capital', 2], ['perfil', '#perfil-cash', 0],
   ['configuracion', '#eia-save', 0], ['ayuda', 'details', 0],
-  ['acerca', '#about-semilla', 0]
+  ['acerca', '#about-semilla', 0],
+  ['recomendaciones', '#recommendation-ticker', 0]
 ];
 const rows = [];
 const record = (name, passed, detail = '') => {
