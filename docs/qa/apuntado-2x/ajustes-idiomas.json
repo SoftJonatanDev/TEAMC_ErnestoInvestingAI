@@ -1,0 +1,455 @@
+{
+  "method": "Real UI sources with offline transport; synthetic landmarks, no webcam or audible speech.",
+  "results": [
+    {
+      "test": "2x pointing is the initial value in UI, preferences and engine",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Scroll and zoom retain their separate initial gain",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Thumb-only delay remains 150 to 800 ms",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Old pinch control, old engine states and shared timing field are absent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Guide has no timed pinch, open palm or fist commands",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Camera and voice remain separate and start disabled",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Pointing, radius and thumb delay persist independently",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Restore stability resets 2x, 14px and thumb 150ms without enabling devices",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Open/closed hand does not call voice.stop or pause the engine",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Manual pause button remains operational",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Manual resume remains operational",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Pointing sensitivity localizes without reload: en-US",
+      "passed": true,
+      "detail": "Pointing sensitivity\n2.0x"
+    },
+    {
+      "test": "Thumb-only delay and manual controls localize: en-US",
+      "passed": true,
+      "detail": "Thumb-click delay\n150 ms"
+    },
+    {
+      "test": "Gain and delay remain numeric across language change: en-US",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Pointing sensitivity localizes without reload: ar-EG",
+      "passed": true,
+      "detail": "حساسية التأشير\n2.0x"
+    },
+    {
+      "test": "Thumb-only delay and manual controls localize: ar-EG",
+      "passed": true,
+      "detail": "مدة انتظار نقرة الإبهام\n150 ms"
+    },
+    {
+      "test": "Gain and delay remain numeric across language change: ar-EG",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Pointing sensitivity localizes without reload: ja-JP",
+      "passed": true,
+      "detail": "ポインター感度\n2.0x"
+    },
+    {
+      "test": "Thumb-only delay and manual controls localize: ja-JP",
+      "passed": true,
+      "detail": "親指クリックの待機時間\n150 ms"
+    },
+    {
+      "test": "Gain and delay remain numeric across language change: ja-JP",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Pointing sensitivity localizes without reload: qu-PE",
+      "passed": true,
+      "detail": "Rikuchinapaq kuyuy kallpa\n2.0x"
+    },
+    {
+      "test": "Thumb-only delay and manual controls localize: qu-PE",
+      "passed": true,
+      "detail": "Mamana ruk'anawan ñit'iypa suyay\n150 ms"
+    },
+    {
+      "test": "Gain and delay remain numeric across language change: qu-PE",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Pointing sensitivity localizes without reload: es-PE",
+      "passed": true,
+      "detail": "Sensibilidad al apuntar\n2.0x"
+    },
+    {
+      "test": "Thumb-only delay and manual controls localize: es-PE",
+      "passed": true,
+      "detail": "Espera del clic con pulgar\n150 ms"
+    },
+    {
+      "test": "Gain and delay remain numeric across language change: es-PE",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Mobile panel has no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Fresh reload retains chosen gain and does not double it a second time",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Upgrade to 2x and thumb-only delay: previous release",
+      "passed": true,
+      "detail": {
+        "prefs": {
+          "rate": 1.2,
+          "pitch": 1,
+          "volume": 0.85,
+          "voiceURI": "",
+          "allowRemote": false,
+          "hoverRead": false,
+          "autoRead": false,
+          "notifyRead": false,
+          "sensitivity": 1.3,
+          "pointingSensitivity": 2,
+          "smoothing": 0.4,
+          "deadZone": 23,
+          "adaptiveSmoothing": true,
+          "thumbHoldMs": 150,
+          "gestureSettingsVersion": 3,
+          "showRadius": false,
+          "mirror": true,
+          "bounds": {
+            "left": 0.2,
+            "right": 0.8,
+            "top": 0.2,
+            "bottom": 0.8
+          }
+        },
+        "saved": {
+          "rate": 1.2,
+          "pitch": 1,
+          "volume": 0.85,
+          "voiceURI": "",
+          "allowRemote": false,
+          "hoverRead": false,
+          "autoRead": false,
+          "notifyRead": false,
+          "sensitivity": 1.3,
+          "pointingSensitivity": 2,
+          "smoothing": 0.4,
+          "deadZone": 23,
+          "adaptiveSmoothing": true,
+          "thumbHoldMs": 150,
+          "gestureSettingsVersion": 3,
+          "showRadius": false,
+          "mirror": true,
+          "bounds": {
+            "left": 0.2,
+            "right": 0.8,
+            "top": 0.2,
+            "bottom": 0.8
+          }
+        }
+      }
+    },
+    {
+      "test": "Calibration, voice, radius and scroll/zoom preferences preserved: previous release",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Upgrade to 2x and thumb-only delay: custom thumb delay",
+      "passed": true,
+      "detail": {
+        "prefs": {
+          "rate": 1.2,
+          "pitch": 1,
+          "volume": 0.85,
+          "voiceURI": "",
+          "allowRemote": false,
+          "hoverRead": false,
+          "autoRead": false,
+          "notifyRead": false,
+          "sensitivity": 1.3,
+          "pointingSensitivity": 2,
+          "smoothing": 0.4,
+          "deadZone": 23,
+          "adaptiveSmoothing": true,
+          "thumbHoldMs": 450,
+          "gestureSettingsVersion": 3,
+          "showRadius": false,
+          "mirror": true,
+          "bounds": {
+            "left": 0.2,
+            "right": 0.8,
+            "top": 0.2,
+            "bottom": 0.8
+          }
+        },
+        "saved": {
+          "rate": 1.2,
+          "pitch": 1,
+          "volume": 0.85,
+          "voiceURI": "",
+          "allowRemote": false,
+          "hoverRead": false,
+          "autoRead": false,
+          "notifyRead": false,
+          "sensitivity": 1.3,
+          "pointingSensitivity": 2,
+          "smoothing": 0.4,
+          "deadZone": 23,
+          "adaptiveSmoothing": true,
+          "thumbHoldMs": 450,
+          "gestureSettingsVersion": 3,
+          "showRadius": false,
+          "mirror": true,
+          "bounds": {
+            "left": 0.2,
+            "right": 0.8,
+            "top": 0.2,
+            "bottom": 0.8
+          }
+        }
+      }
+    },
+    {
+      "test": "Calibration, voice, radius and scroll/zoom preferences preserved: custom thumb delay",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Upgrade to 2x and thumb-only delay: explicit 200 ms",
+      "passed": true,
+      "detail": {
+        "prefs": {
+          "rate": 1.2,
+          "pitch": 1,
+          "volume": 0.85,
+          "voiceURI": "",
+          "allowRemote": false,
+          "hoverRead": false,
+          "autoRead": false,
+          "notifyRead": false,
+          "sensitivity": 1.3,
+          "pointingSensitivity": 2,
+          "smoothing": 0.4,
+          "deadZone": 23,
+          "adaptiveSmoothing": true,
+          "thumbHoldMs": 200,
+          "gestureSettingsVersion": 3,
+          "showRadius": false,
+          "mirror": true,
+          "bounds": {
+            "left": 0.2,
+            "right": 0.8,
+            "top": 0.2,
+            "bottom": 0.8
+          }
+        },
+        "saved": {
+          "rate": 1.2,
+          "pitch": 1,
+          "volume": 0.85,
+          "voiceURI": "",
+          "allowRemote": false,
+          "hoverRead": false,
+          "autoRead": false,
+          "notifyRead": false,
+          "sensitivity": 1.3,
+          "pointingSensitivity": 2,
+          "smoothing": 0.4,
+          "deadZone": 23,
+          "adaptiveSmoothing": true,
+          "thumbHoldMs": 200,
+          "gestureSettingsVersion": 3,
+          "showRadius": false,
+          "mirror": true,
+          "bounds": {
+            "left": 0.2,
+            "right": 0.8,
+            "top": 0.2,
+            "bottom": 0.8
+          }
+        }
+      }
+    },
+    {
+      "test": "Calibration, voice, radius and scroll/zoom preferences preserved: explicit 200 ms",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Upgrade to 2x and thumb-only delay: old initial 200 ms",
+      "passed": true,
+      "detail": {
+        "prefs": {
+          "rate": 1.2,
+          "pitch": 1,
+          "volume": 0.85,
+          "voiceURI": "",
+          "allowRemote": false,
+          "hoverRead": false,
+          "autoRead": false,
+          "notifyRead": false,
+          "sensitivity": 1.3,
+          "pointingSensitivity": 2,
+          "smoothing": 0.4,
+          "deadZone": 23,
+          "adaptiveSmoothing": true,
+          "thumbHoldMs": 150,
+          "gestureSettingsVersion": 3,
+          "showRadius": false,
+          "mirror": true,
+          "bounds": {
+            "left": 0.2,
+            "right": 0.8,
+            "top": 0.2,
+            "bottom": 0.8
+          }
+        },
+        "saved": {
+          "rate": 1.2,
+          "pitch": 1,
+          "volume": 0.85,
+          "voiceURI": "",
+          "allowRemote": false,
+          "hoverRead": false,
+          "autoRead": false,
+          "notifyRead": false,
+          "sensitivity": 1.3,
+          "pointingSensitivity": 2,
+          "smoothing": 0.4,
+          "deadZone": 23,
+          "adaptiveSmoothing": true,
+          "thumbHoldMs": 150,
+          "gestureSettingsVersion": 3,
+          "showRadius": false,
+          "mirror": true,
+          "bounds": {
+            "left": 0.2,
+            "right": 0.8,
+            "top": 0.2,
+            "bottom": 0.8
+          }
+        }
+      }
+    },
+    {
+      "test": "Calibration, voice, radius and scroll/zoom preferences preserved: old initial 200 ms",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Upgrade to 2x and thumb-only delay: no existing settings",
+      "passed": true,
+      "detail": {
+        "prefs": {
+          "rate": 1.2,
+          "pitch": 1,
+          "volume": 0.85,
+          "voiceURI": "",
+          "allowRemote": false,
+          "hoverRead": false,
+          "autoRead": false,
+          "notifyRead": false,
+          "sensitivity": 1.3,
+          "pointingSensitivity": 2,
+          "smoothing": 0.4,
+          "deadZone": 23,
+          "adaptiveSmoothing": true,
+          "thumbHoldMs": 150,
+          "gestureSettingsVersion": 3,
+          "showRadius": false,
+          "mirror": true,
+          "bounds": {
+            "left": 0.2,
+            "right": 0.8,
+            "top": 0.2,
+            "bottom": 0.8
+          }
+        },
+        "saved": {
+          "rate": 1.2,
+          "pitch": 1,
+          "volume": 0.85,
+          "voiceURI": "",
+          "allowRemote": false,
+          "hoverRead": false,
+          "autoRead": false,
+          "notifyRead": false,
+          "sensitivity": 1.3,
+          "pointingSensitivity": 2,
+          "smoothing": 0.4,
+          "deadZone": 23,
+          "adaptiveSmoothing": true,
+          "thumbHoldMs": 150,
+          "gestureSettingsVersion": 3,
+          "showRadius": false,
+          "mirror": true,
+          "bounds": {
+            "left": 0.2,
+            "right": 0.8,
+            "top": 0.2,
+            "bottom": 0.8
+          }
+        }
+      }
+    },
+    {
+      "test": "Calibration, voice, radius and scroll/zoom preferences preserved: no existing settings",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "No JavaScript exceptions",
+      "passed": true,
+      "detail": []
+    }
+  ]
+}

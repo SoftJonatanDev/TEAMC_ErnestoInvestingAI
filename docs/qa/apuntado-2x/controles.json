@@ -1,0 +1,57 @@
+[
+  {
+    "test": "Native button clicks once while the thumb is still closed",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Disabling a captured button cancels activation without scrolling",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Protected confirmation cannot be accepted by holding the first thumb closure",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Separate second thumb closure accepts protected confirmation once",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Checkbox toggles once, not repeatedly while held",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Slider is a drag target, with no value jump at the 150 ms threshold",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Held thumb moves the actual slider",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Reopening releases the slider without a click",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "An actual selectable portfolio point retains click semantics",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Thumb closure updates the real optimizer detail, without dragging the chart",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "No JavaScript exceptions in buttons, protected confirmation, slider or optimizer",
+    "passed": true,
+    "detail": []
+  }
+]

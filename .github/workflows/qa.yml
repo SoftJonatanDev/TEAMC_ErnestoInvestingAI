@@ -1,0 +1,45 @@
+﻿name: QA Investing AI
+
+on:
+  push:
+    branches: [ main, Rodro ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Ejecutar pruebas de integridad de datos y multimodal HTTP/Node
+        run: |
+          python tests/chart_data_integrity.py
+          python tests/multimodal_http.py
+          node tests/multimodal_gestures.cjs
+          node tests/multimodal_devices.cjs
+
+      - name: Instalar Playwright para smoke tests HTTP
+        run: |
+          npm install --no-save --prefix tests playwright
+          npx --prefix tests playwright install --with-deps chromium
+
+      - name: Ejecutar smoke tests en las 14 vistas (escritorio y movil)
+        run: |
+          python -m http.server 8000 --bind 127.0.0.1 &
+          SERVER_PID=$!
+          sleep 2
+          node tests/smoke.mjs
+          kill $SERVER_PID || true

@@ -335,6 +335,7 @@
     console.info('[Backtesting] Tema aplicado a los gráficos:', temaActual());
   }
   window.onTheme = alCambiarTema;
+  window.onLocale = function(){pintarTabla();construirTablaAlterna();construirRebalanceos();construirInterpretacion();dibujarGraficos();};
   // Si el usuario no eligió tema manual, seguir el del sistema
   matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => {
     if (!document.documentElement.hasAttribute('data-theme') && chartCap) alCambiarTema();

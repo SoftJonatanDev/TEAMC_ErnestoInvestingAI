@@ -1,0 +1,1177 @@
+[
+  {
+    "test": "Every presentation entry has all five languages",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "es-PE: base dictionary key parity",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "en-US: base dictionary key parity",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "ar-EG: base dictionary key parity",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "ja-JP: base dictionary key parity",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "qu-PE: base dictionary key parity",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "index: real styles loaded",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "index / en-US: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "index / en-US: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "index / ar-EG: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "index / ar-EG: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "index / ja-JP: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "index / ja-JP: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "index / qu-PE: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "index / qu-PE: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "index / es-PE: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "index / es-PE: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "index: selected asset is preserved",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "index: original option values preserved",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "index: no JavaScript exceptions",
+    "passed": true,
+    "detail": []
+  },
+  {
+    "test": "watchlist: real styles loaded",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "watchlist / en-US: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "watchlist / en-US: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "watchlist / ar-EG: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "watchlist / ar-EG: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "watchlist / ja-JP: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "watchlist / ja-JP: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "watchlist / qu-PE: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "watchlist / qu-PE: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "watchlist / es-PE: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "watchlist / es-PE: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "watchlist: selected asset is preserved",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "watchlist: original option values preserved",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "watchlist: no JavaScript exceptions",
+    "passed": true,
+    "detail": []
+  },
+  {
+    "test": "trading: real styles loaded",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "trading / en-US: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "trading / en-US: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "trading / ar-EG: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "trading / ar-EG: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "trading / ja-JP: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "trading / ja-JP: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "trading / qu-PE: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "trading / qu-PE: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "trading / es-PE: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "trading / es-PE: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "trading: selected asset is preserved",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "trading: original option values preserved",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "trading: no JavaScript exceptions",
+    "passed": true,
+    "detail": []
+  },
+  {
+    "test": "leaderboard: real styles loaded",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "leaderboard / en-US: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "leaderboard / en-US: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "leaderboard / ar-EG: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "leaderboard / ar-EG: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "leaderboard / ja-JP: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "leaderboard / ja-JP: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "leaderboard / qu-PE: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "leaderboard / qu-PE: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "leaderboard / es-PE: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "leaderboard / es-PE: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "leaderboard: selected asset is preserved",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "leaderboard: original option values preserved",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "leaderboard: no JavaScript exceptions",
+    "passed": true,
+    "detail": []
+  },
+  {
+    "test": "clasificacion: real styles loaded",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "clasificacion / en-US: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "clasificacion / en-US: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "clasificacion / ar-EG: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "clasificacion / ar-EG: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "clasificacion / ja-JP: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "clasificacion / ja-JP: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "clasificacion / qu-PE: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "clasificacion / qu-PE: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "clasificacion / es-PE: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "clasificacion / es-PE: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "clasificacion: language does not change chart data or viewport",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "clasificacion: selected asset is preserved",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "clasificacion: original option values preserved",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "clasificacion: no JavaScript exceptions",
+    "passed": true,
+    "detail": []
+  },
+  {
+    "test": "regresion: real styles loaded",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "regresion / en-US: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "regresion / en-US: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "regresion / ar-EG: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "regresion / ar-EG: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "regresion / ja-JP: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "regresion / ja-JP: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "regresion / qu-PE: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "regresion / qu-PE: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "regresion / es-PE: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "regresion / es-PE: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "regresion: language does not change chart data or viewport",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "regresion: selected asset is preserved",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "regresion: original option values preserved",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "regresion: no JavaScript exceptions",
+    "passed": true,
+    "detail": []
+  },
+  {
+    "test": "recomendaciones: real styles loaded",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "recomendaciones / en-US: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "recomendaciones / en-US: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "recomendaciones / ar-EG: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "recomendaciones / ar-EG: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "recomendaciones / ja-JP: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "recomendaciones / ja-JP: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "recomendaciones / qu-PE: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "recomendaciones / qu-PE: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "recomendaciones / es-PE: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "recomendaciones / es-PE: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "recomendaciones: selected asset is preserved",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "recomendaciones: original option values preserved",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "recomendaciones: no JavaScript exceptions",
+    "passed": true,
+    "detail": []
+  },
+  {
+    "test": "optimizador: real styles loaded",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "optimizador / en-US: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "optimizador / en-US: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "optimizador / ar-EG: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "optimizador / ar-EG: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "optimizador / ja-JP: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "optimizador / ja-JP: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "optimizador / qu-PE: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "optimizador / qu-PE: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "optimizador / es-PE: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "optimizador / es-PE: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "optimizador: language does not change chart data or viewport",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "optimizador: selected asset is preserved",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "optimizador: original option values preserved",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "optimizador: no JavaScript exceptions",
+    "passed": true,
+    "detail": []
+  },
+  {
+    "test": "portafolios: real styles loaded",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "portafolios / en-US: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "portafolios / en-US: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "portafolios / ar-EG: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "portafolios / ar-EG: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "portafolios / ja-JP: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "portafolios / ja-JP: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "portafolios / qu-PE: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "portafolios / qu-PE: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "portafolios / es-PE: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "portafolios / es-PE: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "portafolios: language does not change chart data or viewport",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "portafolios: selected asset is preserved",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "portafolios: original option values preserved",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "portafolios: no JavaScript exceptions",
+    "passed": true,
+    "detail": []
+  },
+  {
+    "test": "backtesting: real styles loaded",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "backtesting / en-US: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "backtesting / en-US: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "backtesting / ar-EG: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "backtesting / ar-EG: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "backtesting / ja-JP: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "backtesting / ja-JP: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "backtesting / qu-PE: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "backtesting / qu-PE: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "backtesting / es-PE: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "backtesting / es-PE: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "backtesting: language does not change chart data or viewport",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "backtesting: selected asset is preserved",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "backtesting: original option values preserved",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "backtesting: no JavaScript exceptions",
+    "passed": true,
+    "detail": []
+  },
+  {
+    "test": "perfil: real styles loaded",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "perfil / en-US: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "perfil / en-US: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "perfil / ar-EG: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "perfil / ar-EG: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "perfil / ja-JP: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "perfil / ja-JP: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "perfil / qu-PE: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "perfil / qu-PE: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "perfil / es-PE: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "perfil / es-PE: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "perfil: selected asset is preserved",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "perfil: original option values preserved",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "perfil: no JavaScript exceptions",
+    "passed": true,
+    "detail": []
+  },
+  {
+    "test": "configuracion: real styles loaded",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "configuracion / en-US: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "configuracion / en-US: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "configuracion / ar-EG: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "configuracion / ar-EG: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "configuracion / ja-JP: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "configuracion / ja-JP: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "configuracion / qu-PE: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "configuracion / qu-PE: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "configuracion / es-PE: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "configuracion / es-PE: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "configuracion: selected asset is preserved",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "configuracion: no JavaScript exceptions",
+    "passed": true,
+    "detail": []
+  },
+  {
+    "test": "ayuda: real styles loaded",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "ayuda / en-US: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "ayuda / en-US: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "ayuda / ar-EG: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "ayuda / ar-EG: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "ayuda / ja-JP: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "ayuda / ja-JP: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "ayuda / qu-PE: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "ayuda / qu-PE: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "ayuda / es-PE: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "ayuda / es-PE: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "ayuda: selected asset is preserved",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "ayuda: original option values preserved",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "ayuda: no JavaScript exceptions",
+    "passed": true,
+    "detail": []
+  },
+  {
+    "test": "acerca: real styles loaded",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "acerca / en-US: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "acerca / en-US: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "acerca / ar-EG: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "acerca / ar-EG: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "acerca / ja-JP: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "acerca / ja-JP: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "acerca / qu-PE: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "acerca / qu-PE: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "acerca / es-PE: live locale, navigation and persistence",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "acerca / es-PE: no horizontal page overflow",
+    "passed": true,
+    "detail": 0
+  },
+  {
+    "test": "acerca: selected asset is preserved",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "acerca: original option values preserved",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "acerca: no JavaScript exceptions",
+    "passed": true,
+    "detail": []
+  },
+  {
+    "test": "Settings selector / es-PE",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Settings mobile / es-PE: fits width",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Settings selector / en-US",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Settings mobile / en-US: fits width",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Settings selector / ar-EG",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Settings mobile / ar-EG: fits width",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Settings selector / ja-JP",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Settings mobile / ja-JP: fits width",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Settings selector / qu-PE",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Settings mobile / qu-PE: fits width",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Locale survives navigation to Trading",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Dynamically generated order validation is English",
+    "passed": true,
+    "detail": "Quantity must be a whole number between 1 and 1,000,000."
+  },
+  {
+    "test": "Order review dialog is translated",
+    "passed": true,
+    "detail": "ERNESTO INVESTING AI\nReview your purchase · SIMULATED\nSIMULATED\n\nThe order will execute at the simulated price available when you confirm.\n\nAA\nAAPL\nApple\nPURCHASE\nQuantity\n2 shares\nType\nMarket order\nEstimated price\n$354.91\nSimulated fee\n$0.71\nTotal to pay\n$710.53\n\nBack\nConfirm purchase · SIMULATED\n\n"
+  },
+  {
+    "test": "Open dialog changes language without confirming order",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Host and application share es-PE",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Voice and camera remain independent / es-PE",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Host and application share en-US",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Voice and camera remain independent / en-US",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "English voice panel text",
+    "passed": true,
+    "detail": "Voice assistant"
+  },
+  {
+    "test": "Speech uses an English voice instead of Spanish (double)",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Host and application share ar-EG",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Voice and camera remain independent / ar-EG",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Host and application share ja-JP",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Voice and camera remain independent / ja-JP",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Missing matching voice fails gracefully, never unrelated speech",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Host and application share qu-PE",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "Voice and camera remain independent / qu-PE",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "test": "No parent or iframe JavaScript exceptions",
+    "passed": true,
+    "detail": []
+  },
+  {
+    "test": "Localized host mobile fits width",
+    "passed": true,
+    "detail": null
+  }
+]

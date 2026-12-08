@@ -1,0 +1,217 @@
+{
+  "method": "Synthetic landmarks and deterministic frames. No hardware camera.",
+  "results": [
+    {
+      "test": "200 ms default, 200 ms lower limit, 800 ms upper limit",
+      "passed": true
+    },
+    {
+      "test": "Invalid numeric preferences have finite safe defaults",
+      "passed": true
+    },
+    {
+      "test": "Pinch freezes at previous stabilized cursor, not displaced closing fingertip",
+      "passed": true
+    },
+    {
+      "test": "One click at 200 ms, none at 199 ms",
+      "passed": true
+    },
+    {
+      "test": "Progress is halfway at 100 ms of 200 ms",
+      "passed": true
+    },
+    {
+      "test": "Opening at 199 ms cancels without click or drag",
+      "passed": true
+    },
+    {
+      "test": "Opening exactly at threshold cancels instead of clicking stale closed state",
+      "passed": true
+    },
+    {
+      "test": "A held pinch cannot produce repeated clicks or start a drag after clicking",
+      "passed": true
+    },
+    {
+      "test": "Release does not generate an extra click",
+      "passed": true
+    },
+    {
+      "test": "New open-and-close cycle produces the next click",
+      "passed": true
+    },
+    {
+      "test": "Hand initially pinched cannot activate a control",
+      "passed": true
+    },
+    {
+      "test": "One missing detection cancels the pending timer",
+      "passed": true
+    },
+    {
+      "test": "Stalled detection cannot complete a timer (gap above 250 ms)",
+      "passed": true
+    },
+    {
+      "test": "Loss after click does not allow repeat activation when hand is still closed",
+      "passed": true
+    },
+    {
+      "test": "Configuring controls cancels pending clicks",
+      "passed": true
+    },
+    {
+      "test": "Pause cancels pinch; no activation while paused",
+      "passed": true
+    },
+    {
+      "test": "Changing to two fingers cancels pinch before zoom/scroll",
+      "passed": true
+    },
+    {
+      "test": "Fist cancels pending click and then stops narration",
+      "passed": true
+    },
+    {
+      "test": "Neutral posture cancels pinch",
+      "passed": true
+    },
+    {
+      "test": "Hysteresis tolerates contact jitter between close and release thresholds",
+      "passed": true
+    },
+    {
+      "test": "Release threshold resets the pending pinch",
+      "passed": true
+    },
+    {
+      "test": "A changed or disabled target never redirects the click",
+      "passed": true
+    },
+    {
+      "test": "The DOM target is captured exactly once per closure",
+      "passed": true
+    },
+    {
+      "test": "Nonclickable surface becomes drag after 200 ms, without a click",
+      "passed": true
+    },
+    {
+      "test": "Movement during the frozen wait causes no scroll jump",
+      "passed": true
+    },
+    {
+      "test": "Continuing to move the held pinch drives stabilized drag",
+      "passed": true
+    },
+    {
+      "test": "Opening ends the pinch drag once, never clicks",
+      "passed": true
+    },
+    {
+      "test": "A lost hand cancels an active pinch drag",
+      "passed": true
+    },
+    {
+      "test": "After pinch release, a folded thumb cannot immediately click again",
+      "passed": true
+    },
+    {
+      "test": "Actual fingertip contact supersedes an uncommitted palm-thumb press, without double click",
+      "passed": true
+    },
+    {
+      "test": "A configured 800 ms hold is honored, not completed at 200 ms",
+      "passed": true
+    },
+    {
+      "test": "Small noise remains perfectly still for 1000 frames inside dead zone",
+      "passed": true
+    },
+    {
+      "test": "Exactly at radius boundary the cursor is still",
+      "passed": true
+    },
+    {
+      "test": "Motion beyond radius advances progressively, without snapping to finger",
+      "passed": true
+    },
+    {
+      "test": "Repeated motion settles at edge of moving dead zone without overshoot",
+      "passed": true
+    },
+    {
+      "test": "Tiny intentional movements eventually escape the moving radius",
+      "passed": true
+    },
+    {
+      "test": "Zero radius restores response to small movements",
+      "passed": true
+    },
+    {
+      "test": "Adaptive smoothing responds faster to large deliberate travel",
+      "passed": true
+    },
+    {
+      "test": "Smoothing is consistent at 30 and 60 fps when adaptation is disabled",
+      "passed": true
+    },
+    {
+      "test": "Excessive/negative radii are sanitized",
+      "passed": true
+    },
+    {
+      "test": "Index-thumb contact is recognized separately from palm closure",
+      "passed": true
+    },
+    {
+      "test": "Curled index with contacting fingertips can pinch",
+      "passed": true
+    },
+    {
+      "test": "Fist is not a valid pinch, even if thumb happens to be near index",
+      "passed": true
+    },
+    {
+      "test": "Two raised fingers cannot perform index-thumb timed clicks",
+      "passed": true
+    },
+    {
+      "test": "Pinch distance normalization survives mirrored hands and scale",
+      "passed": true
+    },
+    {
+      "test": "Actual landmark pinch triggers a click after 200 ms",
+      "passed": true
+    },
+    {
+      "test": "Curling the index while fingertips approach preserves an armed pinch",
+      "passed": true
+    },
+    {
+      "test": "Original thumb geometry still clicks with the new pinch recognizer present",
+      "passed": true
+    },
+    {
+      "test": "Gradual closure locks BEFORE the fingertip leaves a narrow link and times only confirmed contact",
+      "passed": true
+    },
+    {
+      "test": "An approach that reopens without contact cancels without click or drag",
+      "passed": true
+    },
+    {
+      "test": "A stale approach cannot time a click from a delayed frame",
+      "passed": true
+    },
+    {
+      "test": "Thumb on a semantic control never starts a scroll drag",
+      "passed": true
+    },
+    {
+      "test": "An active surface drag is not converted into a second click",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "base": "TEAMC_ErnestoInvestingAI_Clic_Navegacion_150ms.zip",
+  "reports": [
+    {
+      "report": "motor.json",
+      "checks": 36,
+      "passed": 36
+    },
+    {
+      "report": "navegacion.json",
+      "checks": 62,
+      "passed": 62
+    },
+    {
+      "report": "controles.json",
+      "checks": 11,
+      "passed": 11
+    },
+    {
+      "report": "pinza-estabilidad.json",
+      "checks": 58,
+      "passed": 58
+    },
+    {
+      "report": "pinza-idiomas-navegador.json",
+      "checks": 58,
+      "passed": 58
+    },
+    {
+      "report": "geometria-y-gestos.json",
+      "checks": 22,
+      "passed": 22
+    },
+    {
+      "report": "interaccion.json",
+      "checks": 12,
+      "passed": 12
+    },
+    {
+      "report": "paneles.json",
+      "checks": 40,
+      "passed": 40
+    },
+    {
+      "report": "dispositivos.json",
+      "checks": 30,
+      "passed": 30
+    },
+    {
+      "report": "consistencia-datos.json",
+      "checks": 28,
+      "passed": 28
+    },
+    {
+      "report": "recursos-http.json",
+      "checks": 10,
+      "passed": 10
+    }
+  ],
+  "total_selected_checks": 367,
+  "data_files_unchanged": 14,
+  "all_catalog_entries_have_five_languages": true,
+  "catalog_placeholder_parity": true,
+  "physical_webcam_tested": false,
+  "audible_voice_tested": false,
+  "model_inference_tested": false,
+  "browser_transport": "offline harness; native HTTP navigation blocked by administrator policy",
+  "http_resources": "checked separately using Python standard-library HTTP client"
+}

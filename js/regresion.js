@@ -1,5 +1,5 @@
 /* ==========================================================================
-   regresion.js — Módulo de Regresión de precios a 30 sesiones (ECharts)
+   regresion.js — Módulo de Regresión a 30 sesiones (ECharts)
    Datos sintéticos · pronóstico simulado, no es asesoría de inversión.
 
    Entradas:
@@ -12,7 +12,7 @@
   // ---------- Constantes ----------
   var RUTA_REGRESORES = 'data/06_regresores_precio_30d.json';
   var RUTA_HISTORIA = 'data/02_precios_sinteticos_504d.json';
-  var N_HIST = 120;   // sesiones de historia visibles
+  var N_HIST = 504;   // historia completa disponible; la vista inicial usa 120 sesiones
   var N_PRON = 30;    // sesiones proyectadas
   var IDX_ULTIMO = N_HIST - 1; // posición del último cierre en el eje X
   var TOL_CENTAVO = 0.01;
@@ -45,7 +45,7 @@
   // ==========================================================================
   var fmt = {};
   function crearFormatos() {
-    var l = estado.locale;
+    var l = window.I18N ? I18N.state().locale : document.documentElement.lang || 'es-PE'; estado.locale = l;
     fmt.precio = new Intl.NumberFormat(l, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     fmt.num3 = new Intl.NumberFormat(l, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
     // Porcentaje: se recibe el valor ya en % (2,93) y se divide entre 100 para Intl
@@ -80,10 +80,10 @@
 
   function iniciar() {
     if (typeof echarts === 'undefined') {
-      mostrarError('No se cargó ECharts. Revisa tu conexión o aloja la librería localmente.');
+      mostrarError('No se pudo cargar el motor local de gráficos. Revisa la carpeta vendor.');
       return;
     }
-    Promise.all([cargarJSON(RUTA_REGRESORES), cargarJSON(RUTA_HISTORIA)])
+    return Promise.all([cargarJSON(RUTA_REGRESORES), cargarJSON(RUTA_HISTORIA)])
       .then(function (r) {
         estado.reg = r[0];
         estado.hist = r[1];
@@ -104,6 +104,7 @@
     var solicitado = (new URLSearchParams(location.search).get('ticker') || EIA.ticker() || '').toUpperCase();
     estado.ticker = tickers.find(function (t) { return t.toUpperCase() === solicitado; }) || tickers[0];
     EIA.setTicker(estado.ticker);
+    try { var initialUrl=new URL(location.href);initialUrl.searchParams.set('ticker',estado.ticker);initialUrl.searchParams.set('horizonte','30');history.replaceState({ticker:estado.ticker,horizonte:30},'',initialUrl); } catch (_) {}
 
     asignarColores();
     seleccionarPorFamilia('todos');
@@ -139,6 +140,16 @@
       estado.visibles.clear();
       construirListaModelos(); dibujarGrafico(); pintarKPIs();
     });
+    window.addEventListener('popstate', function () {
+      var params = new URLSearchParams(location.search);
+      var t = (params.get('ticker') || '').toUpperCase();
+      if (tickers.includes(t) && t !== estado.ticker) {
+        estado.ticker = t;
+        EIA.setTicker(t);
+        sel.value = t;
+        actualizarTodo();
+      }
+    });
 
     $('app').hidden = false;
     $('mensaje').textContent = '';
@@ -157,7 +168,7 @@
     try {
       var url = new URL(location.href);
       url.searchParams.set('ticker', estado.ticker);
-      history.replaceState(null, '', url);
+      history.pushState({ticker:estado.ticker}, '', url);
     } catch (e) {
       // Si el entorno no permite modificar el historial, el selector sigue funcionando.
     }
@@ -259,7 +270,7 @@
   // ==========================================================================
   // Series del gráfico
   // ==========================================================================
-  // Devuelve un arreglo de 150 posiciones (120 historia + 30 pronóstico).
+  // Devuelve 534 posiciones (504 de historia + 30 de pronostico).
   // La posición del último cierre se "ancla" con el valor dado para que las líneas
   // proyectadas partan visualmente del último precio real.
   function rellenarPronostico(arr30, ancla) {
@@ -352,6 +363,7 @@
     var sinAnimacion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     grafico.setOption({
+      viewport: { key: 'regresion-' + estado.ticker, initialRange: [N_HIST - 120 - 0.5, N_HIST + N_PRON - 0.5], minSpan: 15, positive: true },
       animation: !sinAnimacion,
       textStyle: { color: css('--fg') },
       grid: { left: 64, right: 24, top: 24, bottom: 56, containLabel: true },
@@ -557,6 +569,6 @@
   };
 
   // ---------- Inicio ----------
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
-  else iniciar();
+  window.onLocale = function(){crearFormatos();actualizarTodo();};
+  window.init = iniciar;
 })();

@@ -1,0 +1,109 @@
+{
+  "method": "Synthetic 21-landmark gradual closure. Not a physical camera measurement.",
+  "anchor": {
+    "x": 486.4,
+    "y": 301.5
+  },
+  "trace": [
+    {
+      "step": 1,
+      "ratio": 1.1745806728124055,
+      "mode": "approach",
+      "cursor": {
+        "x": 486.4,
+        "y": 301.5
+      },
+      "driftPx": 0
+    },
+    {
+      "step": 2,
+      "ratio": 1.04096278301628,
+      "mode": "approach",
+      "cursor": {
+        "x": 486.4,
+        "y": 301.5
+      },
+      "driftPx": 0
+    },
+    {
+      "step": 3,
+      "ratio": 0.9074728339980452,
+      "mode": "approach",
+      "cursor": {
+        "x": 486.4,
+        "y": 301.5
+      },
+      "driftPx": 0
+    },
+    {
+      "step": 4,
+      "ratio": 0.774177010381203,
+      "mode": "approach",
+      "cursor": {
+        "x": 486.4,
+        "y": 301.5
+      },
+      "driftPx": 0
+    },
+    {
+      "step": 5,
+      "ratio": 0.6411963915213494,
+      "mode": "approach",
+      "cursor": {
+        "x": 486.4,
+        "y": 301.5
+      },
+      "driftPx": 0
+    },
+    {
+      "step": 6,
+      "ratio": 0.5087781950281586,
+      "mode": "approach",
+      "cursor": {
+        "x": 486.4,
+        "y": 301.5
+      },
+      "driftPx": 0
+    },
+    {
+      "step": 7,
+      "ratio": 0.3775147164166068,
+      "mode": "approach",
+      "cursor": {
+        "x": 486.4,
+        "y": 301.5
+      },
+      "driftPx": 0
+    },
+    {
+      "step": 8,
+      "ratio": 0.24923711726987993,
+      "mode": "approach",
+      "cursor": {
+        "x": 486.4,
+        "y": 301.5
+      },
+      "driftPx": 0
+    },
+    {
+      "step": 9,
+      "ratio": 0.13289315361514206,
+      "mode": "pending",
+      "cursor": {
+        "x": 486.4,
+        "y": 301.5
+      },
+      "driftPx": 0
+    },
+    {
+      "step": 10,
+      "ratio": 0.0956122903681554,
+      "mode": "pending",
+      "cursor": {
+        "x": 486.4,
+        "y": 301.5
+      },
+      "driftPx": 0
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam classBackgroundColor #FFFFFF
+skinparam classHeaderBackgroundColor #F8FAFC
+skinparam classBorderColor #1E293B
+hide circle
+
+class ActivoFinanciero {
+  +ticker : String
+  +nombre : String
+  +grupo : String
+  +sector : String
+  +ultimo : Decimal
+  +var1dPct : Decimal
+  +var5dPct : Decimal
+  +var1mPct : Decimal
+  +var3mPct : Decimal
+  +volatilidadAnualPct : Decimal
+  +betaVsSPY : Decimal
+  +volumen : Integer
+  +quote(ticker : String) : Cotizacion
+  +series(ticker : String) : Decimal[30]
+}
+
+class SesionBursatil {
+  +fecha : Date
+  +apertura : Decimal
+  +maximo : Decimal
+  +minimo : Decimal
+  +cierre : Decimal
+  +volumen : Integer
+  +at(ticker : String, paso : Integer) : Decimal
+}
+
+class ListaVigilancia {
+  +tickers : String[*]
+  +agregar(ticker : String) : void
+  +quitar(ticker : String) : void
+  +contiene(ticker : String) : Boolean
+  +listar() : String[*]
+}
+
+class AlertaPrecio {
+  +id : String
+  +tipo : String
+  +umbral : Decimal
+  +activa : Boolean
+  +createdAt : DateTime
+  +triggeredAt : DateTime
+  +crear(ticker : String, tipo : String, valor : Decimal) : AlertaPrecio
+  +activarPausar(id : String) : void
+  +eliminar(id : String) : void
+  +verificar() : void
+}
+
+class PrediccionDireccional {
+  +modelo : String
+  +familia : String
+  +probabilidadSube : Decimal
+  +senal : String
+  +votosSube : Integer
+  +votosBaja : Integer
+  +probabilidadMedia : Decimal
+  +consenso : String
+  +confianza : String
+  +calcularProbabilidad() : Decimal
+  +clasificar() : String
+  +consensuar() : String
+}
+
+class ProyeccionRegresion {
+  +horizonteSesiones : Integer
+  +fechaPronostico : Date[*]
+  +ensambleMediana : Decimal[*]
+  +bandaP10 : Decimal[*]
+  +bandaP90 : Decimal[*]
+  +conoInferior : Decimal[*]
+  +conoSuperior : Decimal[*]
+  +retornoProyectado30Pct : Decimal
+  +proyectar30(ticker : String) : void
+  +medianaEnDia30() : Decimal
+  +bandaP10P90EnDia30() : Range
+}
+
+class RecomendacionExplicable {
+  +regla : String
+  +senalClasificacion : String
+  +retornoRegresionPct : Decimal
+  +conflicto : Boolean
+  +explicacion : String
+  +limitacion : String
+  +generarRegla() : RecomendacionExplicable
+  +explicarConflicto() : String
+  +seleccionarSenal() : String
+}
+
+class PortafolioModelo {
+  +nivel : String
+  +origen : String
+  +descripcion : String
+  +restricciones : String
+  +retornoEsperadoAnualPct : Decimal
+  +volatilidadAnualPct : Decimal
+  +sharpe : Decimal
+  +cvar95DiarioPct : Decimal
+  +pesos : Map<String, Decimal>
+  +optimizar() : void
+  +seleccionarNivel(nivel : String) : void
+  +llevarATrading() : void
+}
+
+class ResultadoBacktesting {
+  +metodo : String
+  +ventanaSesiones : Integer
+  +comisionPb : Decimal
+  +fechas : Date[*]
+  +curva : Decimal[*]
+  +rebalanceos : Map[*]
+  +metricas : Map
+  +turnoverMedio : Decimal
+  +drawdown : Decimal[*]
+  +ejecutarWalkForward() : void
+  +calcularMetricas() : Map
+  +explicarResultado() : String
+}
+
+class OrdenSimulada {
+  +id : String
+  +lado : String
+  +cantidad : Integer
+  +tipo : String
+  +limite : Decimal
+  +createdAt : DateTime
+  +estado : String
+  +precioEjecutado : Decimal
+  +comision : Decimal
+  +placeOrder(input : Map) : OrdenSimulada
+  +validate(order : OrdenSimulada) : void
+  +fill(order : OrdenSimulada, precio : Decimal) : void
+  +cancelar(id : String) : void
+  +checkOrders() : void
+}
+
+class PerfilConfiguracion {
+  +locale : String
+  +timeZone : String
+  +tema : String
+  +pseudoLocalizacion : Boolean
+  +setLocale(locale : String) : void
+  +setTimeZone(timeZone : String) : void
+  +setTheme(theme : String) : void
+  +setPseudo(enabled : Boolean) : void
+  +reset(all : Boolean) : void
+}
+
+ActivoFinanciero "1" -- "504" SesionBursatil : ofrece
+PerfilConfiguracion "1" -- "1" ListaVigilancia : administra
+ListaVigilancia "1" o-- "0..*" ActivoFinanciero : contiene
+ActivoFinanciero "1" -- "0..*" AlertaPrecio : dispara
+ActivoFinanciero "1" -- "18" PrediccionDireccional : tiene
+ActivoFinanciero "1" -- "1" ProyeccionRegresion : tiene
+ActivoFinanciero "1" -- "0..*" RecomendacionExplicable : genera
+PrediccionDireccional "1" -- "0..*" RecomendacionExplicable : alimenta
+ProyeccionRegresion "1" -- "0..*" RecomendacionExplicable : alimenta
+PortafolioModelo "1" o-- "1..*" ActivoFinanciero : compone
+PortafolioModelo "1" -- "1" ResultadoBacktesting : evalua
+PerfilConfiguracion "1" -- "0..1" PortafolioModelo : selecciona
+PerfilConfiguracion "1" -- "0..*" OrdenSimulada : registra
+ActivoFinanciero "1" -- "0..*" OrdenSimulada : se opera
+
+@enduml

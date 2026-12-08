@@ -36,6 +36,7 @@ const I18N = (() => {
     scope.querySelectorAll('[data-i18n-placeholder]').forEach(e => e.setAttribute('placeholder', t(e.dataset.i18nPlaceholder)));
     scope.querySelectorAll('[data-i18n-title]').forEach(e => e.setAttribute('title', t(e.dataset.i18nTitle)));
     document.documentElement.lang = loc; document.documentElement.dir = dir();
+    window.I18NUI?.apply(scope);
   }
   return { load, set, state, dir, t, num, money, pct, dt, rel, names, sort, apply, pseudoloc, MONEY, FIXTURE_UTC, get locales() { return Object.keys(dicts); } };
 })();

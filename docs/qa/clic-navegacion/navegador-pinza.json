@@ -1,0 +1,254 @@
+{
+  "method": "Real HTML/CSS/JS via offline transport; synthetic gesture features, no camera/audio.",
+  "results": [
+    {
+      "test": "Camera and voice remain off on initial load",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Pinch delay is initially 200 ms, configurable from 200 to 800",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Moving dead zone starts at 14 px and adaptive response is on",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Locked cursor is over the original button despite finger motion on closure",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Waiting ring is visible at 50 percent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "No DOM click at 199 ms",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Exactly one DOM click at 200 ms",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Holding over a button never repeats the DOM click",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Releasing clears pressed/progress visual states",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "A control disabled during the wait is not clicked",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Replacing the DOM target during the wait never clicks the replacement",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Protected confirmation requires a separate second gesture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Holding the first pinch does not bypass the protected confirmation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Separate second pinch can confirm the protected test control",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "A slider becomes a drag, never a jump-to-value click at threshold",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Held pinch moves slider value through the real input adapter",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Pinch on nonclickable content scrolls the nearest scrollable panel",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Finger release ends the scrolling session",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Timed pinch opens the real gesture select menu",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Next pinch selects an option and closes the menu",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Pinch toggles native checkbox once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Pinch opens the virtual keyboard for text fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "The plotting surface is classified as drag, not a clickable button",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Timed pinch pans the existing financial chart",
+      "passed": true,
+      "detail": {
+        "before": [
+          443.5,
+          503.5
+        ],
+        "after": [
+          435.61152912650147,
+          495.61152912650147
+        ]
+      }
+    },
+    {
+      "test": "Chart remains within original data bounds",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Loss of tracking clears drag and visual progress",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Settings persist and configure engine",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Tolerance circle is an optional pointer-transparent overlay",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Restore stability returns delay to 200 ms and radius to 14 px",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Resetting stability does not enable camera or voice",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Dragging the actual stability slider does not cancel its own hand gesture",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "The settings slider remains adjustable through consecutive drag frames",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Updated stability parameters apply when the gesture releases",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "New settings translate without reload: en-US",
+      "passed": true,
+      "detail": "Stability and pinch"
+    },
+    {
+      "test": "Numeric click delay stays 200 ms in en-US",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Complete updated thumb guide is translated, not a mixed-language paragraph",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "New settings translate without reload: ar-EG",
+      "passed": true,
+      "detail": "ثبات المؤشر وضمّ الإصبعين"
+    },
+    {
+      "test": "Numeric click delay stays 200 ms in ar-EG",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "New settings translate without reload: ja-JP",
+      "passed": true,
+      "detail": "安定化とピンチ"
+    },
+    {
+      "test": "Numeric click delay stays 200 ms in ja-JP",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "New settings translate without reload: qu-PE",
+      "passed": true,
+      "detail": "Takyachiywan tinkuchiy"
+    },
+    {
+      "test": "Numeric click delay stays 200 ms in qu-PE",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "New settings translate without reload: es-PE",
+      "passed": true,
+      "detail": "Estabilidad y pinza"
+    },
+    {
+      "test": "Numeric click delay stays 200 ms in es-PE",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Mobile camera settings fit viewport width",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Separate voice/camera panels remain separate",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "No JavaScript exceptions in host or application",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "test": "Saved delay and radius survive a fresh workspace load",
+      "passed": true,
+      "detail": null
+    }
+  ]
+}

@@ -10,7 +10,7 @@
 
   /* ---------- Constantes ---------- */
   const ARCHIVO = '08_portafolios_3_niveles_riesgo.json';
-  const CLAVE_STORE = 'eia_pf';   // clave de localStorage para Trading
+  const CLAVE_STORE = 'eia_pf';   // clave de localStorage para Operación simulada
   const OTROS = 'Otros';                           // activos sin fila en detalle_activos (peso muy bajo)
   const NIVEL_POR_DEFECTO = 'Moderado';
 
@@ -170,7 +170,7 @@
     $('#det-nombre').textContent = 'Portafolio ' + n.nivel;
     $('#det-desc').textContent = `${n.descripcion} Origen: ${n.origen}. Restricciones: ${n.restricciones}.`;
     $('#det-caption').textContent = `Detalle del portafolio ${n.nivel}: peso, grupo, razón de inclusión y señales relacionadas de cada activo`;
-    $('#btn-trading').setAttribute('aria-label', `Llevar a Trading el portafolio ${n.nivel}`);
+    $('#btn-trading').setAttribute('aria-label', `Llevar a Operación simulada el portafolio ${n.nivel}`);
 
     $('#det-cuerpo').innerHTML = m.det.map(d => {
       const tk = esc(d.ticker), q = encodeURIComponent(d.ticker);
@@ -183,8 +183,8 @@
         <td data-label="Grupo">${esc(d.grupo)}</td>
         <td data-label="Razón de inclusión">${esc(d.razon)}</td>
         <td data-label="Señales relacionadas">
-          <a class="pf-sig" href="clasificacion.html?ticker=${q}">Clasificación<span class="sr-only"> de ${tk}</span></a>
-          <a class="pf-sig" href="regresion.html?ticker=${q}">Regresión<span class="sr-only"> de ${tk}</span></a></td>
+          <a class="pf-sig" href="clasificacion.html?ticker=${q}">Clasificación<span class="sr-only"> del activo ${tk}</span></a>
+          <a class="pf-sig" href="regresion.html?ticker=${q}">Regresión<span class="sr-only"> del activo ${tk}</span></a></td>
       </tr>`;
     }).join('');
   }
@@ -214,7 +214,7 @@
     if (cambio) $('#pf-toast').innerHTML = '';   // la confirmación anterior ya no aplica
   }
 
-  /* ---------- Llevar a Trading ---------- */
+  /* ---------- Llevar a Operación simulada ---------- */
   function llevarATrading() {
     const n = modelos[seleccion].n;
     const registro = {
@@ -236,7 +236,7 @@
     const toast = $('#pf-toast');
     toast.classList.toggle('pf-toast-err', !ok);
     toast.innerHTML = ok
-      ? `<strong>Portafolio ${esc(n.nivel)} listo para Trading.</strong> Se guardaron ${Object.keys(n.pesos).length} activos con sus pesos (datos al ${esc(fechaLarga(datos.fecha))}). <a href="trading.html">Abrir Trading simulado</a>`
+      ? `<strong>Portafolio ${esc(n.nivel)} listo para Operación simulada.</strong> Se guardaron ${Object.keys(n.pesos).length} activos con sus pesos (datos al ${esc(fechaLarga(datos.fecha))}). <a href="trading.html">Abrir Operación simulada</a>`
       : '<strong>No se pudo guardar el portafolio.</strong> El navegador bloqueó el almacenamiento local; revise sus permisos e inténtelo de nuevo.';
   }
 
@@ -264,6 +264,17 @@
 
   // El botón de tema de common.js llama a window.onTheme: se redibujan gráficos y leyenda
   window.onTheme = pintarTema;
+  window.onLocale = function(){
+    if(!datos)return;
+    $('#pf-meta').textContent='Datos al '+fechaLarga(datos.fecha);
+    modelos.forEach((m,i)=>{
+      const card=document.querySelector('.pf-card[data-i="'+i+'"]');if(!card)return;
+      const template=document.createElement('template');template.innerHTML=htmlTarjeta(m,i);
+      const fresh=template.content.firstElementChild;
+      for(const selector of ['.pf-mets','.pf-leg','.sr-only']){const target=card.querySelector(selector),source=fresh.querySelector(selector);if(target&&source)target.innerHTML=source.innerHTML;}
+    });
+    pintarDetalle();pintarAlternativa();pintarTema();
+  };
   // Si el usuario no eligió tema, seguir los cambios del sistema operativo
   try {
     matchMedia('(prefers-color-scheme:dark)').addEventListener('change', pintarTema);

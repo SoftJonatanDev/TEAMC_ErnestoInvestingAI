@@ -1,0 +1,37 @@
+ERNESTO INVESTING AI - APUNTADO 2X Y CLIC CON PULGAR
+Actualización: 4 de diciembre de 2026
+
+1. Cierra el servidor anterior y extrae todo el ZIP en una carpeta nueva.
+2. Desde TEAMC_ErnestoInvestingAI:
+   Windows:      py iniciar.py --multimodal
+   macOS/Linux:  python3 iniciar.py --multimodal
+3. Recarga con Ctrl+F5. Abre Cámara y actívala expresamente.
+
+APUNTAR
+Sensibilidad al apuntar empieza en 2.0x y es independiente del scroll y zoom.
+El radio de tolerancia, el suavizado y la calibración siguen disponibles.
+
+HACER CLIC
+Índice extendido; los otros tres dedos doblados. Abre el pulgar y después
+ciérralo hacia la palma. Mantén el cierre 150 ms inicialmente. El cursor se
+fija y hace clic mientras el pulgar sigue cerrado. Reabrir prepara otro clic.
+Los enlaces del menú lateral no desplazan su contenedor antes del clic.
+
+GESTOS RETIRADOS
+Juntar las puntas de índice y pulgar ya no activa una pinza temporizada.
+Abrir toda la mano o cerrar el puño no pausa ni detiene la voz.
+Usa Pausar gestos, Detener voz, Esc o la parada general cuando corresponda.
+Una postura inválida libera un clic o arrastre pendiente por seguridad.
+
+DESPLAZAR Y AMPLIAR
+Se conservan el arrastre con pulgar cerrado en superficies, los dos dedos
+índice y medio para scroll y zoom, y los límites de todas las gráficas.
+
+No se borran los ajustes personales, salvo retirar el antiguo ajuste de pinza.
+La espera personalizada del clic se conserva como espera del pulgar.
+Cámara y voz siguen en paneles independientes y comienzan apagadas.
+MediaPipe necesita Internet salvo instalación local previa con preparar_camara.py.
+
+Las pruebas usan gestos sintéticos. La prueba física de cámara sigue pendiente.
+Consulta GUIA_CAMARA_Y_VOZ.md, CAMBIOS_APUNTADO_2X.md y
+docs/VALIDACION_APUNTADO_2X.md.
